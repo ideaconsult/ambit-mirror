@@ -50,8 +50,8 @@ public class TopologicalUtilities
 					continue;
 			}
 			
-			int ind0 = container.getAtomNumber(at0);
-			int ind1 = container.getAtomNumber(at1);
+			int ind0 = container.indexOf(at0);
+			int ind1 = container.indexOf(at1);
 			
 			dv [ind0]++;
 			dv [ind1]++;

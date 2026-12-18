@@ -57,7 +57,7 @@ public class GraphMatrices
 							for (int j = 0; j < neighbors.size(); j++)
 							{
 								IAtom at1 = neighbors.get(j);
-								int num = container.getAtomNumber(at1);
+								int num = container.indexOf(at1);
 								
 								if (ats [num] == DMAtomState.NOT_REACHED)
 								{									
@@ -140,8 +140,8 @@ public class GraphMatrices
 			IBond b = container.getBond(k);
 			IAtom at0 = b.getAtom(0);
 			IAtom at1 = b.getAtom(1);
-			int i = container.getAtomNumber(at0);
-			int j = container.getAtomNumber(at1);
+			int i = container.indexOf(at0);
+			int j = container.indexOf(at1);
 			//element[i][j] = delta[j] (the topological degree of the "second" atom in the bond)
 			AAM [j][i] = container.getConnectedAtomsCount(at0);
 			AAM [i][j] = container.getConnectedAtomsCount(at1);
@@ -215,8 +215,8 @@ public class GraphMatrices
 			IBond b = container.getBond(k);
 			IAtom at0 = b.getAtom(0);
 			IAtom at1 = b.getAtom(1);
-			int i = container.getAtomNumber(at0);
-			int j = container.getAtomNumber(at1);
+			int i = container.indexOf(at0);
+			int j = container.indexOf(at1);
 			AM [j][i] = 1;
 			AM [i][j] = 1;
 		}
@@ -320,8 +320,8 @@ public class GraphMatrices
 			IBond b = container.getBond(k);
 			IAtom at0 = b.getAtom(0);
 			IAtom at1 = b.getAtom(1);
-			int i = container.getAtomNumber(at0);
-			int j = container.getAtomNumber(at1);
+			int i = container.indexOf(at0);
+			int j = container.indexOf(at1);
 			SzE [i][j] = SzP [i][j];
 			SzE [j][i] = SzE [i][j];
 		}
