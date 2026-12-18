@@ -54,8 +54,8 @@ public class SLNHelper
 			SLNBond bo = (SLNBond)container.getBond(i);  
 			SLNAtom at0 = (SLNAtom)bo.getAtom(0);
 			SLNAtom at1 = (SLNAtom)bo.getAtom(1);
-			int at0_num = container.getAtomNumber(at0);
-			int at1_num = container.getAtomNumber(at1);
+			int at0_num = container.indexOf(at0);
+			int at1_num = container.indexOf(at1);
 			sb.append("  #" + (i+1) + " atoms (" + (at0_num + 1) + "," + (at1_num + 1) + ") order "  + bo.bondType);
 			
 			sb.append("\n");
@@ -106,8 +106,8 @@ public class SLNHelper
 			SLNBond bo = (SLNBond)container.getBond(i);  
 			SLNAtom at0 = (SLNAtom)bo.getAtom(0);
 			SLNAtom at1 = (SLNAtom)bo.getAtom(1);
-			int at0_num = container.getAtomNumber(at0);
-			int at1_num = container.getAtomNumber(at1);
+			int at0_num = container.indexOf(at0);
+			int at1_num = container.indexOf(at1);
 			sb.append("  " + (at0_num + 1) + "  " + (at1_num + 1) + "  "  + bo.bondType);			
 			sb.append("\n");
 		}		
