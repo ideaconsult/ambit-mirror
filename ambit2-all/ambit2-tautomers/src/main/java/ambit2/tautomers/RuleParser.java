@@ -436,8 +436,8 @@ public class RuleParser
 		for (int i = 0; i < q.getBondCount(); i++)
 		{	
 			IBond b = q.getBond(i);
-			a0[i] = q.getAtomNumber(b.getAtom(0));
-			a1[i] = q.getAtomNumber(b.getAtom(1));
+			a0[i] = q.indexOf(b.getAtom(0));
+			a1[i] = q.indexOf(b.getAtom(1));
 		}
 		
 		int maxDiffIndexes = 0;
@@ -462,8 +462,8 @@ public class RuleParser
 		for (int i = 0; i < q_2.getBondCount(); i++)
 		{
 			IBond b = q_2.getBond(i);
-			int ind0 = q_2.getAtomNumber(b.getAtom(0));
-			int ind1 = q_2.getAtomNumber(b.getAtom(1));
+			int ind0 = q_2.indexOf(b.getAtom(0));
+			int ind1 = q_2.indexOf(b.getAtom(1));
 			
 			if (! containsBondIndexes(ind0, ind1,  a0, a1))
 			{
@@ -549,8 +549,8 @@ public class RuleParser
 		for (int i = 0; i < q.getAtomCount()-1; i++)
 		{
 			IBond b = q.getBond(i);
-			int ind0 = q.getAtomNumber(b.getAtom(0));
-			int ind1 = q.getAtomNumber(b.getAtom(1));
+			int ind0 = q.indexOf(b.getAtom(0));
+			int ind1 = q.indexOf(b.getAtom(1));
 			
 			if ((ind0 == i) && (ind1 == i+1))
 				continue; //it is OK
@@ -619,8 +619,8 @@ public class RuleParser
 		for (int i = 0; i < q.getBondCount(); i++)
 		{
 			IBond b0 = q.getBond(i);
-			int ind0 = q.getAtomNumber(b0.getAtom(0));
-			int ind1 = q.getAtomNumber(b0.getAtom(1));
+			int ind0 = q.indexOf(b0.getAtom(0));
+			int ind1 = q.indexOf(b0.getAtom(1));
 			
 			IBond b = getBondWithAtomIndexes(ind0, ind1, v, q2);
 			
@@ -649,8 +649,8 @@ public class RuleParser
 		for (int i = 0; i < v.size(); i++)
 		{
 			IBond b = v.get(i);
-			int i0 = q.getAtomNumber(b.getAtom(0));
-			int i1 = q.getAtomNumber(b.getAtom(1));
+			int i0 = q.indexOf(b.getAtom(0));
+			int i1 = q.indexOf(b.getAtom(1));
 			
 			if ((ind0 == i0) && (ind1 == i1))
 				return b;

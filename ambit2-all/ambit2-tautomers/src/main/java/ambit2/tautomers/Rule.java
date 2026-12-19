@@ -111,7 +111,7 @@ public class Rule
 			for (int i = 0; i < conAtoms.size(); i++)
 			{
 				if (conAtoms.get(i).getSymbol().equals("H"))
-					return(mol.getAtomNumber(conAtoms.get(i)));
+					return(mol.indexOf(conAtoms.get(i)));
 			}
 		}
 		else
@@ -121,7 +121,7 @@ public class Rule
 			for (int i = 0; i < conAtoms.size(); i++)
 			{
 				if (conAtoms.get(i).getSymbol().equals(mobileGroup))
-					return(mol.getAtomNumber(conAtoms.get(i)));
+					return(mol.indexOf(conAtoms.get(i)));
 			}
 		}		
 		

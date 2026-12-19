@@ -460,8 +460,8 @@ public class RuleManager {
 			IBond b = prevStruct.getBond(i);
 			IBond b1 = MoleculeTools.newBond(prevStruct.getBuilder());
 			IAtom a01[] = new IAtom[2];
-			int ind0 = prevStruct.getAtomNumber(b.getAtom(0));
-			int ind1 = prevStruct.getAtomNumber(b.getAtom(1));;
+			int ind0 = prevStruct.indexOf(b.getAtom(0));
+			int ind1 = prevStruct.indexOf(b.getAtom(1));;
 			a01[0] = mol.getAtom(ind0);
 			a01[1] = mol.getAtom(ind1);
 			b1.setAtoms(a01);
@@ -613,15 +613,15 @@ public class RuleManager {
 		for (int k = 0; k < oldRI.atoms.size(); k++)
 		{
 			IAtom a = oldRI.atoms.get(k);
-			int index = prevStruct.getAtomNumber(a);
+			int index = prevStruct.indexOf(a);
 			cloneRI.atoms.add(cloneStruct.getAtom(index));
 		}
 		
 		for (int k = 0; k < oldRI.bonds.size(); k++)
 		{
 			IBond b = oldRI.bonds.get(k);
-			int ind0 = prevStruct.getAtomNumber(b.getAtom(0));
-			int ind1 = prevStruct.getAtomNumber(b.getAtom(1));
+			int ind0 = prevStruct.indexOf(b.getAtom(0));
+			int ind1 = prevStruct.indexOf(b.getAtom(1));
 			IAtom a0 = cloneStruct.getAtom(ind0);
 			IAtom a1 = cloneStruct.getAtom(ind1);
 			cloneRI.bonds.add(cloneStruct.getBond(a0, a1));
@@ -631,14 +631,14 @@ public class RuleManager {
 		//Handle explicit H
 		if (oldRI.explicitH != null)
 		{
-			int atNum = prevStruct.getAtomNumber(oldRI.explicitH);
+			int atNum = prevStruct.indexOf(oldRI.explicitH);
 			cloneRI.explicitH = cloneStruct.getAtom(atNum);
 		}
 		
 		//Handle non-H mobile group
 		if (oldRI.mobileAtom != null)
 		{
-			int atNum = prevStruct.getAtomNumber(oldRI.mobileAtom);
+			int atNum = prevStruct.indexOf(oldRI.mobileAtom);
 			cloneRI.mobileAtom = cloneStruct.getAtom(atNum);
 		}
 		

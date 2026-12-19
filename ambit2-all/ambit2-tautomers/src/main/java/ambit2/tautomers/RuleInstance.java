@@ -312,7 +312,7 @@ public class RuleInstance implements IRuleInstance {
 		sb.append(rule.smartsStates[curState]);
 		sb.append(" at");
 		for (int i = 0; i < atoms.size(); i++)
-			sb.append(" "+mol.getAtomNumber(atoms.get(i)));
+			sb.append(" "+mol.indexOf(atoms.get(i)));
 		return(sb.toString());
 	}
 	
