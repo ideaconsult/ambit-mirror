@@ -1,5 +1,6 @@
 package ambit2.rest.bundle;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.sql.Connection;
 
@@ -105,7 +106,7 @@ public class BundleSubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>>
 		Connection conn = null;
 		try {
 			SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>> r = new SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>>(
-					getRequest());
+					RequestBase.of(getRequest()));
 			DBConnection dbc = new DBConnection(getApplication().getContext(),
 					getConfigFile());
 			conn = dbc.getConnection(30, true, 8);
@@ -208,7 +209,7 @@ public class BundleSubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>>
 
 		if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			SubstanceJSONReporter cmpreporter = new SubstanceJSONReporter(
-					getRequest(), null, bundles, null, false);
+					RequestBase.of(getRequest()), null, bundles, null, false);
 			return new OutputWriterConvertor<SubstanceRecord, Q>(cmpreporter,
 					MediaType.APPLICATION_JSON, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.IMAGE_PNG)) {
@@ -262,7 +263,7 @@ public class BundleSubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>>
 			};
 		} else if (variant.getMediaType().equals(MediaType.TEXT_CSV)) {
 			return new OutputWriterConvertor<SubstanceRecord, Q>(
-					new SubstanceCSVReporter(getRequest(), bundles),
+					new SubstanceCSVReporter(RequestBase.of(getRequest()), bundles),
 					MediaType.TEXT_CSV, filenamePrefix);
 
 		} else if (variant.getMediaType().equals(
@@ -296,7 +297,7 @@ public class BundleSubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>>
 
 	protected QueryReporter createJSONReporter(Request request,
 			String jsonpcallback) {
-		return new SubstanceJSONReporter(getRequest(), jsonpcallback, bundles,
+		return new SubstanceJSONReporter(RequestBase.of(getRequest()), jsonpcallback, bundles,
 				null, false);
 
 	}

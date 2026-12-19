@@ -1,5 +1,6 @@
 package ambit2.rest.dataset.filtered;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.r.QueryReporter;
 
 import org.restlet.Context;
@@ -63,6 +64,6 @@ public class StudySearchResource<F extends SubstanceByCategoryFacet> extends Sta
 			if (((QueryCountProtocolApplications)queryObject).getBundle()!=null)
 				bundle = ((QueryCountProtocolApplications)queryObject).getBundle();
 		}
-		return new BundleStudyJSONReporter(request,jsonp,bundle,mergeDatasets);
+		return new BundleStudyJSONReporter(RequestBase.of(request),jsonp,bundle,mergeDatasets);
 	}
 }

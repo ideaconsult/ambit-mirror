@@ -1127,15 +1127,6 @@
 	"requires": "structure",
 	"implementationof": "http://ambit.sourceforge.net/descriptors.owl#dragon"
 }, {
-	"id": "ambit2.some.DescriptorSOMEShell",
-	"name": "Site Of Metabolism Estimator (SOME) Bioinformatics (2009) 25(10):1251-1258.",
-	"class": "ambit2.some.DescriptorSOMEShell",
-	"inputparam": null,
-	"type": ["http://www.opentox.org/algorithmTypes.owl#DescriptorCalculation"],
-	"endpoint": "",
-	"requires": "structure",
-	"implementationof": "http://ambit.sourceforge.net/descriptors.owl#SOME"
-}, {
 	"id": "ambit2.descriptors.InChI",
 	"name": "InChI 1.03",
 	"class": "ambit2.descriptors.InChI",

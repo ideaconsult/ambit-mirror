@@ -1,5 +1,6 @@
 package ambit2.rest.substance.composition;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.processors.IProcessor;
@@ -62,13 +63,13 @@ public class SubstanceCompositionResource<Q extends IQueryRetrieval<CompositionR
 			if (jsonpcallback == null)
 				jsonpcallback = getParams().getFirstValue("callback");
 			SubstanceCompositionJSONReporter cmpreporter = new SubstanceCompositionJSONReporter(
-					getRequest(), jsonpcallback);
+					RequestBase.of(getRequest()), jsonpcallback);
 			return new OutputWriterConvertor<CompositionRelation, Q>(
 					cmpreporter, MediaType.APPLICATION_JAVASCRIPT,
 					filenamePrefix);
 		} else { // json by default
 			SubstanceCompositionJSONReporter cmpreporter = new SubstanceCompositionJSONReporter(
-					getRequest(), null);
+					RequestBase.of(getRequest()), null);
 			return new OutputWriterConvertor<CompositionRelation, Q>(
 					cmpreporter, MediaType.APPLICATION_JSON, filenamePrefix);
 		}

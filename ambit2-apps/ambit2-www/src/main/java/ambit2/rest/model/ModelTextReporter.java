@@ -1,5 +1,6 @@
 package ambit2.rest.model;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 
@@ -15,8 +16,11 @@ public class ModelTextReporter<Q extends IQueryRetrieval<ModelQueryResults>> ext
      */
     private static final long serialVersionUID = 2056426784976424290L;
 
+    protected Request request;
+
     public ModelTextReporter(Request baseRef) {
-	super(baseRef);
+	super(RequestBase.of(baseRef));
+	this.request = baseRef;
     }
 
     @Override

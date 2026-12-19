@@ -27,8 +27,8 @@ public class ReadSubstance  extends AbstractReadSubstance<CompositionRelation,Su
 		//r.name,r.cmp_uuid,r.function,relation,
 		"select idsubstance,prefix,hex(uuid) as huuid,documentType,format,s.name,publicname,content,substanceType,\n"+
 		"s.rs_prefix,hex(s.rs_uuid) as rs_huuid,owner_prefix,hex(owner_uuid) as owner_huuid,owner_name,\n" +
-		"r.cmp_prefix,hex(r.cmp_uuid) cmp_huuid,r.name as compositionname,r.idchemical,r.relation,r.`function`,proportion_typical,proportion_typical_value,proportion_typical_unit,proportion_real_lower,proportion_real_lower_value,proportion_real_upper,proportion_real_upper_value,proportion_real_unit,r.rs_prefix as refstruc,hex(r.rs_uuid) as refstrucuuid\n"+
-		"from substance s join substance_relation r using(idsubstance) where idchemical=?";
+		"r.cmp_prefix,hex(r.cmp_uuid) cmp_huuid,r.name as compositionname,r.idchemical,r.relation,r.`function`,proportion_typical,proportion_typical_value,proportion_typical_unit,proportion_real_lower,proportion_real_lower_value,proportion_real_upper,proportion_real_upper_value,proportion_real_unit,r.rs_prefix as refstruc,hex(r.rs_uuid) as refstrucuuid,inchi,smiles,formula,inchikey\n"+
+		"from substance s join substance_relation r using(idsubstance) join chemicals using(idchemical) where idchemical=?";
 	//"select cmp_prefix,hex(cmp_uuid) cmp_huuid,r.name as compositionname,idsubstance,idchemical,relation,`function`,proportion_typical,proportion_typical_value,proportion_typical_unit,proportion_real_lower,proportion_real_lower_value,proportion_real_upper,proportion_real_upper_value,proportion_real_unit,r.rs_prefix,hex(r.rs_uuid) from substance_relation r ";
 	/*
 		"select idsubstance,prefix,hex(uuid) as huuid,documentType,format,substance.name,publicname,content,substanceType,rs_prefix,hex(rs_uuid) as rs_huuid,owner_prefix,hex(owner_uuid) as owner_huuid,owner_name\n"+ 
@@ -119,7 +119,7 @@ public class ReadSubstance  extends AbstractReadSubstance<CompositionRelation,Su
 	}
 	@Override
 	protected String stringify(SubstanceRecord value) {
-		return value.getSubstanceUUID();
+		return value == null ? "" : value.getSubstanceUUID();
 	}
 
 }

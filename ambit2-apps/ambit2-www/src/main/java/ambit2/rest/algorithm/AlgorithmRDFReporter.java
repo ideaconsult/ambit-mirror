@@ -1,5 +1,6 @@
 package ambit2.rest.algorithm;
 
+import ambit2.rest.RequestBase;
 import java.io.Writer;
 import java.util.Date;
 import java.util.Iterator;
@@ -36,7 +37,7 @@ public class AlgorithmRDFReporter extends CatalogRDFReporter<Algorithm> {
 	private static final long serialVersionUID = -2332767360556001891L;
 	public AlgorithmRDFReporter(Request request,MediaType mediaType) {
 		super(request,mediaType);
-		reporter =  new AlgorithmURIReporter(request);
+		reporter =  new AlgorithmURIReporter(RequestBase.of(request));
 	}
 	@Override
 	public void processItem(Algorithm item, Writer output) {

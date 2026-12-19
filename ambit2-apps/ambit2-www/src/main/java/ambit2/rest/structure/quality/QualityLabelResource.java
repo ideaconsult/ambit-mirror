@@ -3,7 +3,7 @@ package ambit2.rest.structure.quality;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.processors.IProcessor;
 import net.idea.modbcum.q.update.AbstractUpdate;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 
 import org.restlet.Context;

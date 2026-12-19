@@ -1,5 +1,6 @@
 package ambit2.rest.similarity.space;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Context;
 import org.restlet.Request;
 import org.restlet.Response;
@@ -42,7 +43,7 @@ public class QMapResource extends QueryResource<IQueryRetrieval<QMap>, QMap> {
 	    ResourceException {
 	String filenamePrefix = getRequest().getResourceRef().getPath();
 	if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-	    QMapURIReporter r = new QMapURIReporter(getRequest());
+	    QMapURIReporter r = new QMapURIReporter(RequestBase.of(getRequest()));
 	    return new StringConvertor(r, MediaType.TEXT_URI_LIST, filenamePrefix);
 	} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 	    return new OutputWriterConvertor(new QMapJSONReporter(getRequest()), MediaType.APPLICATION_JSON);

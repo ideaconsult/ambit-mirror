@@ -42,7 +42,7 @@ public class CallableBundleCreatorTest extends DbUnitTest {
 	try {
 	    
 	    DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle> reporter = new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-		    new Reference("http://localhost"));
+		    "http://localhost");
 	    CallableBundleCreator callable = new CallableBundleCreator(null, reporter, Method.POST, form,
 		    c.getConnection(), new User("testuser"), null);
 	    TaskResult task = callable.call();
@@ -79,7 +79,7 @@ public class CallableBundleCreatorTest extends DbUnitTest {
 
 	try {
 	    DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle> reporter = new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-		    new Reference("http://localhost"));
+		    "http://localhost");
 	    CallableBundleCreator callable = new CallableBundleCreator(null, reporter, Method.POST, form,
 		    c.getConnection(), new User("testuser"), null);
 	    TaskResult task = callable.call();
@@ -115,7 +115,7 @@ public class CallableBundleCreatorTest extends DbUnitTest {
 
 	    SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 	    DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle> reporter = new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-		    new Reference("http://localhost"));
+		    "http://localhost");
 	    CallableBundleCreator callable = new CallableBundleCreator(bundle, reporter, Method.DELETE, new Form(),
 		    c.getConnection(),new User("testuser"), null);
 	    TaskResult task = callable.call();
@@ -160,7 +160,7 @@ public class CallableBundleCreatorTest extends DbUnitTest {
 
 	    SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 	    DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle> reporter = new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-		    new Reference("http://localhost"));
+		    "http://localhost");
 	    CallableBundleCreator callable = new CallableBundleCreator(bundle, reporter, Method.PUT, form,
 		    c.getConnection(), new User("testuser"), null);
 	    TaskResult task = callable.call();
@@ -215,7 +215,7 @@ public class CallableBundleCreatorTest extends DbUnitTest {
 	    Object updated = table.getValue(0, "updated");
 	    SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 	    DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle> reporter = new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-		    new Reference("http://localhost"));
+		    "http://localhost");
 	    CallableBundleCreator callable = new CallableBundleCreator(bundle, reporter, Method.PUT, form,
 		    c.getConnection(), new User("testuser"),null);
 	    TaskResult task = callable.call();
@@ -260,7 +260,7 @@ public class CallableBundleCreatorTest extends DbUnitTest {
 	try {
 	    SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 	    DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle> reporter = new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-		    new Reference("http://localhost"));
+		    "http://localhost");
 	    CallableBundleVersionCreator callable = new CallableBundleVersionCreator(bundle, reporter, Method.POST,
 		    form, c.getConnection(), "");
 	    TaskResult task = callable.call();

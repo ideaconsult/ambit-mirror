@@ -52,7 +52,7 @@ import ambit2.rest.RDFStaXConvertor;
 import ambit2.rest.dataset.ARFF3ColResourceReporter;
 import ambit2.rest.dataset.ARFFResourceReporter;
 import ambit2.rest.dataset.DatasetRDFReporter;
-import ambit2.rest.structure.CompoundJSONReporter;
+import ambit2.rest.structure.CompoundJSONRequestReporter;
 import ambit2.rest.substance.owner.SubstanceByOwnerResource;
 import net.idea.i5.io.I5_ROOT_OBJECTS;
 import net.idea.modbcum.i.IQueryCondition;
@@ -63,7 +63,7 @@ import net.idea.modbcum.p.MasterDetailsProcessor;
 import net.idea.modbcum.r.QueryAbstractReporter;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 
@@ -125,7 +125,7 @@ public class SubstanceDatasetResource<Q extends IQueryRetrieval<SubstanceRecord>
 
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			QueryURIReporter r = (QueryURIReporter) getURIReporter(getRequest());
+			QueryURIReporter r = (QueryURIReporter) createURIReporter(getRequest());
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 		} else if (variant.getMediaType().equals(
@@ -521,7 +521,7 @@ public class SubstanceDatasetResource<Q extends IQueryRetrieval<SubstanceRecord>
 		String jsonpcallback = getParams().getFirstValue("jsonp");
 		if (jsonpcallback == null)
 			jsonpcallback = getParams().getFirstValue("callback");
-		return new OutputWriterConvertor(new CompoundJSONReporter(
+		return new OutputWriterConvertor(new CompoundJSONRequestReporter(
 				getTemplate(), getGroupProperties(), folders, getBundles(),
 				getRequest(), getRequest().getRootRef().toString(), false,
 				jsonpcallback) {

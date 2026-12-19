@@ -64,6 +64,7 @@ public class AlgorithmPileTest {
 			output.write("[\n");
 			AlgorithmsPile p = new AlgorithmsPile();
 			List<Algorithm<String>> al = p.createList(p.fromJSON());
+			r.setOutput(output);
 			for (Algorithm<String> a : al)
 				r.processItem(a, output);
 			output.write("\n]");
@@ -633,12 +634,6 @@ public class AlgorithmPileTest {
 					new String[] { AlgorithmType.DescriptorCalculation.toString() }, "", Algorithm.requires.structure,
 					"http://ambit.sourceforge.net/descriptors.owl#dragon" },
 
-			{ "ambit2.some.DescriptorSOMEShell",
-					"Site Of Metabolism Estimator (SOME) Bioinformatics (2009) 25(10):1251-1258.",
-					"ambit2.some.DescriptorSOMEShell", null,
-					new String[] { AlgorithmType.DescriptorCalculation.toString() }, "", Algorithm.requires.structure,
-					"http://ambit.sourceforge.net/descriptors.owl#SOME" },
-
 			{ "ambit2.descriptors.InChI", "InChI 1.03", "ambit2.descriptors.InChI", null,
 					new String[] { AlgorithmType.DescriptorCalculation.toString() }, null, Algorithm.requires.structure,
 					"http://ambit.sourceforge.net/descriptors.owl#inchi" },
@@ -777,12 +772,10 @@ public class AlgorithmPileTest {
 			{ "tautomers", "Tautomers generator", "tautomers", null,
 					new String[] { AlgorithmType.TautomerGenerator.toString() }, null, Algorithm.requires.structure,
 					"http://ambit.sourceforge.net/descriptors.owl#tautomergen" },
-			/*
 			{ "ambit2.rest.algorithm.descriptors.OPSCountsWrapper", "Number of pathways and assays in OpenPhacts",
 					"ambit2.rest.algorithm.descriptors.OPSCountsWrapper", null,
 					new String[] { AlgorithmType.DescriptorCalculation.toString() }, null, Algorithm.requires.structure,
-					"http://ambit.sourceforge.net/descriptors.owl#OPSCOUNT" }, 
-			*/
+					"http://ambit.sourceforge.net/descriptors.owl#OPSCOUNT" },
 			{ "vega", "VEGA models", "ambit2.vega.ExternalModelVega", null,
 					new String[] { "http://www.opentox.org/algorithmTypes.owl#Learning",
 							"http://www.opentox.org/algorithmTypes.owl#Supervised",

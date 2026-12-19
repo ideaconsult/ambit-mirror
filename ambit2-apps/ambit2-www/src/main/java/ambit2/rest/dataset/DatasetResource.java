@@ -1,5 +1,6 @@
 package ambit2.rest.dataset;
 
+import ambit2.rest.RequestBase;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -43,7 +44,7 @@ import ambit2.rest.task.PolicyProtectedTask;
 import ambit2.rest.task.TaskResult;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.q.update.AbstractUpdate;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 import net.idea.restnet.i.task.ITaskResult;
 
@@ -229,7 +230,7 @@ public class DatasetResource<Q extends IQueryRetrieval<IStructureRecord>> extend
 			SourceDataset dataset = readDataset();
 			// reading from dataset uri)
 			callable = new CallableUpdateDataset(form, getRequest().getRootRef(), getContext(), dataset,
-					new DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(getRequest()), token,
+					new DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(RequestBase.of(getRequest())), token,
 					getRequest().getResourceRef().toString(),getClientInfo());
 			((CallableUpdateDataset) callable).setClearPreviousContent(clearPreviousContent);
 		} else {

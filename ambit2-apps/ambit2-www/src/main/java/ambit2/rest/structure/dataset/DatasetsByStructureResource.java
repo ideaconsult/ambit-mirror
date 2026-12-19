@@ -1,5 +1,6 @@
 package ambit2.rest.structure.dataset;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Context;
 import org.restlet.Request;
 import org.restlet.Response;
@@ -42,12 +43,12 @@ public class DatasetsByStructureResource extends
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			return new StringConvertor(
 					new DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(
-							getRequest()), MediaType.TEXT_URI_LIST,
+							RequestBase.of(getRequest())), MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			return new OutputWriterConvertor(
 					new MetadatasetJSONReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(
-							getRequest()), MediaType.APPLICATION_JSON);
+							RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(
@@ -68,7 +69,7 @@ public class DatasetsByStructureResource extends
 		} else
 			return new OutputWriterConvertor(
 					new MetadatasetJSONReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(
-							getRequest()), MediaType.APPLICATION_JSON);
+							RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 	}
 
 	@Override

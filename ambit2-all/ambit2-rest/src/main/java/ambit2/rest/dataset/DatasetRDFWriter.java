@@ -10,7 +10,6 @@ import java.util.logging.Level;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 import net.idea.restnet.rdf.ns.OT.DataProperty;
 import net.idea.restnet.rdf.ns.OT.OTClass;
@@ -27,7 +26,9 @@ import ambit2.base.data.Template;
 import ambit2.base.interfaces.IStructureRecord;
 import ambit2.base.interfaces.IStructureRecord.STRUC_TYPE;
 import ambit2.rest.OpenTox;
+import ambit2.rest.RequestBase;
 import ambit2.rest.property.PropertyURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import ambit2.rest.structure.CompoundURIReporter;
 import ambit2.rest.structure.ConformerURIReporter;
 
@@ -96,15 +97,15 @@ public class DatasetRDFWriter extends
 
 	public DatasetRDFWriter(Reference baseReference, ResourceDoc doc) {
 		this(new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(
-				baseReference), new PropertyURIReporter(baseReference),
+				RequestBase.of(baseReference)), new PropertyURIReporter(RequestBase.of(baseReference)),
 				new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(
-						baseReference));
+						RequestBase.of(baseReference)));
 	}
 
 	public DatasetRDFWriter(Request request, ResourceDoc doc) {
 		this(
 				new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(
-						request), new PropertyURIReporter(request));
+						RequestBase.of(request)), new PropertyURIReporter(RequestBase.of(request)));
 	}
 
 	public DatasetRDFWriter(
@@ -150,12 +151,12 @@ public class DatasetRDFWriter extends
 					getOutput().writeAttribute(RDF.getURI(), "about",
 							datasetIndividual);
 				else {
-					if (uriReporter.getResourceRef() == null)
+					if (getResourceRef() == null)
 						datasetIndividual = "-";
 					else
-						datasetIndividual = String.format("%s:%s", uriReporter
-								.getResourceRef().getScheme(), uriReporter
-								.getResourceRef().getHierarchicalPart());
+						datasetIndividual = String.format("%s:%s", getResourceRef()
+								.getScheme(), getResourceRef()
+								.getHierarchicalPart());
 				}
 				if (getLicenseURI() != null) {
 					getOutput().writeStartElement("dcterms", "license",
@@ -288,15 +289,15 @@ public class DatasetRDFWriter extends
 
 	protected String createDatasetURI(int datasetID) {
 
-		if (uriReporter.getResourceRef() == null) {
+		if (getResourceRef() == null) {
 			return null;
-		} else if (uriReporter.getResourceRef().getQueryAsForm()
+		} else if (getResourceRef().getQueryAsForm()
 				.getFirstValue(OpenTox.params.feature_uris.toString()) != null) {
 			return null;
 		} else {
 			if (datasetID <= 0)
-				return String.format("%s:%s", uriReporter.getResourceRef()
-						.getScheme(), uriReporter.getResourceRef()
+				return String.format("%s:%s", getResourceRef()
+						.getScheme(), getResourceRef()
 						.getHierarchicalPart());
 			else {
 				String datasetPrefix = String.format("/%s/%d",

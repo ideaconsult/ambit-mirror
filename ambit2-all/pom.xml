@@ -317,10 +317,10 @@
 		<module>ambit2-reactions</module>
 		<module>ambit2-rendering</module>
 		<module>ambit2-rest</module>
+		<module>ambit2-rest-common</module>
 		<module>ambit2-sln</module>
 		<module>ambit2-smarts</module>
 		<module>ambit2-smi23d</module>
-		<module>ambit2-some</module>
 		<module>ambit2-structure2name</module>
 		<module>ambit2-tautomers</module>
 		<module>ambit2-ui</module>
@@ -578,7 +578,7 @@
 		<!-- ambit 3.x versions <cdk.version>1.5.13</cdk.version> -->
 		<cdk.version>2.1.1</cdk.version>
 		<restnet.version>1.1.5-SNAPSHOT</restnet.version>
-		<modbcum.version>1.0.10-SNAPSHOT</modbcum.version>
+		<modbcum.version>1.1.0-SNAPSHOT</modbcum.version>
 		<dbunit.version>2.6.0</dbunit.version>
 		<slf4j.version>1.7.12</slf4j.version>
 		<!-- 

@@ -1,5 +1,6 @@
 package ambit2.rest.bookmark;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Context;
 import org.restlet.Request;
 import org.restlet.Response;
@@ -30,7 +31,7 @@ import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.q.update.AbstractUpdate;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
 public class BookmarkResource extends QueryResource<ReadBookmark, Bookmark> {
 
@@ -45,11 +46,11 @@ public class BookmarkResource extends QueryResource<ReadBookmark, Bookmark> {
 		if (variant.getMediaType().equals(MediaType.TEXT_CSV)) {
 			return new StringConvertor(
 					new BookmarkCSVReporter<IQueryRetrieval<Bookmark>>(
-							getRequest()), MediaType.TEXT_CSV, filenamePrefix);
+							RequestBase.of(getRequest())), MediaType.TEXT_CSV, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			return new StringConvertor(
 					new BookmarkURIReporter<IQueryRetrieval<Bookmark>>(
-							getRequest()), MediaType.TEXT_URI_LIST,
+							RequestBase.of(getRequest())), MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
@@ -64,7 +65,7 @@ public class BookmarkResource extends QueryResource<ReadBookmark, Bookmark> {
 					variant.getMediaType(), filenamePrefix);
 
 		} else {
-			return new StringConvertor(new BookmarkJSONReporter(getRequest()),
+			return new StringConvertor(new BookmarkJSONReporter(RequestBase.of(getRequest())),
 					MediaType.APPLICATION_JSON, filenamePrefix);
 		}
 	}
@@ -170,7 +171,7 @@ public class BookmarkResource extends QueryResource<ReadBookmark, Bookmark> {
 	@Override
 	protected QueryURIReporter<Bookmark, ReadBookmark> getURUReporter(
 			Request baseReference) throws ResourceException {
-		return new BookmarkURIReporter<ReadBookmark>(baseReference);
+		return new BookmarkURIReporter<ReadBookmark>(RequestBase.of(baseReference));
 	}
 
 	@Override

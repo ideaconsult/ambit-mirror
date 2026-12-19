@@ -5,13 +5,14 @@ import javax.xml.stream.XMLStreamWriter;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
 
 import org.restlet.Request;
 
 import ambit2.base.data.SubstanceRecord;
 import ambit2.db.substance.study.SubstanceStudyDetailsProcessor;
 import ambit2.rest.QueryStaXReporter;
+import ambit2.rest.RequestBase;
+import ambit2.rest.reporters.QueryURIReporter;
 
 public class SubstanceBundleStAXReporter
 		extends
@@ -51,7 +52,7 @@ public class SubstanceBundleStAXReporter
 	@Override
 	protected QueryURIReporter<SubstanceRecord, IQueryRetrieval<SubstanceRecord>> createURIReporter(
 			Request req, ResourceDoc doc) {
-		return new SubstanceURIReporter<>(req);
+		return new SubstanceURIReporter<>(RequestBase.of(req));
 	}
 
 	@Override

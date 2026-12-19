@@ -1,5 +1,6 @@
 package ambit2.rest.structure;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.util.Map;
 
@@ -63,7 +64,7 @@ import net.idea.modbcum.q.update.AbstractUpdate;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 import net.idea.restnet.i.task.ITask;
@@ -231,7 +232,7 @@ public class CompoundResource extends StructureQueryResource<IQueryRetrieval<ISt
 							getRequest().getRootRef().toString() + getCompoundInDatasetPrefix()),
 					ChemicalMediaType.THREECOL_ARFF, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
-			CompoundJSONReporter cmpreporter = new CompoundJSONReporter(getTemplate(), getGroupProperties(), folders,
+			CompoundJSONReporter cmpreporter = new CompoundJSONRequestReporter(getTemplate(), getGroupProperties(), folders,
 					bundles, getRequest(), getRequest().getRootRef().toString() + getCompoundInDatasetPrefix(),
 					includeMol, null);
 			return new OutputWriterConvertor<IStructureRecord, QueryStructureByID>(cmpreporter,
@@ -241,7 +242,7 @@ public class CompoundResource extends StructureQueryResource<IQueryRetrieval<ISt
 			String jsonpcallback = getParams().getFirstValue("jsonp");
 			if (jsonpcallback == null)
 				jsonpcallback = getParams().getFirstValue("callback");
-			CompoundJSONReporter cmpreporter = new CompoundJSONReporter(getTemplate(), getGroupProperties(), folders,
+			CompoundJSONReporter cmpreporter = new CompoundJSONRequestReporter(getTemplate(), getGroupProperties(), folders,
 					bundles, getRequest(), getRequest().getRootRef().toString() + getCompoundInDatasetPrefix(),
 					includeMol, jsonpcallback);
 			return new OutputWriterConvertor<IStructureRecord, QueryStructureByID>(cmpreporter,
@@ -270,7 +271,7 @@ public class CompoundResource extends StructureQueryResource<IQueryRetrieval<ISt
 							getTemplate(), getGroupProperties()),
 					variant.getMediaType(), filenamePrefix);
 		} else {
-			CompoundJSONReporter cmpreporter = new CompoundJSONReporter(getTemplate(), getGroupProperties(), folders,
+			CompoundJSONReporter cmpreporter = new CompoundJSONRequestReporter(getTemplate(), getGroupProperties(), folders,
 					bundles, getRequest(), getRequest().getRootRef().toString() + getCompoundInDatasetPrefix(),
 					includeMol, null);
 			return new OutputWriterConvertor<IStructureRecord, QueryStructureByID>(cmpreporter,
@@ -317,7 +318,7 @@ public class CompoundResource extends StructureQueryResource<IQueryRetrieval<ISt
 	}
 
 	protected QueryURIReporter getURIReporter() {
-		return new CompoundURIReporter<QueryStructureByID>(getCompoundInDatasetPrefix(), getRequest(), false);
+		return new CompoundURIReporter<QueryStructureByID>(getCompoundInDatasetPrefix(), RequestBase.of(getRequest()), false);
 	}
 
 	protected IQueryRetrieval<IStructureRecord> createSingleQuery(String property, String cond, String key,

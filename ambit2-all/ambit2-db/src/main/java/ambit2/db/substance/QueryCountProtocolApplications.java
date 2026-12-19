@@ -93,7 +93,7 @@ public class QueryCountProtocolApplications<F extends SubstanceByCategoryFacet> 
 			return sql_dataavailability;
 		}
 		case detail: {
-			String d = "";
+			String d = " where ";
 			if (getFieldname() != null) {
 				b.append(d);
 				b.append(w_topcategory);

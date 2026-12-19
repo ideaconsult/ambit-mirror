@@ -1,12 +1,13 @@
 package ambit2.rest.model;
 
+import ambit2.rest.RequestBase;
 import java.util.logging.Level;
 
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 
 import org.restlet.Context;
@@ -40,12 +41,12 @@ public class ModelRDFReporter<Q extends IQueryRetrieval<ModelQueryResults>> exte
 	protected PropertyURIReporter propertyReporter;
 	public ModelRDFReporter(Request request, MediaType mediaType) {
 		super(request,mediaType);
-		propertyReporter = new PropertyURIReporter(request);
+		propertyReporter = new PropertyURIReporter(RequestBase.of(request));
 	}
 	@Override
 	protected QueryURIReporter<ModelQueryResults, IQueryRetrieval<ModelQueryResults>> createURIReporter(
 			Request req,ResourceDoc doc) {
-		return new ModelURIReporter(req);
+		return new ModelURIReporter(RequestBase.of(req));
 	}
 	public void header(OntModel output, Q query) {
 		super.header(output,query);
@@ -128,7 +129,7 @@ public class ModelRDFReporter<Q extends IQueryRetrieval<ModelQueryResults>> exte
 		RDFPropertyIterator reader = null;
 		try {
 			reader = new RDFPropertyIterator(reference,referer);
-			reader.setBaseReference(uriReporter.getBaseReference());
+			reader.setBaseReference(uriReporter.getBaseReference() == null ? null : new Reference(uriReporter.getBaseReference()));
 			while (reader.hasNext()) {
 				Property property = reader.next();
 				Individual feature = getJenaModel().createIndividual(propertyReporter.getURI(property),

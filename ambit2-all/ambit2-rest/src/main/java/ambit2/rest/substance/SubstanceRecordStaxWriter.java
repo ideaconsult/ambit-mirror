@@ -3,13 +3,13 @@ package ambit2.rest.substance;
 import java.util.List;
 
 import net.idea.modbcum.i.IQueryRetrieval;
-import net.idea.restnet.db.QueryURIReporter;
 import ambit2.base.data.SubstanceRecord;
 import ambit2.base.data.study.EffectRecord;
 import ambit2.base.data.study.IParams;
 import ambit2.base.data.study.Protocol;
 import ambit2.base.data.study.ProtocolApplication;
 import ambit2.rest.dataset.AbstractStaxRDFWriter;
+import ambit2.rest.reporters.QueryURIReporter;
 
 import com.hp.hpl.jena.vocabulary.DC;
 import com.hp.hpl.jena.vocabulary.DCTerms;

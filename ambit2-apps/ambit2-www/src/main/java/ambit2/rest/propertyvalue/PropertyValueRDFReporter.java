@@ -1,10 +1,11 @@
 package ambit2.rest.propertyvalue;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 
 import org.restlet.Request;
@@ -42,13 +43,13 @@ public class PropertyValueRDFReporter<T> extends QueryRDFReporter<T, IQueryRetri
 
     public PropertyValueRDFReporter(Request req, MediaType mediaType) {
 	super(req, mediaType);
-	propertyReporter = new PropertyURIReporter(req);
-	referenceReporter = new ReferenceURIReporter(req);
+	propertyReporter = new PropertyURIReporter(RequestBase.of(req));
+	referenceReporter = new ReferenceURIReporter(RequestBase.of(req));
     }
 
     @Override
     protected QueryURIReporter<T, IQueryRetrieval<T>> createURIReporter(Request req, ResourceDoc doc) {
-	return new PropertyValueURIReporter<T, IQueryRetrieval<T>>(req);
+	return new PropertyValueURIReporter<T, IQueryRetrieval<T>>(RequestBase.of(req));
     }
 
     public Individual jenaProcess(Property property) throws AmbitException {

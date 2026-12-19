@@ -12,8 +12,6 @@ import net.idea.restnet.i.task.ITaskResult;
 import net.idea.restnet.i.task.ITaskStorage;
 
 import org.restlet.Context;
-import org.restlet.Request;
-import org.restlet.data.Reference;
 import org.restlet.resource.ResourceException;
 
 import ambit2.base.json.JSONUtils;
@@ -31,11 +29,7 @@ public class TaskJSONReporter<USERID> extends TaskURIReporter<USERID> {
 	super(storage);
     }
 
-    public TaskJSONReporter(ITaskStorage<USERID> storage, Request request) {
-	super(storage, request);
-    }
-
-    protected TaskJSONReporter(ITaskStorage<USERID> storage, Reference baseRef) {
+    public TaskJSONReporter(ITaskStorage<USERID> storage, String baseRef) {
 	super(storage, baseRef);
     }
 

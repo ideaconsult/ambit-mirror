@@ -41,7 +41,7 @@ public class CallableSubstancePropertyCreatorTest extends DbUnitTest {
 		p.put("pH", v);
 		Assert.assertEquals("{\"pH\":{\"loValue\":4.26}}", p.toString());
 		try {
-			PropertyURIReporter reporter = new PropertyURIReporter(new Reference("http://localhost:8081/ambit2"));
+			PropertyURIReporter reporter = new PropertyURIReporter("http://localhost:8081/ambit2");
 			CallableSubstancePropertyCreator callable = new CallableSubstancePropertyCreator(reporter, Method.POST,
 					form, null, null);
 			TaskResult task = callable.call();
@@ -75,7 +75,7 @@ public class CallableSubstancePropertyCreatorTest extends DbUnitTest {
 		Assert.assertEquals("{\"Sampling time\":{\"loValue\":7,\"unit\":\"d\"}}", p.toString());
 
 		try {
-			PropertyURIReporter reporter = new PropertyURIReporter(new Reference("http://localhost:8081/ambit2"));
+			PropertyURIReporter reporter = new PropertyURIReporter("http://localhost:8081/ambit2");
 			CallableSubstancePropertyCreator callable = new CallableSubstancePropertyCreator(reporter, Method.POST,
 					form, null, null);
 			TaskResult task = callable.call();
@@ -117,7 +117,7 @@ public class CallableSubstancePropertyCreatorTest extends DbUnitTest {
 		Assert.assertTrue(file.exists());
 
 		try {
-			PropertyURIReporter reporter = new PropertyURIReporter(new Reference("http://localhost:8081/ambit2"));
+			PropertyURIReporter reporter = new PropertyURIReporter("http://localhost:8081/ambit2");
 			CallableSubstancePropertyCreator callable = new CallableSubstancePropertyCreator(reporter, Method.POST,
 					file, MediaType.APPLICATION_RDF_XML, null, null);
 			TaskResult task = callable.call();

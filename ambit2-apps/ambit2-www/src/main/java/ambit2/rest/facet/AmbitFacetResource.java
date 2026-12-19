@@ -1,5 +1,6 @@
 package ambit2.rest.facet;
 
+import ambit2.rest.RequestBase;
 import java.sql.Connection;
 import java.util.HashMap;
 import java.util.Map;
@@ -93,7 +94,7 @@ public abstract class AmbitFacetResource<FACET extends IFacet<String>, Q extends
 					null), MediaType.APPLICATION_JSON, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			return new OutputWriterConvertor(
-					new FacetURIReporter(getRequest()),
+					new FacetURIReporter(RequestBase.of(getRequest())),
 					MediaType.TEXT_URI_LIST, filenamePrefix);
 		} else if (variant.getMediaType().equals(
 				ChemicalMediaType.APPLICATION_FACETJSON)) {
@@ -105,7 +106,7 @@ public abstract class AmbitFacetResource<FACET extends IFacet<String>, Q extends
 	}
 
 	protected QueryReporter createJSONReporter(Request request, String jsonp) {
-		return new FacetJSONReporter(request, jsonp);
+		return new FacetJSONReporter(RequestBase.of(request), jsonp);
 	}
 
 	protected Template getProperty(String[] propertyURI, int max)

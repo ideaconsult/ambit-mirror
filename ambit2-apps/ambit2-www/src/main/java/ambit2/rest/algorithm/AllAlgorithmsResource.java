@@ -1,5 +1,6 @@
 package ambit2.rest.algorithm;
 
+import ambit2.rest.RequestBase;
 import java.io.Writer;
 import java.util.Iterator;
 import java.util.logging.Level;
@@ -70,7 +71,7 @@ public class AllAlgorithmsResource extends AlgorithmListResource {
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			AlgorithmURIReporter r = new AlgorithmURIReporter(getRequest()) {
+			AlgorithmURIReporter r = new AlgorithmURIReporter(RequestBase.of(getRequest())) {
 				/**
 				 * 
 				 */
@@ -87,14 +88,14 @@ public class AllAlgorithmsResource extends AlgorithmListResource {
 			};
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
-			AlgorithmJSONReporter r = new AlgorithmJSONReporter(getRequest());
+			AlgorithmJSONReporter r = new AlgorithmJSONReporter(RequestBase.of(getRequest()));
 			return new StringConvertor(r, MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JAVASCRIPT)) {
 			Form params = getResourceRef(getRequest()).getQueryAsForm();
 			String jsonpcallback = params.getFirstValue("jsonp");
 			if (jsonpcallback == null)
 				jsonpcallback = params.getFirstValue("callback");
-			AlgorithmJSONReporter r = new AlgorithmJSONReporter(getRequest(), jsonpcallback);
+			AlgorithmJSONReporter r = new AlgorithmJSONReporter(RequestBase.of(getRequest()), jsonpcallback);
 			return new StringConvertor(r, MediaType.APPLICATION_JAVASCRIPT);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(MediaType.APPLICATION_RDF_TURTLE)
@@ -104,7 +105,7 @@ public class AllAlgorithmsResource extends AlgorithmListResource {
 			return new StringConvertor(new AlgorithmRDFReporter(getRequest(), variant.getMediaType()),
 					variant.getMediaType(), filenamePrefix);
 		} else {
-			AlgorithmJSONReporter r = new AlgorithmJSONReporter(getRequest());
+			AlgorithmJSONReporter r = new AlgorithmJSONReporter(RequestBase.of(getRequest()));
 			return new StringConvertor(r, MediaType.APPLICATION_JSON);
 		}
 
@@ -167,8 +168,8 @@ public class AllAlgorithmsResource extends AlgorithmListResource {
 					TaskResult modelRef = modelCreator.call();
 					ModelQueryResults model = modelCreator.getModel();
 					Structure2DProcessor predictor = new Structure2DProcessor(getRequest().getRootRef(), model,
-							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(getRequest()),
-							new PropertyURIReporter(getRequest()), null);
+							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(getRequest())),
+							new PropertyURIReporter(RequestBase.of(getRequest())), null);
 
 					return new CallableStructureOptimizer(form, getRequest().getRootRef(), getContext(),
 							(Structure2DProcessor) predictor, token, getRequest().getResourceRef().toString(),
@@ -216,7 +217,7 @@ public class AllAlgorithmsResource extends AlgorithmListResource {
 					}
 
 					DescriptorPredictor predictor = new DescriptorPredictor(getRequest().getRootRef(), model,
-							modelReporter, new PropertyURIReporter(getRequest()), null);
+							modelReporter, new PropertyURIReporter(RequestBase.of(getRequest())), null);
 					return new CallableDescriptorCalculator(form, getRequest().getRootRef(), getContext(), predictor,
 							token, getRequest().getResourceRef().toString(), getClientInfo());
 				} catch (ResourceException x) {

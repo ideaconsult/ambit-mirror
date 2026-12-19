@@ -298,6 +298,10 @@ public class AlgorithmPileTest {
 					"toxtree.plugins.verhaar2.VerhaarScheme2", null, new String[] { AlgorithmType.Rules.toString() },
 					"http://www.opentox.org/echaEndpoints.owl#Acute_toxicity_to_fish_lethality",
 					Algorithm.requires.structure, "http://ambit.sourceforge.net/descriptors.owl#toxtreeverhaar2" },
+			{ "toxtreefuncgroups", "ToxTree:ISS Functional groups", "toxtree.plugins.func.FuncRules", null,
+					new String[] { AlgorithmType.Rules.toString() },
+					"http://www.opentox.org/echaEndpoints.owl#FunctionalGroups", Algorithm.requires.structure,
+					"http://ambit.sourceforge.net/descriptors.owl#toxtreefuncgroups" },
 			{ "toxtreeeye", "ToxTree: Eye irritation", "eye.EyeIrritationRules",
 					new Property[] { new Property("MolWeight", "A", toxTreeReference),
 							new Property("Melting Point", "\u2103", toxTreeReference),
@@ -636,12 +640,6 @@ public class AlgorithmPileTest {
 					"ambit2.rest.algorithm.descriptors.DragonDescriptorWeb", null,
 					new String[] { AlgorithmType.DescriptorCalculation.toString() }, "", Algorithm.requires.structure,
 					"http://ambit.sourceforge.net/descriptors.owl#dragon" },
-
-			{ "ambit2.some.DescriptorSOMEShell",
-					"Site Of Metabolism Estimator (SOME) Bioinformatics (2009) 25(10):1251-1258.",
-					"ambit2.some.DescriptorSOMEShell", null,
-					new String[] { AlgorithmType.DescriptorCalculation.toString() }, "", Algorithm.requires.structure,
-					"http://ambit.sourceforge.net/descriptors.owl#SOME" },
 
 			{ "ambit2.descriptors.InChI", "InChI 1.03", "ambit2.descriptors.InChI", null,
 					new String[] { AlgorithmType.DescriptorCalculation.toString() }, null, Algorithm.requires.structure,

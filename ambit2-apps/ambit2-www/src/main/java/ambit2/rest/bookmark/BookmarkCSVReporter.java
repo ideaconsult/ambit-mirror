@@ -7,9 +7,8 @@ import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.modbcum.r.QueryReporter;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
-import org.restlet.Request;
 
 import ambit2.base.data.Bookmark;
 
@@ -20,7 +19,7 @@ public class BookmarkCSVReporter<Q extends IQueryRetrieval<Bookmark>> extends Qu
     private static final long serialVersionUID = 2305769340857680909L;
     protected QueryURIReporter<Bookmark, IQueryRetrieval<Bookmark>> uriReporter;
 
-    public BookmarkCSVReporter(Request baseRef) {
+    public BookmarkCSVReporter(String baseRef) {
 	super();
 	uriReporter = new BookmarkURIReporter<IQueryRetrieval<Bookmark>>(baseRef);
     }

@@ -1,5 +1,6 @@
 package ambit2.rest.loom;
 
+import ambit2.rest.RequestBase;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -160,7 +161,7 @@ public class PingResource extends CatalogResource<ITask<ITaskResult, String>> {
 			};
 			return new StringConvertor(reporter, MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			return new StringConvertor(new CatalogURIReporter<T>(getRequest()) {
+			return new StringConvertor(new CatalogURIReporter<T>(RequestBase.of(getRequest())) {
 
 				private static final long serialVersionUID = -1928996919350493544L;
 

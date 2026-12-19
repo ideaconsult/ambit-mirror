@@ -1,5 +1,6 @@
 package ambit2.rest.bundle;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Request;
 import org.restlet.data.MediaType;
 import org.restlet.data.Reference;
@@ -22,7 +23,7 @@ import net.idea.modbcum.q.update.AbstractUpdate;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 
 abstract public class AbstractMetadataResource<M extends ISourceDataset>
@@ -61,10 +62,10 @@ abstract public class AbstractMetadataResource<M extends ISourceDataset>
 		if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			return new OutputWriterConvertor(
 					new MetadatasetJSONReporter<IQueryRetrieval<M>, M>(
-							getRequest()), MediaType.APPLICATION_JSON);
+							RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			return new StringConvertor(
-					new DatasetURIReporter<IQueryRetrieval<M>, M>(getRequest()),
+					new DatasetURIReporter<IQueryRetrieval<M>, M>(RequestBase.of(getRequest())),
 					MediaType.TEXT_URI_LIST, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(
@@ -86,13 +87,13 @@ abstract public class AbstractMetadataResource<M extends ISourceDataset>
 			// default json
 			return new OutputWriterConvertor(
 					new MetadatasetJSONReporter<IQueryRetrieval<M>, M>(
-							getRequest()), MediaType.APPLICATION_JSON);
+							RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 	}
 
 	@Override
 	protected QueryURIReporter<M, IQueryRetrieval<M>> getURUReporter(
 			Request baseReference) throws ResourceException {
-		return new MetadatasetURIReporter<IQueryRetrieval<M>, M>(baseReference);
+		return new MetadatasetURIReporter<IQueryRetrieval<M>, M>(RequestBase.of(baseReference));
 	}
 
 	/**

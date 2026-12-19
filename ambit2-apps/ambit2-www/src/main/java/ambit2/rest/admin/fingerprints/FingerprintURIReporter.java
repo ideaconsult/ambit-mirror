@@ -1,10 +1,8 @@
 package ambit2.rest.admin.fingerprints;
 
 import net.idea.modbcum.i.IQueryRetrieval;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
-import org.restlet.Request;
-import org.restlet.data.Reference;
 
 import ambit2.db.update.fp.IFingerprint;
 import ambit2.descriptors.processors.FPTable;
@@ -17,11 +15,8 @@ public class FingerprintURIReporter<Q extends IQueryRetrieval<IFingerprint<FPTab
 	 */
 	private static final long serialVersionUID = -6959244677366115189L;
 
-	public FingerprintURIReporter(Reference baseRef) {
+	public FingerprintURIReporter(String baseRef) {
 		super(baseRef);
-	}
-	public FingerprintURIReporter(Request request) {
-		super(request);
 	}
 
 

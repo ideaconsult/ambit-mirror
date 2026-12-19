@@ -152,7 +152,7 @@ public class PropertyAnnotationResourceTest extends ResourceTest {
 		p.setNominal(true);
 		PropertyRDFReporter.addToModel(model, p,
 				new PropertyURIReporter(
-						new Reference(String.format("http://localhost:%d%s", port, PropertyResource.featuredef))),
+						String.format("http://localhost:%d%s", port, PropertyResource.featuredef)),
 				new ReferenceURIReporter());
 		StringWriter writer = new StringWriter();
 		model.write(writer, "RDF/XML");
@@ -183,7 +183,7 @@ public class PropertyAnnotationResourceTest extends ResourceTest {
 		OntModel model = OT.createModel();
 		PropertyRDFReporter.addToModel(model, p,
 				new PropertyURIReporter(
-						new Reference(String.format("http://localhost:%d%s", port, PropertyResource.featuredef))),
+						String.format("http://localhost:%d%s", port, PropertyResource.featuredef)),
 				new ReferenceURIReporter());
 		StringWriter writer = new StringWriter();
 		model.write(writer, "RDF/XML");

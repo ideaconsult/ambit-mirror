@@ -4,9 +4,8 @@ import java.io.Writer;
 
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
-import org.restlet.Request;
 
 import ambit2.base.data.Bookmark;
 import ambit2.base.json.JSONUtils;
@@ -20,12 +19,12 @@ public class BookmarkJSONReporter<Q extends IQueryRetrieval<Bookmark>> extends Q
     protected String comma = null;
     protected String jsonpCallback = null;
 
-    public BookmarkJSONReporter(Request request) {
-	this(request, null);
+    public BookmarkJSONReporter(String baseRef) {
+	this(baseRef, null);
     }
 
-    public BookmarkJSONReporter(Request request, String jsonpcallback) {
-	super(request);
+    public BookmarkJSONReporter(String baseRef, String jsonpcallback) {
+	super(baseRef);
 	this.jsonpCallback = JSONUtils.jsonSanitizeCallback(jsonpcallback);
     }
 

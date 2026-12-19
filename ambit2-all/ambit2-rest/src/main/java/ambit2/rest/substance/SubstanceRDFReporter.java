@@ -40,7 +40,9 @@ import ambit2.base.relation.composition.CompositionRelation;
 import ambit2.base.ro.SubstanceRecordAnnotationProcessor;
 import ambit2.core.io.json.SubstanceStudyParser;
 import ambit2.db.substance.study.SubstanceStudyDetailsProcessor;
+import ambit2.rest.RequestBase;
 import ambit2.rest.property.PropertyURIReporter;
+import ambit2.rest.reporters.RestnetURIReporterAdapter;
 import ambit2.rest.structure.CompoundURIReporter;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.facet.IFacet;
@@ -69,8 +71,8 @@ public class SubstanceRDFReporter<Q extends IQueryRetrieval<SubstanceRecord>>
 		this.annotator=annotator;
 		if (request != null) {
 			base = request.getRootRef().toString();
-			propertyReporter = new PropertyURIReporter(request);
-			compoundReporter = new CompoundURIReporter(base);
+			propertyReporter = new PropertyURIReporter(RequestBase.of(request));
+			compoundReporter = new CompoundURIReporter(base, null);
 		}
 		init();
 	}
@@ -115,7 +117,8 @@ public class SubstanceRDFReporter<Q extends IQueryRetrieval<SubstanceRecord>>
 	@Override
 	protected QueryURIReporter<SubstanceRecord, IQueryRetrieval<SubstanceRecord>> createURIReporter(Request req,
 			ResourceDoc doc) {
-		return new SubstanceURIReporter<>(req);
+		return new RestnetURIReporterAdapter<SubstanceRecord, IQueryRetrieval<SubstanceRecord>>(req,
+				new SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>>(RequestBase.of(req)));
 	}
 
 	@Override

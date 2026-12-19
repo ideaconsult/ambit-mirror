@@ -1,5 +1,6 @@
 package ambit2.rest.aa.opensso.users;
 
+import ambit2.rest.RequestBase;
 import java.io.Writer;
 import java.util.Iterator;
 import java.util.Map;
@@ -72,7 +73,7 @@ public class OpenSSOUserResource extends CatalogResource<OpenSSOUser> {
 			throws AmbitException, ResourceException {
 
 		// if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-		return new StringConvertor(new OpenSSOUsersURIReporter(getRequest()) {
+		return new StringConvertor(new OpenSSOUsersURIReporter(RequestBase.of(getRequest())) {
 			/**
 			     * 
 			     */

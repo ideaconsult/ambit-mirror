@@ -1,5 +1,6 @@
 package ambit2.rest.structure.tautomers;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -42,7 +43,7 @@ public class QueryStructureRelationResource<Q extends IQueryRetrieval<StructureR
 	}
 	@Override
 	protected QueryAbstractReporter createJSONReporter(String callback) {
-		return new StructureRelationJSONReporter(getRequest());
+		return new StructureRelationJSONReporter(RequestBase.of(getRequest()));
 	}
 	@Override
 	public String getTemplateName() {

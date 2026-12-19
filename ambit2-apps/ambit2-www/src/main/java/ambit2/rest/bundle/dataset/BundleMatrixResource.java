@@ -1,5 +1,6 @@
 package ambit2.rest.bundle.dataset;
 
+import ambit2.rest.RequestBase;
 import java.io.File;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -232,7 +233,7 @@ public class BundleMatrixResource extends
 
 		Connection conn = null;
 		try {
-			DatasetURIReporter r = new DatasetURIReporter(getRequest());
+			DatasetURIReporter r = new DatasetURIReporter(RequestBase.of(getRequest()));
 			DBConnection dbc = new DBConnection(getApplication().getContext(),
 					getConfigFile());
 			conn = dbc.getConnection(30, true, 8);
@@ -309,7 +310,7 @@ public class BundleMatrixResource extends
 
 				Connection conn = null;
 				try {
-					DatasetURIReporter r = new DatasetURIReporter(getRequest());
+					DatasetURIReporter r = new DatasetURIReporter(RequestBase.of(getRequest()));
 					DBConnection dbc = new DBConnection(getApplication()
 							.getContext(), getConfigFile());
 					conn = dbc.getConnection(30, true, 8);
@@ -383,8 +384,8 @@ public class BundleMatrixResource extends
 							file,
 							getRootRef(),
 							getContext(),
-							new SubstanceURIReporter(getRequest().getRootRef()),
-							new DatasetURIReporter(getRequest().getRootRef()),
+							new SubstanceURIReporter(RequestBase.of(getRequest())),
+							new DatasetURIReporter(RequestBase.of(getRequest())),
 							token, getRequest().getResourceRef().toString(),getClientInfo());
 					callable.setBundle(bundle);
 					callable.setClearComposition(false);
@@ -448,9 +449,8 @@ public class BundleMatrixResource extends
 					CallableStudyBundleImporter<String> callable = new CallableStudyBundleImporter<String>(
 							items, CallableFileUpload.field_files,
 							CallableFileUpload.field_config, getRootRef(),
-							getContext(), new SubstanceURIReporter(getRequest()
-									.getRootRef()), new DatasetURIReporter(
-									getRequest().getRootRef()), token,
+							getContext(), new SubstanceURIReporter(RequestBase.of(getRequest())),
+							new DatasetURIReporter(RequestBase.of(getRequest())), token,
 							getRequest().getResourceRef().toString(),getClientInfo());
 					callable.setBundle(bundle);
 					callable.setClearComposition(clearComposition);

@@ -10,7 +10,6 @@ import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 import net.idea.modbcum.p.batch.AbstractBatchProcessor;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
 
 import org.restlet.Request;
 
@@ -24,7 +23,9 @@ import ambit2.db.readers.RetrieveGroupedValuesByAlias;
 import ambit2.db.readers.RetrieveProfileValues;
 import ambit2.db.readers.RetrieveProfileValues.SearchMode;
 import ambit2.rest.QueryStaXReporter;
+import ambit2.rest.RequestBase;
 import ambit2.rest.property.PropertyURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import ambit2.rest.structure.CompoundURIReporter;
 import ambit2.rest.structure.ConformerURIReporter;
 
@@ -107,8 +108,8 @@ public class DatasetRDFStaxReporter<Q extends IQueryRetrieval<IStructureRecord>>
 			ResourceDoc doc) {
 		return new DatasetRDFWriter(
 				new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(
-						compoundInDatasetPrefix, request, false),
-				new PropertyURIReporter(request));
+						compoundInDatasetPrefix, RequestBase.of(request), false),
+				new PropertyURIReporter(RequestBase.of(request)));
 	}
 
 	@Override
@@ -130,7 +131,7 @@ public class DatasetRDFStaxReporter<Q extends IQueryRetrieval<IStructureRecord>>
 	protected QueryURIReporter<IStructureRecord, IQueryRetrieval<IStructureRecord>> createURIReporter(
 			Request req, ResourceDoc doc) {
 		return new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(
-				compoundInDatasetPrefix, req, false);
+				compoundInDatasetPrefix, RequestBase.of(req), false);
 	}
 
 	protected void initProcessors() {

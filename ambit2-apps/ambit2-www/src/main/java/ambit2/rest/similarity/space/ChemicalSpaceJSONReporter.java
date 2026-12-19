@@ -1,5 +1,6 @@
 package ambit2.rest.similarity.space;
 
+import ambit2.rest.RequestBase;
 import java.io.Writer;
 import java.util.Map;
 import java.util.TreeMap;
@@ -66,7 +67,7 @@ public class ChemicalSpaceJSONReporter<Q extends IQueryRetrieval<ChemSpaceCell>>
 	super();
 	this.request = request;
 	this.baseReference = request.getRootRef();
-	cmpReporter = new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(request);
+	cmpReporter = new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(RequestBase.of(request));
 	this.property = property;
     }
 

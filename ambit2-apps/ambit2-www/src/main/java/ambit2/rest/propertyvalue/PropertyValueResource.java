@@ -1,5 +1,6 @@
 package ambit2.rest.propertyvalue;
 
+import ambit2.rest.RequestBase;
 import java.io.Serializable;
 
 import org.restlet.Context;
@@ -24,7 +25,7 @@ import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
 public class PropertyValueResource<T extends Serializable> extends
 		QueryResource<IQueryRetrieval<T>, T> {
@@ -86,7 +87,7 @@ public class PropertyValueResource<T extends Serializable> extends
 	protected QueryURIReporter<T, IQueryRetrieval<T>> getURUReporter(
 			Request baseReference) throws ResourceException {
 		PropertyValueURIReporter reporter = new PropertyValueURIReporter<T, IQueryRetrieval<T>>(
-				baseReference);
+				RequestBase.of(baseReference));
 		if (queryObject instanceof AbstractQuery) {
 			if (((AbstractQuery) queryObject).getValue() instanceof IStructureRecord)
 				reporter.setRecord((IStructureRecord) ((AbstractQuery) queryObject)

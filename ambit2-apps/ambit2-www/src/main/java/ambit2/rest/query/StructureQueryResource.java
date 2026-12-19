@@ -1,5 +1,6 @@
 package ambit2.rest.query;
 
+import ambit2.rest.RequestBase;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.sql.Connection;
@@ -58,7 +59,7 @@ import ambit2.rest.dataset.ARFF3ColResourceReporter;
 import ambit2.rest.dataset.ARFFResourceReporter;
 import ambit2.rest.dataset.DatasetRDFReporter;
 import ambit2.rest.dataset.DatasetRDFStaxReporter;
-import ambit2.rest.structure.CompoundJSONReporter;
+import ambit2.rest.structure.CompoundJSONRequestReporter;
 import ambit2.rest.structure.ConformerURIReporter;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
@@ -319,7 +320,7 @@ public abstract class StructureQueryResource<Q extends IQueryRetrieval<IStructur
 					createTXTReporter(), MediaType.TEXT_PLAIN);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			ConformerURIReporter<QueryStructureByID> reporter = new ConformerURIReporter<QueryStructureByID>(
-					getCompoundInDatasetPrefix(), getRequest(),
+					getCompoundInDatasetPrefix(), RequestBase.of(getRequest()),
 					queryObject.isPrescreen());
 			return new StringConvertor(reporter, MediaType.TEXT_URI_LIST,
 					filenamePrefix);
@@ -337,7 +338,7 @@ public abstract class StructureQueryResource<Q extends IQueryRetrieval<IStructur
 					MediaType.IMAGE_GIF);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			return new OutputWriterConvertor<IStructureRecord, QueryStructureByID>(
-					new CompoundJSONReporter(getTemplate(),
+					new CompoundJSONRequestReporter(getTemplate(),
 							getGroupProperties(), folders, bundles,
 							getRequest(), getRequest().getRootRef().toString()
 									+ getCompoundInDatasetPrefix(), includeMol,
@@ -348,7 +349,7 @@ public abstract class StructureQueryResource<Q extends IQueryRetrieval<IStructur
 			if (jsonpcallback == null)
 				jsonpcallback = getParams().getFirstValue("callback");
 			return new OutputWriterConvertor<IStructureRecord, QueryStructureByID>(
-					new CompoundJSONReporter(getTemplate(),
+					new CompoundJSONRequestReporter(getTemplate(),
 							getGroupProperties(), folders, bundles,
 							getRequest(), getRequest().getRootRef().toString()
 									+ getCompoundInDatasetPrefix(), includeMol,

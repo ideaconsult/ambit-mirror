@@ -1,5 +1,6 @@
 package ambit2.rest.substance.study;
 
+import ambit2.rest.RequestBase;
 import java.util.Map;
 
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -63,12 +64,12 @@ public class SubstanceStudyResource<Q extends IQueryRetrieval<ProtocolApplicatio
 		if (variant.getMediaType().equals(MediaType.APPLICATION_JAVASCRIPT)) {
 			String jsonpcallback = getParams().getFirstValue("jsonp");
 			if (jsonpcallback==null) jsonpcallback = getParams().getFirstValue("callback");
-			SubstanceStudyJSONReporter cmpreporter = new SubstanceStudyJSONReporter(getRequest(),jsonpcallback);
+			SubstanceStudyJSONReporter cmpreporter = new SubstanceStudyJSONReporter(RequestBase.of(getRequest()),jsonpcallback);
 			return new OutputWriterConvertor<ProtocolApplication, Q>(
 					cmpreporter,
 					MediaType.APPLICATION_JAVASCRIPT,filenamePrefix);
 		} else { //json by default
-			SubstanceStudyJSONReporter cmpreporter = new SubstanceStudyJSONReporter(getRequest(),null);
+			SubstanceStudyJSONReporter cmpreporter = new SubstanceStudyJSONReporter(RequestBase.of(getRequest()),null);
 			return new OutputWriterConvertor<ProtocolApplication, Q>(
 					cmpreporter,
 					MediaType.APPLICATION_JSON,filenamePrefix);

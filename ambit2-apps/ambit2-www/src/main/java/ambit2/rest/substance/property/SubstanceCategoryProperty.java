@@ -1,5 +1,6 @@
 package ambit2.rest.substance.property;
 
+import ambit2.rest.RequestBase;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -102,12 +103,12 @@ public class SubstanceCategoryProperty extends
 			if (jsonpcallback == null)
 				jsonpcallback = getParams().getFirstValue("callback");
 			EffectRecordJSONReporter cmpreporter = new EffectRecordJSONReporter(
-					getRequest(), jsonpcallback);
+					RequestBase.of(getRequest()), jsonpcallback);
 			return new StringConvertor(cmpreporter,
 					MediaType.APPLICATION_JAVASCRIPT, filenamePrefix);
 		} else { // json by default
 			EffectRecordJSONReporter cmpreporter = new EffectRecordJSONReporter(
-					getRequest(), null);
+					RequestBase.of(getRequest()), null);
 			return new StringConvertor(cmpreporter, MediaType.APPLICATION_JSON,
 					filenamePrefix);
 		}

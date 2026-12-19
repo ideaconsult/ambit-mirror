@@ -21,7 +21,7 @@ public class CallableWekaModelCreatorTest extends ResourceTest {
 		Form form = new Form();
 		form.add("dataset_uri", DatasetReporterTest.class.getResource("/input.rdf").toString());
 		form.add("target", "http://ambit.uni-plovdiv.bg:8080/ambit2/feature/11938");
-		ModelURIReporter uriReporter = new ModelURIReporter(null,new ResourceDoc());
+		ModelURIReporter uriReporter = new ModelURIReporter((String) null);
 		
 		CallableWekaModelCreator c = new CallableWekaModelCreator(
 				form,

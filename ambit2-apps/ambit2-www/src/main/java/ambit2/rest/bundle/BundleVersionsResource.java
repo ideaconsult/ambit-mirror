@@ -1,5 +1,6 @@
 package ambit2.rest.bundle;
 
+import ambit2.rest.RequestBase;
 import java.sql.Connection;
 import java.util.Set;
 import java.util.TreeSet;
@@ -100,7 +101,7 @@ public class BundleVersionsResource extends BundleMetadataResource {
 
 	Connection conn = null;
 	try {
-	    DatasetURIReporter r = new DatasetURIReporter(getRequest());
+	    DatasetURIReporter r = new DatasetURIReporter(RequestBase.of(getRequest()));
 	    DBConnection dbc = new DBConnection(getApplication().getContext(), getConfigFile());
 	    conn = dbc.getConnection(30,true,8);
 	    return new CallableBundleVersionCreator(bundle, r, method, form, conn, getToken());

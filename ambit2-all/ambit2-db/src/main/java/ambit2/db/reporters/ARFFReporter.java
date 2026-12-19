@@ -3,9 +3,11 @@ package ambit2.db.reporters;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.util.logging.Level;
 
@@ -71,8 +73,7 @@ public class ARFFReporter<Q extends IQueryRetrieval<IStructureRecord>> extends Q
 
     protected Writer createTempWriter() throws IOException {
 	tempFile = File.createTempFile("temp_", ".arff");
-	tempFile.deleteOnExit();
-	return new BufferedWriter(new FileWriter(tempFile));
+	return new BufferedWriter(new OutputStreamWriter(new FileOutputStream(tempFile), "UTF-8"));
     }
 
     protected void completeTheHeader() {
@@ -110,7 +111,7 @@ public class ARFFReporter<Q extends IQueryRetrieval<IStructureRecord>> extends Q
 	BufferedReader in = null;
 	try {
 	    String line;
-	    in = new BufferedReader(new FileReader(tempFile));
+	    in = new BufferedReader(new InputStreamReader(new FileInputStream(tempFile), "UTF-8"));
 	    while ((line = in.readLine()) != null) {
 		output.write(line);
 		output.write("\n");

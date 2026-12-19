@@ -1,5 +1,6 @@
 package ambit2.rest.substance.study;
 
+import ambit2.rest.RequestBase;
 import java.util.Map;
 
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -73,7 +74,7 @@ public class SubstanceStudyFacetResource<Q extends IQueryRetrieval<SubstanceStud
 	}
 	@Override
 	protected QueryReporter createJSONReporter(Request request, String jsonp) {
-		return new StudySummaryJSONReporter(request,jsonp);
+		return new StudySummaryJSONReporter(RequestBase.of(request),jsonp);
 	};
 	
 	@Override

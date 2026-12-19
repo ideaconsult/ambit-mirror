@@ -1,5 +1,6 @@
 package ambit2.rest.task;
 
+import ambit2.rest.RequestBase;
 import java.sql.Connection;
 import java.util.List;
 
@@ -47,7 +48,7 @@ public class CallableStructureEntry<USERID> extends CallableDBProcessing<USERID>
 	public CallableStructureEntry(Form form, Reference applicationRootReference, IStructureRecord record,
 			Context context, Algorithm algorithm, USERID token, String referer, ClientInfo clientinfo) {
 		super(form, applicationRootReference, context, algorithm, token, referer,clientinfo);
-		cmpreporter = new CompoundURIReporter(applicationRootReference);
+		cmpreporter = new CompoundURIReporter(RequestBase.of(applicationRootReference));
 		// overwrite the compound_uri parameter
 		if (record.getIdchemical() > 0) {
 			this.record.setIdchemical(record.getIdchemical());

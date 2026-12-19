@@ -1,11 +1,13 @@
 package ambit2.rest.dataset;
 
+import ambit2.rest.RequestBase;
 import java.util.Collections;
 
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.processors.IProcessor;
 
 import org.restlet.Request;
+import org.restlet.data.Reference;
 
 import ambit2.base.data.Profile;
 import ambit2.base.data.Property;
@@ -28,6 +30,7 @@ public class ARFFResourceReporter<Q extends IQueryRetrieval<IStructureRecord>> e
 	 */
 	private static final long serialVersionUID = 2627930277795024333L;
 	protected PropertyURIReporter reporter;
+	protected Reference resourceRef;
 
 	public ARFFResourceReporter(Template template, Request request, String urlPrefix) {
 		this(template,null,request,urlPrefix);
@@ -39,11 +42,12 @@ public class ARFFResourceReporter<Q extends IQueryRetrieval<IStructureRecord>> e
 	public ARFFResourceReporter(Template template,Profile groupedProperties,Request request, String urlPrefix,IProcessor... processors) {
 		super(template,groupedProperties,processors);
 		setUrlPrefix(urlPrefix);
-		reporter = new PropertyURIReporter(request);
+		reporter = new PropertyURIReporter(RequestBase.of(request));
+		resourceRef = request == null ? null : request.getResourceRef();
 	}
 	@Override
 	protected String getRelationName() {
-		return reporter.getResourceRef().toString();
+		return resourceRef.toString();
 	}
 	
 	@Override

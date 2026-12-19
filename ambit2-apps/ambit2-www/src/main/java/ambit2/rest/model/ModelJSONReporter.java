@@ -9,7 +9,6 @@ import java.util.List;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 
-import org.restlet.Request;
 import org.restlet.data.Form;
 import org.restlet.data.Status;
 import org.restlet.engine.util.Base64;
@@ -58,7 +57,7 @@ public class ModelJSONReporter<Q extends IQueryRetrieval<ModelQueryResults>> ext
 			return name();
 		}
 	}
-	public ModelJSONReporter(Request baseRef,String jsonpcallback) {
+	public ModelJSONReporter(String baseRef,String jsonpcallback) {
 		super(baseRef);
 		this.jsonpCallback = JSONUtils.jsonSanitizeCallback(jsonpcallback);
 	}

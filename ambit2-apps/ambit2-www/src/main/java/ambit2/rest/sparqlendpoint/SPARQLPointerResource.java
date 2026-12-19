@@ -1,5 +1,6 @@
 package ambit2.rest.sparqlendpoint;
 
+import ambit2.rest.RequestBase;
 import java.io.Writer;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -50,7 +51,7 @@ public class SPARQLPointerResource extends CatalogResource<String> {
 			throws AmbitException, ResourceException {
 		MediaType mime = variant.getMediaType().equals(MediaType.TEXT_URI_LIST) ? MediaType.TEXT_URI_LIST
 				: MediaType.TEXT_PLAIN;
-		return new StringConvertor(new CatalogURIReporter<String>(getRequest()) {
+		return new StringConvertor(new CatalogURIReporter<String>(RequestBase.of(getRequest())) {
 			/**
 				     * 
 				     */

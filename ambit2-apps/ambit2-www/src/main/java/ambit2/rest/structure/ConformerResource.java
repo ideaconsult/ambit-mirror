@@ -1,7 +1,8 @@
 package ambit2.rest.structure;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.q.update.AbstractUpdate;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
 import org.restlet.Context;
 import org.restlet.Request;
@@ -115,7 +116,7 @@ public class ConformerResource extends CompoundResource {
 		}
 	}	
 	protected QueryURIReporter getURIReporter() {
-		return new ConformerURIReporter<QueryStructureByID>(getRequest());
+		return new ConformerURIReporter<QueryStructureByID>(RequestBase.of(getRequest()));
 	}
 	
 	

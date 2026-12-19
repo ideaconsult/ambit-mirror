@@ -1,5 +1,6 @@
 package ambit2.rest.bundle.dataset;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.sql.Connection;
 import java.util.Map;
@@ -12,7 +13,7 @@ import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.StringConvertor;
 import net.idea.restnet.c.task.CallableProtectedTask;
 import net.idea.restnet.db.DBConnection;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 
@@ -53,7 +54,7 @@ import ambit2.rest.dataset.DatasetRDFReporter;
 import ambit2.rest.dataset.DatasetRDFStaxReporter;
 import ambit2.rest.property.ProfileReader;
 import ambit2.rest.query.AmbitDBResource;
-import ambit2.rest.structure.CompoundJSONReporter;
+import ambit2.rest.structure.CompoundJSONRequestReporter;
 import ambit2.rest.structure.CompoundURIReporter;
 
 public class BundleChemicalsResource<Q extends IQueryRetrieval<IStructureRecord>>
@@ -107,7 +108,7 @@ public class BundleChemicalsResource<Q extends IQueryRetrieval<IStructureRecord>
 		Connection conn = null;
 		try {
 			CompoundURIReporter<IQueryRetrieval<IStructureRecord>> r = new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(
-					getRequest());
+					RequestBase.of(getRequest()));
 			DBConnection dbc = new DBConnection(getApplication().getContext(),
 					getConfigFile());
 			conn = dbc.getConnection(30, true, 8);
@@ -228,7 +229,7 @@ public class BundleChemicalsResource<Q extends IQueryRetrieval<IStructureRecord>
 
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			QueryURIReporter r = (QueryURIReporter) getURIReporter(getRequest());
+			net.idea.restnet.db.QueryURIReporter r = (net.idea.restnet.db.QueryURIReporter) getURIReporter(getRequest());
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.IMAGE_PNG)) {
@@ -236,7 +237,7 @@ public class BundleChemicalsResource<Q extends IQueryRetrieval<IStructureRecord>
 					.getMainType(), variant.getMediaType().getSubType(), d),
 					variant.getMediaType());
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
-			return new OutputWriterConvertor(new CompoundJSONReporter(
+			return new OutputWriterConvertor(new CompoundJSONRequestReporter(
 					getTemplate(), getGroupProperties(), folders,
 					new SubstanceEndpointsBundle[] { bundle }, getRequest(),
 					getRequest().getRootRef().toString(), includeMol, null),
@@ -246,7 +247,7 @@ public class BundleChemicalsResource<Q extends IQueryRetrieval<IStructureRecord>
 			String jsonpcallback = getParams().getFirstValue("jsonp");
 			if (jsonpcallback == null)
 				jsonpcallback = getParams().getFirstValue("callback");
-			return new OutputWriterConvertor(new CompoundJSONReporter(
+			return new OutputWriterConvertor(new CompoundJSONRequestReporter(
 					getTemplate(), getGroupProperties(), folders,
 					new SubstanceEndpointsBundle[] { bundle }, getRequest(),
 					getRequest().getRootRef().toString(), includeMol,
@@ -331,7 +332,7 @@ public class BundleChemicalsResource<Q extends IQueryRetrieval<IStructureRecord>
 							getGroupProperties()), variant.getMediaType(),
 					filenamePrefix);
 		} else { // JSON
-			return new OutputWriterConvertor(new CompoundJSONReporter(
+			return new OutputWriterConvertor(new CompoundJSONRequestReporter(
 					getTemplate(), getGroupProperties(), folders,
 					new SubstanceEndpointsBundle[] { bundle }, getRequest(),
 					getRequest().getRootRef().toString(), includeMol, null),

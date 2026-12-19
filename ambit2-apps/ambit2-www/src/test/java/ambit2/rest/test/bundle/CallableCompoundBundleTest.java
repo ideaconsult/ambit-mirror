@@ -36,7 +36,7 @@ public class CallableCompoundBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			CompoundURIReporter<IQueryRetrieval<IStructureRecord>> reporter =
-					new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(new Reference("http://localhost:8081/ambit2"));
+					new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>("http://localhost:8081/ambit2");
 			CallableCompoundBundle callable = new CallableCompoundBundle(
 					bundle,reporter,Method.POST,form,c.getConnection(),null
 					);
@@ -67,7 +67,7 @@ public class CallableCompoundBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			CompoundURIReporter<IQueryRetrieval<IStructureRecord>> reporter =
-					new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(new Reference("http://localhost:8081/ambit2"));
+					new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>("http://localhost:8081/ambit2");
 			CallableCompoundBundle callable = new CallableCompoundBundle(
 					bundle,reporter,Method.PUT,form,c.getConnection(),null
 					);
@@ -99,7 +99,7 @@ public class CallableCompoundBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			CompoundURIReporter<IQueryRetrieval<IStructureRecord>> reporter =
-					new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(new Reference("http://localhost:8081/ambit2"));
+					new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>("http://localhost:8081/ambit2");
 			CallableCompoundBundle callable = new CallableCompoundBundle(
 					bundle,reporter,Method.PUT,form,c.getConnection(),null
 					);

@@ -14,6 +14,7 @@ import org.restlet.representation.Variant;
 import org.restlet.resource.ResourceException;
 
 import ambit2.rest.DisplayMode;
+import ambit2.rest.RequestBase;
 import ambit2.rest.reporters.TaskRDFReporter;
 import ambit2.rest.reporters.TaskURIReporter;
 import net.idea.modbcum.i.exceptions.AmbitException;
@@ -63,7 +64,7 @@ public class FactoryTaskConvertor<USERID> extends net.idea.restnet.c.task.Factor
     public synchronized Reporter<Iterator<UUID>, Writer> createTaskReporterURI(Request request, ResourceDoc doc)
 	    throws AmbitException, ResourceException {
 
-	return new TaskURIReporter<USERID>(storage, request) {
+	return new TaskURIReporter<USERID>(storage, RequestBase.of(request)) {
 	    @Override
 	    public void processItem(UUID item, Writer output) {
 
@@ -78,7 +79,7 @@ public class FactoryTaskConvertor<USERID> extends net.idea.restnet.c.task.Factor
 
     public synchronized Reporter<Iterator<UUID>, Writer> createTaskReporterJSON(Variant variant, Request request,
 	    ResourceDoc doc) throws AmbitException, ResourceException {
-	return new TaskJSONReporter(storage, request);
+	return new TaskJSONReporter(storage, RequestBase.of(request));
     }
 
     public synchronized Reporter<Iterator<UUID>, Writer> createTaskReporterRDF(Variant variant, Request request,
@@ -88,7 +89,7 @@ public class FactoryTaskConvertor<USERID> extends net.idea.restnet.c.task.Factor
 
     public synchronized Reporter<Iterator<UUID>, Writer> createTaskReporterHTML(Request request, ResourceDoc doc,
 	    DisplayMode _dmode) throws AmbitException, ResourceException {
-	return new TaskURIReporter<USERID>(storage, request);
+	return new TaskURIReporter<USERID>(storage, RequestBase.of(request));
     }
 
     private static String refresh = "<html><head><meta http-equiv='refresh' content='2;url=%s'></head><body><a href='%s'>Go</a></body></html>";

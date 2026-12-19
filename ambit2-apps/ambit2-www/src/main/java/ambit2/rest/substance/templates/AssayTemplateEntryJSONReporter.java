@@ -2,13 +2,12 @@ package ambit2.rest.substance.templates;
 
 import java.io.Writer;
 
-import org.restlet.Request;
 
 import ambit2.base.json.JSONUtils;
 import net.enanomapper.maker.TR;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
 public class AssayTemplateEntryJSONReporter<Q extends IQueryRetrieval<TR>> extends QueryURIReporter<TR, Q> {
 
@@ -19,12 +18,12 @@ public class AssayTemplateEntryJSONReporter<Q extends IQueryRetrieval<TR>> exten
 	protected String comma = null;
 	protected String jsonpCallback = null;
 
-	public AssayTemplateEntryJSONReporter(Request request) {
-		this(request, null);
+	public AssayTemplateEntryJSONReporter(String baseRef) {
+		this(baseRef, null);
 	}
 
-	public AssayTemplateEntryJSONReporter(Request request, String jsonpcallback) {
-		super(request);
+	public AssayTemplateEntryJSONReporter(String baseRef, String jsonpcallback) {
+		super(baseRef);
 		this.jsonpCallback = JSONUtils.jsonSanitizeCallback(jsonpcallback);
 	}
 

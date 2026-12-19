@@ -5,9 +5,12 @@ import javax.xml.stream.XMLStreamWriter;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
-import net.idea.restnet.db.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 import net.idea.restnet.rdf.ns.OT.OTClass;
+
+import org.restlet.data.Reference;
+
+import ambit2.rest.reporters.QueryURIReporter;
 
 import com.hp.hpl.jena.vocabulary.DC;
 import com.hp.hpl.jena.vocabulary.DCTerms;
@@ -33,6 +36,16 @@ public abstract class AbstractStaxRDFWriter<INPUT,OUTPUT> extends DefaultAmbitPr
 	public void setUriReporter(
 			QueryURIReporter<INPUT, IQueryRetrieval<INPUT>> uriReporter) {
 		this.uriReporter = uriReporter;
+	}
+	/**
+	 * Resource reference of the request (what the Restlet based URI reporter used to keep), may be null
+	 */
+	protected Reference resourceRef = null;
+	public Reference getResourceRef() {
+		return resourceRef;
+	}
+	public void setResourceRef(Reference resourceRef) {
+		this.resourceRef = resourceRef;
 	}
 	public XMLStreamWriter getOutput() throws AmbitException {
 		return output;

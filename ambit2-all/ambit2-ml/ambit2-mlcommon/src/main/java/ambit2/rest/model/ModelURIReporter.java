@@ -2,14 +2,11 @@ package ambit2.rest.model;
 
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
-import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
-
-import org.restlet.Request;
-import org.restlet.data.Reference;
 
 import ambit2.core.data.model.ModelQueryResults;
+import ambit2.rest.URLCodec;
 import ambit2.rest.algorithm.MLResources;
+import ambit2.rest.reporters.QueryURIReporter;
 
 public class ModelURIReporter<Q extends IQueryRetrieval<ModelQueryResults>> extends QueryURIReporter<ModelQueryResults, Q> {
 	/**
@@ -17,11 +14,8 @@ public class ModelURIReporter<Q extends IQueryRetrieval<ModelQueryResults>> exte
 	 */
 	private static final long serialVersionUID = 3648376868814044783L;
 
-	public ModelURIReporter(Request baseRef,ResourceDoc doc) {
-		super(baseRef,doc);
-	}
-	public ModelURIReporter(Request baseRef) {
-		super(baseRef,null);
+	public ModelURIReporter(String baseRef) {
+		super(baseRef);
 	}
 	public ModelURIReporter() {
 		super();
@@ -31,7 +25,7 @@ public class ModelURIReporter<Q extends IQueryRetrieval<ModelQueryResults>> exte
 		return
 		String.format("%s%s/%s", 
 				ref,
-				MLResources.model_resource,model==null?"":Reference.encode(model.getQueryID().toString()));
+				MLResources.model_resource,model==null?"":URLCodec.encode(model.getQueryID().toString()));
 	}
 
 	
@@ -39,4 +33,4 @@ public class ModelURIReporter<Q extends IQueryRetrieval<ModelQueryResults>> exte
 		// TODO Auto-generated method stub
 		
 	}
-}	
+}

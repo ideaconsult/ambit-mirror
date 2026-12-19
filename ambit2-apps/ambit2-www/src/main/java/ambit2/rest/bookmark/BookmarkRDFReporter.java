@@ -1,10 +1,11 @@
 package ambit2.rest.bookmark;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 
 import org.restlet.Request;
 import org.restlet.data.MediaType;
@@ -30,7 +31,7 @@ public class BookmarkRDFReporter <Q extends IQueryRetrieval<Bookmark>> extends Q
 	@Override
 	protected QueryURIReporter<Bookmark, IQueryRetrieval<Bookmark>> createURIReporter(
 			Request req, ResourceDoc doc) {
-		return new BookmarkURIReporter(req);
+		return new BookmarkURIReporter(RequestBase.of(req));
 	}
 	@Override
 	public Object processItem(Bookmark item) throws AmbitException {

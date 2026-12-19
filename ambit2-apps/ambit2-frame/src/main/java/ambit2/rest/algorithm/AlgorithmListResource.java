@@ -22,6 +22,7 @@ import ambit2.core.data.model.AlgorithmType;
 import ambit2.core.data.model.ModelQueryResults;
 import ambit2.core.data.model.Parameter;
 import ambit2.rest.OpenTox;
+import ambit2.rest.RequestBase;
 import ambit2.rest.model.ModelURIReporter;
 import ambit2.rest.task.CallableMockup;
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -118,7 +119,7 @@ public class AlgorithmListResource extends CatalogResource<Algorithm<String>> {
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			AlgorithmURIReporter r = new AlgorithmURIReporter(getRequest()) {
+			AlgorithmURIReporter r = new AlgorithmURIReporter(RequestBase.of(getRequest())) {
 				/**
 				 * 
 				 */
@@ -149,7 +150,7 @@ public class AlgorithmListResource extends CatalogResource<Algorithm<String>> {
 	}
 
 	protected AlgorithmJSONReporter createAlgorithmJSONReporter(Request request, String jsonpcallback) {
-		return new AlgorithmJSONReporter(request, jsonpcallback);
+		return new AlgorithmJSONReporter(RequestBase.of(request), jsonpcallback);
 	}
 
 	protected Reference getSourceReference() throws ResourceException {
@@ -199,8 +200,8 @@ public class AlgorithmListResource extends CatalogResource<Algorithm<String>> {
 					String.format("%s/%s", getRequest().getRootRef(), OpenTox.URI.dataset.toString()));
 
 		ModelURIReporter<IQueryRetrieval<ModelQueryResults>> modelReporter = new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(
-				getRequest());
-		AlgorithmURIReporter algReporter = new AlgorithmURIReporter(getRequest());
+				RequestBase.of(getRequest()));
+		AlgorithmURIReporter algReporter = new AlgorithmURIReporter(RequestBase.of(getRequest()));
 
 		Object token = getToken();
 		try {

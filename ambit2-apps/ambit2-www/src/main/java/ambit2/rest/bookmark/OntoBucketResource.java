@@ -1,5 +1,6 @@
 package ambit2.rest.bookmark;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Context;
 import org.restlet.Request;
 import org.restlet.Response;
@@ -35,13 +36,13 @@ public class OntoBucketResource extends QueryResource<ReadAnnotation, Bookmark> 
 			ResourceException {
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_CSV)) {
-			return new StringConvertor(new BookmarkCSVReporter<IQueryRetrieval<Bookmark>>(getRequest()),
+			return new StringConvertor(new BookmarkCSVReporter<IQueryRetrieval<Bookmark>>(RequestBase.of(getRequest())),
 					MediaType.TEXT_CSV, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			return new StringConvertor(new BookmarkURIReporter<IQueryRetrieval<Bookmark>>(getRequest()),
+			return new StringConvertor(new BookmarkURIReporter<IQueryRetrieval<Bookmark>>(RequestBase.of(getRequest())),
 					MediaType.TEXT_URI_LIST, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
-			return new StringConvertor(new BookmarkJSONReporter<IQueryRetrieval<Bookmark>>(getRequest()),
+			return new StringConvertor(new BookmarkJSONReporter<IQueryRetrieval<Bookmark>>(RequestBase.of(getRequest())),
 					MediaType.APPLICATION_JSON, filenamePrefix);
 
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
@@ -53,7 +54,7 @@ public class OntoBucketResource extends QueryResource<ReadAnnotation, Bookmark> 
 					variant.getMediaType()), variant.getMediaType(), filenamePrefix);
 
 		} else
-			return new StringConvertor(new BookmarkJSONReporter<IQueryRetrieval<Bookmark>>(getRequest()),
+			return new StringConvertor(new BookmarkJSONReporter<IQueryRetrieval<Bookmark>>(RequestBase.of(getRequest())),
 					MediaType.APPLICATION_JSON, null);
 	}
 

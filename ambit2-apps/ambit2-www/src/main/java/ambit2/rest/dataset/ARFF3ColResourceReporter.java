@@ -1,5 +1,6 @@
 package ambit2.rest.dataset;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 
 import org.restlet.Request;
@@ -26,7 +27,7 @@ public class ARFF3ColResourceReporter<Q extends IQueryRetrieval<IStructureRecord
 	public ARFF3ColResourceReporter(Template template,Profile groupedProperties, Request request,String urlPrefix) {
 		super(template,groupedProperties);
 		setUrlPrefix(urlPrefix);
-		reporter = new PropertyURIReporter(request);
+		reporter = new PropertyURIReporter(RequestBase.of(request));
 	}
 	@Override
 	protected String getRelationName() {

@@ -1,5 +1,6 @@
 package ambit2.rest.property;
 
+import ambit2.rest.RequestBase;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ import net.idea.modbcum.q.update.AbstractUpdate;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 import net.idea.restnet.rdf.ns.OT;
 
@@ -95,13 +96,13 @@ public class PropertyResource extends
 			throws AmbitException, ResourceException {
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			PropertyURIReporter r = new PropertyURIReporter(getRequest());
+			PropertyURIReporter r = new PropertyURIReporter(RequestBase.of(getRequest()));
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
-			PropertyURIReporter r = new PropertyURIReporter(getRequest());
+			PropertyURIReporter r = new PropertyURIReporter(RequestBase.of(getRequest()));
 			return new OutputWriterConvertor(new PropertyJSONReporter(
-					getRequest()), MediaType.APPLICATION_JSON);
+					RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(
 						MediaType.APPLICATION_RDF_TURTLE)
@@ -114,9 +115,9 @@ public class PropertyResource extends
 							getRequest(), variant.getMediaType()),
 					variant.getMediaType(), filenamePrefix);
 		} else {
-			PropertyURIReporter r = new PropertyURIReporter(getRequest());
+			PropertyURIReporter r = new PropertyURIReporter(RequestBase.of(getRequest()));
 			return new OutputWriterConvertor(new PropertyJSONReporter(
-					getRequest()), MediaType.APPLICATION_JSON);
+					RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 		}
 	}
 
@@ -345,7 +346,7 @@ public class PropertyResource extends
 	@Override
 	protected QueryURIReporter<Property, IQueryRetrieval<Property>> getURUReporter(
 			Request baseReference) throws ResourceException {
-		return new PropertyURIReporter(baseReference);
+		return new PropertyURIReporter(RequestBase.of(baseReference));
 	}
 
 	@Override

@@ -5,7 +5,6 @@ import java.io.Writer;
 import java.util.Iterator;
 
 import org.restlet.Context;
-import org.restlet.Request;
 
 import ambit2.base.json.JSONUtils;
 import ambit2.core.data.model.Algorithm;
@@ -19,12 +18,12 @@ public class AlgorithmJSONReporter extends AlgorithmURIReporter {
 	protected String comma = null;
 	protected String jsonpCallback = null;
 
-	public AlgorithmJSONReporter(Request request) {
-		this(request, null);
+	public AlgorithmJSONReporter(String baseRef) {
+		this(baseRef, null);
 	}
 
-	public AlgorithmJSONReporter(Request request, String jsonpcallback) {
-		super(request);
+	public AlgorithmJSONReporter(String baseRef, String jsonpcallback) {
+		super(baseRef);
 		this.jsonpCallback = JSONUtils.jsonSanitizeCallback(jsonpcallback);
 	}
 

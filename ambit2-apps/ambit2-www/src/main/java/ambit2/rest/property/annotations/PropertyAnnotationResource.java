@@ -1,5 +1,6 @@
 package ambit2.rest.property.annotations;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Context;
 import org.restlet.Request;
 import org.restlet.Response;
@@ -42,11 +43,11 @@ public class PropertyAnnotationResource extends
 
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			PropertyAnnotationURIReporter r = new PropertyAnnotationURIReporter(
-					getRequest());
+					RequestBase.of(getRequest()));
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			return new OutputWriterConvertor(
-					new PropertyAnnotationJSONReporter(getRequest()),
+					new PropertyAnnotationJSONReporter(RequestBase.of(getRequest())),
 					MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(
@@ -60,7 +61,7 @@ public class PropertyAnnotationResource extends
 							variant.getMediaType()), variant.getMediaType());
 		} else
 			return new OutputWriterConvertor(
-					new PropertyAnnotationJSONReporter(getRequest()),
+					new PropertyAnnotationJSONReporter(RequestBase.of(getRequest())),
 					MediaType.APPLICATION_JSON);
 	}
 

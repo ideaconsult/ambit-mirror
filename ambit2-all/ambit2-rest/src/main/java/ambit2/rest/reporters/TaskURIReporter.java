@@ -6,9 +6,6 @@ import net.idea.restnet.i.task.ITask;
 import net.idea.restnet.i.task.ITaskResult;
 import net.idea.restnet.i.task.ITaskStorage;
 
-import org.restlet.Request;
-import org.restlet.data.Reference;
-
 /**
  * URI of the task
  * 
@@ -27,12 +24,7 @@ public class TaskURIReporter<USERID> extends CatalogURIReporter<UUID> {
 	this.storage = storage;
     }
 
-    public TaskURIReporter(ITaskStorage<USERID> storage, Request request) {
-	super(request);
-	this.storage = storage;
-    }
-
-    protected TaskURIReporter(ITaskStorage<USERID> storage, Reference baseRef) {
+    public TaskURIReporter(ITaskStorage<USERID> storage, String baseRef) {
 	super(baseRef);
 	this.storage = storage;
     }

@@ -1,5 +1,6 @@
 package ambit2.rest.test.bundle;
 
+import ambit2.rest.RequestBase;
 import java.io.File;
 
 import junit.framework.Assert;
@@ -60,9 +61,9 @@ public class CallableStudyBundleImporterTest extends DbUnitTest {
 			Reference rootref = new Reference(ref);
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>> reporter = new SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>>(
-					rootref);
+					RequestBase.of(rootref));
 			DatasetURIReporter dreporter = new DatasetURIReporter(
-					rootref);
+					RequestBase.of(rootref));
 			File file = new File(getClass().getClassLoader()
 					.getResource("matrixvalue_delete.json").getFile());
 			CallableStudyBundleImporter callable = new CallableStudyBundleImporter(

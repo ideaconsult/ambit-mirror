@@ -21,6 +21,7 @@ import org.restlet.resource.ResourceException;
 import ambit2.base.config.AMBITConfig;
 import ambit2.rest.AbstractResource;
 import ambit2.rest.OpenTox;
+import ambit2.rest.RequestBase;
 import ambit2.rest.aa.opensso.OpenSSOUser;
 import ambit2.rest.reporters.CatalogURIReporter;
 import ambit2.rest.task.CallablePOST;
@@ -92,7 +93,7 @@ public abstract class CatalogResource<T extends Serializable>
 			else
 				return new StringConvertor(reporter, MediaType.TEXT_HTML);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			CatalogURIReporter reporter = new CatalogURIReporter<T>(getRequest()) {
+			CatalogURIReporter reporter = new CatalogURIReporter<T>(RequestBase.of(getRequest())) {
 				private static final long serialVersionUID = 6849465718621669311L;
 
 				@Override

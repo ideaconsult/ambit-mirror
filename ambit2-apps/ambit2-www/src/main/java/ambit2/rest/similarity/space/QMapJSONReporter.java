@@ -1,5 +1,6 @@
 package ambit2.rest.similarity.space;
 
+import ambit2.rest.RequestBase;
 import java.io.StringWriter;
 import java.io.Writer;
 import java.util.ArrayList;
@@ -42,11 +43,11 @@ public class QMapJSONReporter<Q extends IQueryRetrieval<QMap>> extends
 
 	public QMapJSONReporter(Request request) {
 		super();
-		qmapReporter = new QMapURIReporter(request);
+		qmapReporter = new QMapURIReporter(RequestBase.of(request));
 		propertyWriter = new StringWriter();
 		datasetWriter = new StringWriter();
-		datasetReporter = new MetadatasetJSONReporter(request);
-		propertyReporter = new PropertyJSONReporter(request);
+		datasetReporter = new MetadatasetJSONReporter(RequestBase.of(request));
+		propertyReporter = new PropertyJSONReporter(RequestBase.of(request));
 		try {
 			datasetReporter.setOutput(datasetWriter);
 			propertyReporter.setOutput(propertyWriter);

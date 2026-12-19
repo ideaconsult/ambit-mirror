@@ -1,5 +1,6 @@
 package ambit2.rest.admin.fingerprints;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.processors.IProcessor;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
@@ -40,7 +41,7 @@ public class FingerprintResource extends
 			Variant variant) throws AmbitException, ResourceException {
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			FingerprintURIReporter reporter = new FingerprintURIReporter(
-					getRequest());
+					RequestBase.of(getRequest()));
 			return new OutputWriterConvertor(reporter, MediaType.TEXT_URI_LIST);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_CSV)) {
 			return new OutputWriterConvertor(new FingerprintsCSVReporter(

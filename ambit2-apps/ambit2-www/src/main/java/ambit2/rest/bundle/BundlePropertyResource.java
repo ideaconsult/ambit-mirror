@@ -1,5 +1,6 @@
 package ambit2.rest.bundle;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.sql.Connection;
 
@@ -10,7 +11,7 @@ import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.StringConvertor;
 import net.idea.restnet.c.task.CallableProtectedTask;
 import net.idea.restnet.db.DBConnection;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 
 import org.restlet.Context;
@@ -71,7 +72,7 @@ public class BundlePropertyResource<Q extends IQueryRetrieval<Property>>
 
 		Connection conn = null;
 		try {
-			PropertyURIReporter r = new PropertyURIReporter(getRequest());
+			PropertyURIReporter r = new PropertyURIReporter(RequestBase.of(getRequest()));
 			DBConnection dbc = new DBConnection(getApplication().getContext(),
 					getConfigFile());
 			conn = dbc.getConnection(30, true, 8);
@@ -173,7 +174,7 @@ public class BundlePropertyResource<Q extends IQueryRetrieval<Property>>
 
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			QueryURIReporter r = (QueryURIReporter) getURIReporter(getRequest());
+			net.idea.restnet.db.QueryURIReporter r = (net.idea.restnet.db.QueryURIReporter) getURIReporter(getRequest());
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.IMAGE_PNG)) {
@@ -186,7 +187,7 @@ public class BundlePropertyResource<Q extends IQueryRetrieval<Property>>
 			if (jsonpcallback == null)
 				jsonpcallback = getParams().getFirstValue("callback");
 			return new OutputWriterConvertor(new PropertyJSONReporter(
-					getRequest(), jsonpcallback),
+					RequestBase.of(getRequest()), jsonpcallback),
 					MediaType.APPLICATION_JAVASCRIPT);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(
@@ -204,7 +205,7 @@ public class BundlePropertyResource<Q extends IQueryRetrieval<Property>>
 			// else if
 			// (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			return new OutputWriterConvertor(new PropertyJSONReporter(
-					getRequest()), MediaType.APPLICATION_JSON);
+					RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 		}
 	}
 

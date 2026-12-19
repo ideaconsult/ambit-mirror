@@ -18,6 +18,7 @@ import org.restlet.data.MediaType;
 import org.restlet.data.Reference;
 import org.restlet.resource.ResourceException;
 
+import ambit2.rest.RequestBase;
 import ambit2.rest.SimpleTaskResource;
 import ambit2.rest.task.Task;
 
@@ -44,7 +45,7 @@ public class TaskRDFReporter<USERID> extends CatalogRDFReporter<UUID> {
 			MediaType mediaType) {
 		super(request, mediaType);
 		baseRef = request.getRootRef();
-		urireporter = new TaskURIReporter<USERID>(storage, request);
+		urireporter = new TaskURIReporter<USERID>(storage, RequestBase.of(request));
 		this.storage = storage;
 	}
 

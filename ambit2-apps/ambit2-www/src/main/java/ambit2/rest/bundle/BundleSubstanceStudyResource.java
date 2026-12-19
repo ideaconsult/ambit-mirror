@@ -1,5 +1,6 @@
 package ambit2.rest.bundle;
 
+import ambit2.rest.RequestBase;
 import java.util.Map;
 
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -46,7 +47,7 @@ public class BundleSubstanceStudyResource<Q extends IQueryRetrieval<SubstanceByC
 	}
 	@Override
 	protected QueryReporter createJSONReporter(Request request, String jsonp) {
-		return new BundleStudyJSONReporter(request,jsonp,bundle,true);
+		return new BundleStudyJSONReporter(RequestBase.of(request),jsonp,bundle,true);
 	}	
 	@Override
 	public void configureTemplateMap(Map<String, Object> map, Request request,

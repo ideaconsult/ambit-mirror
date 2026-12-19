@@ -1,5 +1,6 @@
 package ambit2.rest.aa.opensso.policy;
 
+import ambit2.rest.RequestBase;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.Hashtable;
@@ -141,7 +142,7 @@ public class OpenSSOPolicyResource extends CatalogResource<Policy> {
 			throws AmbitException, ResourceException {
 
 		// if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-		return new StringConvertor(new PolicyURIReporter(getRequest()), MediaType.TEXT_URI_LIST);
+		return new StringConvertor(new PolicyURIReporter(RequestBase.of(getRequest())), MediaType.TEXT_URI_LIST);
 
 	}
 

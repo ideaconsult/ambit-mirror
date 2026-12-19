@@ -33,7 +33,7 @@ public class CallableEndpointsBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			PropertyURIReporter reporter =
-					new PropertyURIReporter(new Reference("http://localhost:8081/ambit2"));
+					new PropertyURIReporter("http://localhost:8081/ambit2");
 			CallableEndpointsBundle callable = new CallableEndpointsBundle(
 					bundle,reporter,Method.POST,form,c.getConnection(),null
 					);
@@ -62,7 +62,7 @@ public class CallableEndpointsBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			PropertyURIReporter reporter =
-					new PropertyURIReporter(new Reference("http://localhost:8081/ambit2"));
+					new PropertyURIReporter("http://localhost:8081/ambit2");
 			CallableEndpointsBundle callable = new CallableEndpointsBundle(
 					bundle,reporter,Method.PUT,form,c.getConnection(),null
 					);

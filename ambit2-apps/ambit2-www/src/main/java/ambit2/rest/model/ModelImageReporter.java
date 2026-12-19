@@ -1,5 +1,6 @@
 package ambit2.rest.model;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 
@@ -44,7 +45,7 @@ public class ModelImageReporter<Q extends IQueryRetrieval<ModelQueryResults>> ex
 		//if (dataset==null) throw new ResourceException(Status.CLIENT_ERROR_BAD_REQUEST,OpenTox.params.dataset_uri.getDescription());
 		
 		param = form.getFirstValue(OpenTox.params.parameters.toString());
-		modelURIReporter = new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request);
+		modelURIReporter = new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request));
 	
 	}
 	@Override

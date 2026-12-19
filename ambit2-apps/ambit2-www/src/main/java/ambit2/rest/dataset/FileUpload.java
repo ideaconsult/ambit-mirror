@@ -1,5 +1,6 @@
 package ambit2.rest.dataset;
 
+import ambit2.rest.RequestBase;
 import java.sql.Connection;
 import java.util.List;
 
@@ -142,10 +143,10 @@ public class FileUpload<USERID> {
 		connection = dbc.getConnection(30,true,8);
 		List<FileItem> items = upload.parseRequest(getRequest());
 		DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset> reporter = new DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(
-			getRequest());
+			RequestBase.of(getRequest()));
 
 		ConformerURIReporter<IQueryRetrieval<IStructureRecord>> compoundReporter = new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(
-			getRequest());
+			RequestBase.of(getRequest()));
 
 		CallableFileImport callable = new CallableFileImport(getRequest().getClientInfo(), dataset, items,
 			fileUploadField, connection, reporter, compoundReporter,
@@ -176,9 +177,9 @@ public class FileUpload<USERID> {
 		DBConnection dbc = new DBConnection(getApplication().getContext());
 		connection = dbc.getConnection(30,true,8);
 		DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset> reporter = new DatasetURIReporter<IQueryRetrieval<ISourceDataset>, ISourceDataset>(
-			getRequest());
+			RequestBase.of(getRequest()));
 		ConformerURIReporter<IQueryRetrieval<IStructureRecord>> compoundReporter = new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(
-			getRequest());
+			RequestBase.of(getRequest()));
 
 		CallableFileImport callable = new CallableFileImport(getRequest().getClientInfo(), dataset, entity,
 			connection, reporter, compoundReporter, firstCompoundOnly, token);

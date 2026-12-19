@@ -1,5 +1,6 @@
 package ambit2.rest.model;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.sql.Connection;
 import java.util.Map;
@@ -57,7 +58,7 @@ import net.idea.modbcum.q.conditions.StringCondition;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 
 /**
@@ -119,13 +120,13 @@ public class ModelResource extends ProcessingResource<IQueryRetrieval<ModelQuery
 	public RepresentationConvertor createConvertor(Variant variant) throws AmbitException, ResourceException {
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			return new StringConvertor(new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(getRequest()),
+			return new StringConvertor(new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(getRequest())),
 					MediaType.TEXT_URI_LIST);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_PLAIN)) {
 			return new StringConvertor(new ModelTextReporter<IQueryRetrieval<ModelQueryResults>>(getRequest()),
 					MediaType.TEXT_PLAIN);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
-			return new StringConvertor(new ModelJSONReporter<IQueryRetrieval<ModelQueryResults>>(getRequest(), null),
+			return new StringConvertor(new ModelJSONReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(getRequest()), null),
 					MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_JAVASCRIPT)) {
 			Form params = getParams();
@@ -133,7 +134,7 @@ public class ModelResource extends ProcessingResource<IQueryRetrieval<ModelQuery
 			if (jsonpcallback == null)
 				jsonpcallback = params.getFirstValue("callback");
 			return new StringConvertor(
-					new ModelJSONReporter<IQueryRetrieval<ModelQueryResults>>(getRequest(), jsonpcallback),
+					new ModelJSONReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(getRequest()), jsonpcallback),
 					MediaType.APPLICATION_JAVASCRIPT);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(MediaType.APPLICATION_RDF_TURTLE)
@@ -166,14 +167,14 @@ public class ModelResource extends ProcessingResource<IQueryRetrieval<ModelQuery
 					variant.getMediaType());
 		} else
 			// html
-			return new StringConvertor(new ModelJSONReporter<IQueryRetrieval<ModelQueryResults>>(getRequest(), null),
+			return new StringConvertor(new ModelJSONReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(getRequest()), null),
 					MediaType.APPLICATION_JSON);
 	}
 
 	@Override
 	protected QueryURIReporter<ModelQueryResults, IQueryRetrieval<ModelQueryResults>> getURUReporter(
 			Request baseReference) throws ResourceException {
-		return new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(getRequest());
+		return new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(getRequest()));
 	}
 
 	protected void readVariables(ModelQueryResults model) throws ResourceException {
@@ -423,7 +424,7 @@ public class ModelResource extends ProcessingResource<IQueryRetrieval<ModelQuery
 
 			if (model.getContentMediaType().equals(AlgorithmFormat.WEKA.getMediaType())) {
 				return new FilteredWekaPredictor(request.getRootRef(), model,
-						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request));
+						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)));
 				/*
 				 * } else if (model.getContentMediaType().equals(
 				 * AlgorithmFormat.WAFFLES_JSON.getMediaType())) { return new
@@ -435,18 +436,18 @@ public class ModelResource extends ProcessingResource<IQueryRetrieval<ModelQuery
 				if (model.getPredictors().size() == 0) { // hack for structure
 															// based AD
 					return new FingerprintsPredictor(request.getRootRef(), model,
-							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request), null, null);
+							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)), null, null);
 
 				} else {
 					return new NumericADPredictor(request.getRootRef(), model,
-							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-							new PropertyURIReporter(request), null);
+							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+							new PropertyURIReporter(RequestBase.of(request)), null);
 
 				}
 			} else if (model.getContentMediaType().equals(AlgorithmFormat.PREFERRED_STRUC.getMediaType())) {
 				return new AbstractStructureProcessor(request.getRootRef(), model,
-						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-						new PropertyURIReporter(request), null) {
+						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+						new PropertyURIReporter(RequestBase.of(request)), null) {
 
 					@Override
 					public boolean isStructureRequired() {
@@ -457,35 +458,35 @@ public class ModelResource extends ProcessingResource<IQueryRetrieval<ModelQuery
 			} else if (model.getContentMediaType().equals(AlgorithmFormat.Structure2D.getMediaType())) {
 
 				return new Structure2DProcessor(request.getRootRef(), model,
-						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-						new PropertyURIReporter(request), null);
+						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+						new PropertyURIReporter(RequestBase.of(request)), null);
 			} else if (model.getContentMediaType().equals(AlgorithmFormat.MOPAC.getMediaType())) {
 
 				return new StructureProcessor(request.getRootRef(), model,
-						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-						new PropertyURIReporter(request), null);
+						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+						new PropertyURIReporter(RequestBase.of(request)), null);
 			} else if (model.getContentMediaType().equals(AlgorithmFormat.TAUTOMERS.getMediaType())) {
 
 				return new TautomersGenerator(request.getRootRef(), model,
-						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-						new PropertyURIReporter(request), null);
+						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+						new PropertyURIReporter(RequestBase.of(request)), null);
 			} else if (model.getContentMediaType().equals(AlgorithmFormat.JAVA_CLASS.getMediaType())) {
 
 				return new DescriptorPredictor(request.getRootRef(), model,
-						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-						new PropertyURIReporter(request), null);
+						new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+						new PropertyURIReporter(RequestBase.of(request)), null);
 
 			} else if (model.getContentMediaType().equals(AlgorithmFormat.WWW_FORM.getMediaType())) {
 				if (model.getContent().equals("expert"))
 					return new ExpertModelpredictor(request.getRootRef(), model,
-							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-							new PropertyURIReporter(request), null
+							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+							new PropertyURIReporter(RequestBase.of(request)), null
 
 					);
 				else
 					return new ExternalModelPredictor(request.getRootRef(), model,
-							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(request),
-							new PropertyURIReporter(request), null);
+							new ModelURIReporter<IQueryRetrieval<ModelQueryResults>>(RequestBase.of(request)),
+							new PropertyURIReporter(RequestBase.of(request)), null);
 
 			} else
 				throw new ResourceException(Status.CLIENT_ERROR_UNSUPPORTED_MEDIA_TYPE, model.getContentMediaType());

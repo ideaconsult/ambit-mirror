@@ -71,7 +71,7 @@ public class MetaDatasetResourceTest extends ResourceTest {
 		p.setLicenseURI(ISourceDataset.license.CC0_1_0.getURI());
 		
 		OntModel model = OT.createModel();
-		DatasetURIReporter uriReporter = new DatasetURIReporter(new Reference(String.format("http://localhost:%d", port)));
+		DatasetURIReporter uriReporter = new DatasetURIReporter(String.format("http://localhost:%d", port));
 		MetadataRDFReporter.addToModel(model,p,uriReporter.getURI(p));
 		StringWriter writer = new StringWriter();
 		model.write(writer,"RDF/XML");
@@ -107,7 +107,7 @@ public class MetaDatasetResourceTest extends ResourceTest {
 		p.setLicenseURI(rights);
 		
 		OntModel model = OT.createModel();
-		DatasetURIReporter uriReporter = new DatasetURIReporter(new Reference(String.format("http://localhost:%d", port)));
+		DatasetURIReporter uriReporter = new DatasetURIReporter(String.format("http://localhost:%d", port));
 		MetadataRDFReporter.addToModel(model,p,uriReporter.getURI(p));
 		StringWriter writer = new StringWriter();
 		model.write(writer,"RDF/XML");
@@ -140,7 +140,7 @@ public class MetaDatasetResourceTest extends ResourceTest {
 		p.setLicenseURI(ISourceDataset.license.CC0_1_0.getURI());
 		
 		OntModel model = OT.createModel();
-		DatasetURIReporter uriReporter = new DatasetURIReporter(new Reference(String.format("http://localhost:%d", port)));
+		DatasetURIReporter uriReporter = new DatasetURIReporter(String.format("http://localhost:%d", port));
 		MetadataRDFReporter.addToModel(model,p,uriReporter.getURI(p));
 		StringWriter writer = new StringWriter();
 		model.write(writer,"N3");
@@ -173,7 +173,7 @@ public class MetaDatasetResourceTest extends ResourceTest {
 		
 		
 		OntModel model = OT.createModel();
-		DatasetURIReporter uriReporter = new DatasetURIReporter(new Reference(String.format("http://localhost:%d", port)));
+		DatasetURIReporter uriReporter = new DatasetURIReporter(String.format("http://localhost:%d", port));
 		MetadataRDFReporter.addToModel(model,p,uriReporter.getURI(p));
 		StringWriter writer = new StringWriter();
 		model.write(writer,"N3");

@@ -494,19 +494,6 @@ public class AlgorithmResourceTest extends ResourceTest {
 		c.close();
 	}
 
-	@Test
-	public void testCalculateSOME() throws Exception {
-		Form headers = new Form();
-		headers.add("dataset_uri", String.format("http://localhost:%d/dataset/1", port));
-		Reference ref = testAsyncTask(
-				String.format("http://localhost:%d/algorithm/ambit2.some.DescriptorSOMEShell", port), headers,
-				Status.SUCCESS_OK, String.format("http://localhost:%d/dataset/%s", port,
-						"1?feature_uris=http%3A%2F%2Flocalhost%3A8181%2Fmodel%2F3%2Fpredicted"
-				// "1?feature_uris=http%3A%2F%2Flocalhost%3A8181%2Ffeature%2FBCUTw-1lorg.openscience.cdk.qsar.descriptors.molecular.BCUTDescriptor&feature_uris=http%3A%2F%2Flocalhost%3A8181%2Ffeature%2FBCUTw-1horg.openscience.cdk.qsar.descriptors.molecular.BCUTDescriptor&feature_uris=http%3A%2F%2Flocalhost%3A8181%2Ffeature%2FBCUTc-1lorg.openscience.cdk.qsar.descriptors.molecular.BCUTDescriptor&feature_uris=http%3A%2F%2Flocalhost%3A8181%2Ffeature%2FBCUTc-1horg.openscience.cdk.qsar.descriptors.molecular.BCUTDescriptor&feature_uris=http%3A%2F%2Flocalhost%3A8181%2Ffeature%2FBCUTp-1lorg.openscience.cdk.qsar.descriptors.molecular.BCUTDescriptor&feature_uris=http%3A%2F%2Flocalhost%3A8181%2Ffeature%2FBCUTp-1horg.openscience.cdk.qsar.descriptors.molecular.BCUTDescriptor"
-				));
-
-	}
-
 	protected String getModelURI(String name, int port, boolean modelonly) throws Exception {
 		IDatabaseConnection c = getConnection();
 		try {

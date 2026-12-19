@@ -1,5 +1,6 @@
 package ambit2.rest.substance.property;
 
+import ambit2.rest.RequestBase;
 import java.io.File;
 
 import org.restlet.Context;
@@ -30,7 +31,7 @@ import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.restnet.c.RepresentationConvertor;
 import net.idea.restnet.c.StringConvertor;
 import net.idea.restnet.c.task.CallableProtectedTask;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 
 /**
@@ -75,7 +76,7 @@ public class SubstancePropertyResource extends AmbitDBResource<IQueryRetrieval<P
     public RepresentationConvertor createConvertor(Variant variant) throws AmbitException, ResourceException {
 	String filenamePrefix = getRequest().getResourceRef().getPath();
 	if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-	    PropertyURIReporter r = new PropertyURIReporter(getRequest());
+	    PropertyURIReporter r = new PropertyURIReporter(RequestBase.of(getRequest()));
 	    return new StringConvertor(r, MediaType.TEXT_URI_LIST, filenamePrefix);
 
 	} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
@@ -86,8 +87,8 @@ public class SubstancePropertyResource extends AmbitDBResource<IQueryRetrieval<P
 		    new PropertyRDFReporter<IQueryRetrieval<Property>>(getRequest(), variant.getMediaType()),
 		    variant.getMediaType(), filenamePrefix);
 	} else {
-	    PropertyURIReporter r = new PropertyURIReporter(getRequest());
-	    return new OutputWriterConvertor(new PropertyJSONReporter(getRequest()), MediaType.APPLICATION_JSON);
+	    PropertyURIReporter r = new PropertyURIReporter(RequestBase.of(getRequest()));
+	    return new OutputWriterConvertor(new PropertyJSONReporter(RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 	}
 
     }
@@ -123,10 +124,9 @@ public class SubstancePropertyResource extends AmbitDBResource<IQueryRetrieval<P
      * POST allowed to feature collections only (creates new feature)
      */
 
-    @Override
-    protected QueryURIReporter<Property, IQueryRetrieval<Property>> getURIReporter(Request baseReference)
+    protected QueryURIReporter<Property, IQueryRetrieval<Property>> createURIReporter(Request baseReference)
 	    throws ResourceException {
-	return new PropertyURIReporter(baseReference);
+	return new PropertyURIReporter(RequestBase.of(baseReference));
     }
 
     @Override
@@ -144,14 +144,14 @@ public class SubstancePropertyResource extends AmbitDBResource<IQueryRetrieval<P
     @Override
     protected CallableProtectedTask<String> createCallable(Method method, File file, MediaType mediaType, Property item)
 	    throws ResourceException {
-	PropertyURIReporter reporter = new PropertyURIReporter(getRequest());
+	PropertyURIReporter reporter = new PropertyURIReporter(RequestBase.of(getRequest()));
 	return new CallableSubstancePropertyCreator(reporter, method, file, mediaType, item, getToken());
     }
 
     @Override
     protected CallableProtectedTask<String> createCallable(Method method, Form form, Property item)
 	    throws ResourceException {
-	PropertyURIReporter reporter = new PropertyURIReporter(getRequest());
+	PropertyURIReporter reporter = new PropertyURIReporter(RequestBase.of(getRequest()));
 	return new CallableSubstancePropertyCreator(reporter, method, form, item, getToken());
     }
 

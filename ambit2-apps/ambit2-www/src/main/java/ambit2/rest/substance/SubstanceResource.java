@@ -1,5 +1,6 @@
 package ambit2.rest.substance;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 import java.io.File;
 import java.sql.Connection;
@@ -77,7 +78,7 @@ import net.idea.modbcum.r.QueryReporter;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.StringConvertor;
 import net.idea.restnet.db.QueryResource;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 import net.idea.restnet.i.task.ITask;
@@ -159,7 +160,7 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 
 		String filenamePrefix = getRequest().getResourceRef().getPath();
 		if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
-			QueryURIReporter r = (QueryURIReporter) getURIReporter(getRequest());
+			QueryURIReporter r = (QueryURIReporter) createURIReporter(getRequest());
 			return new StringConvertor(r, MediaType.TEXT_URI_LIST, filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.IMAGE_PNG)) {
 			Dimension d = new Dimension(250, 250);
@@ -175,7 +176,7 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 					new ImageReporter(variant.getMediaType().getMainType(), variant.getMediaType().getSubType(), d),
 					variant.getMediaType());
 		} else if (variant.getMediaType().equals(MediaType.TEXT_CSV)) {
-			SubstanceCSVReporter csvreporter = new SubstanceCSVReporter(getRequest(), bundles);
+			SubstanceCSVReporter csvreporter = new SubstanceCSVReporter(RequestBase.of(getRequest()), bundles);
 			return new OutputWriterConvertor<SubstanceRecord, Q>(csvreporter, MediaType.TEXT_CSV, filenamePrefix);
 
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_MSOFFICE_XLSX)) {
@@ -246,7 +247,7 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 		String jsonpcallback = getParams().getFirstValue("jsonp");
 		if (jsonpcallback == null)
 			jsonpcallback = getParams().getFirstValue("callback");
-		SubstanceJSONReporter cmpreporter = new SubstanceJSONReporter(getRequest(), jsonpcallback, bundles,
+		SubstanceJSONReporter cmpreporter = new SubstanceJSONReporter(RequestBase.of(getRequest()), jsonpcallback, bundles,
 				queryRelatedRecord, retrieveStudySummary);
 		return new OutputWriterConvertor<SubstanceRecord, Q>(cmpreporter,
 				jsonpcallback == null ? MediaType.APPLICATION_JSON : MediaType.APPLICATION_JAVASCRIPT, filenamePrefix);
@@ -503,9 +504,8 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 		return null;
 	}
 
-	@Override
-	protected QueryURIReporter<SubstanceRecord, Q> getURIReporter(Request baseReference) throws ResourceException {
-		return new SubstanceURIReporter<Q>(baseReference);
+	protected QueryURIReporter<SubstanceRecord, Q> createURIReporter(Request baseReference) throws ResourceException {
+		return new SubstanceURIReporter<Q>(RequestBase.of(baseReference));
 	}
 
 	@Override
@@ -586,8 +586,8 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 					}
 					CallableSubstanceImporter<String> callable = new CallableSubstanceImporter<String>(items,
 							CallableFileUpload.field_files, CallableFileUpload.field_config, getRootRef(), getContext(),
-							new SubstanceURIReporter(getRequest().getRootRef()),
-							new DatasetURIReporter(getRequest().getRootRef()), token,
+							new SubstanceURIReporter(RequestBase.of(getRequest())),
+							new DatasetURIReporter(RequestBase.of(getRequest())), token,
 							getRequest().getResourceRef().toString(), getClientInfo());
 					callable.setClearComposition(clearComposition);
 					callable.setClearMeasurements(clearMeasurements);
@@ -619,8 +619,8 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 				Form form = new Form(entity);
 				String token = getToken();
 				CallableSubstanceI5Query<String> callable = new CallableSubstanceI5Query<String>(getRootRef(), form,
-						getContext(), new SubstanceURIReporter(getRequest().getRootRef()),
-						new DatasetURIReporter(getRequest().getRootRef()), token,
+						getContext(), new SubstanceURIReporter(RequestBase.of(getRequest())),
+						new DatasetURIReporter(RequestBase.of(getRequest())), token,
 						getRequest().getResourceRef().toString(), getClientInfo());
 				ITask<Reference, Object> task = ((ITaskApplication) getApplication())
 						.addTask("Retrieve substance from IUCLID server", callable, getRequest().getRootRef(), token);
@@ -686,7 +686,7 @@ public class SubstanceResource<Q extends IQueryRetrieval<SubstanceRecord>, T ext
 
 			customizeEntry(entry, c);
 
-			QueryURIReporter uriReporter = getURIReporter(getRequest());
+			QueryURIReporter uriReporter = createURIReporter(getRequest());
 			if (uriReporter != null) {
 				getResponse().setLocationRef(uriReporter.getURI(entry));
 				getResponse().setEntity(uriReporter.getURI(entry), MediaType.TEXT_HTML);

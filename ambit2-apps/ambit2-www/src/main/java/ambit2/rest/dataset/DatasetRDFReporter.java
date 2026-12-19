@@ -1,5 +1,6 @@
 package ambit2.rest.dataset;
 
+import ambit2.rest.RequestBase;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -14,7 +15,7 @@ import net.idea.modbcum.p.DefaultAmbitProcessor;
 import net.idea.modbcum.p.batch.AbstractBatchProcessor;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 import net.idea.restnet.rdf.ns.OT.OTProperty;
 
@@ -122,11 +123,11 @@ public class DatasetRDFReporter<Q extends IQueryRetrieval<IStructureRecord>>
 			Request req, ResourceDoc doc) {
 		try {
 			compoundReporter = new CompoundURIReporter<IQueryRetrieval<IStructureRecord>>(
-					compoundInDatasetPrefix, req, false);
+					compoundInDatasetPrefix, RequestBase.of(req), false);
 			dataEntryReporter = new DataEntryURIReporter<IQueryRetrieval<IStructureRecord>>(
-					req);
+					RequestBase.of(req));
 			return new ConformerURIReporter<IQueryRetrieval<IStructureRecord>>(
-					compoundInDatasetPrefix, req);
+					compoundInDatasetPrefix, RequestBase.of(req));
 		} catch (Exception x) {
 			logger.log(Level.WARNING, x.getMessage(), x);
 			return null;
@@ -225,15 +226,15 @@ public class DatasetRDFReporter<Q extends IQueryRetrieval<IStructureRecord>>
 	}
 
 	protected void createDatasetIndividual(int datasetID) {
-		if (uriReporter.getResourceRef().getQueryAsForm()
+		if (resourceRef.getQueryAsForm()
 				.getFirstValue(OpenTox.params.feature_uris.toString()) != null) {
 			dataset = output.createIndividual(OT.OTClass.Dataset
 					.getOntClass(output));
 		} else {
 			if (datasetID <= 0)
 				dataset = output.createIndividual(String.format("%s:%s",
-						uriReporter.getResourceRef().getScheme(), uriReporter
-								.getResourceRef().getHierarchicalPart()),
+						resourceRef.getScheme(), resourceRef
+								.getHierarchicalPart()),
 						OT.OTClass.Dataset.getOntClass(output));
 			else
 				dataset = output.createIndividual(String.format("%s/%s/%d",

@@ -35,7 +35,7 @@ public class CallableSubstanceBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>> reporter = new SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>>(
-					new Reference("http://localhost:8081/ambit2"));
+					"http://localhost:8081/ambit2");
 			CallableSubstanceBundle callable = new CallableSubstanceBundle(bundle, reporter, Method.POST, form,
 					c.getConnection(), null);
 			TaskResult task = callable.call();
@@ -72,7 +72,7 @@ public class CallableSubstanceBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>> reporter = new SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>>(
-					new Reference("http://localhost:8081/ambit2"));
+					"http://localhost:8081/ambit2");
 			CallableSubstanceBundle callable = new CallableSubstanceBundle(bundle, reporter, Method.PUT, form,
 					c.getConnection(), null);
 			TaskResult task = callable.call();
@@ -107,7 +107,7 @@ public class CallableSubstanceBundleTest extends DbUnitTest {
 		try {
 			SubstanceEndpointsBundle bundle = new SubstanceEndpointsBundle(1);
 			SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>> reporter = new SubstanceURIReporter<IQueryRetrieval<SubstanceRecord>>(
-					new Reference("http://localhost:8081/ambit2"));
+					"http://localhost:8081/ambit2");
 			CallableSubstanceBundle callable = new CallableSubstanceBundle(bundle, reporter, Method.PUT, form,
 					c.getConnection(), null);
 			TaskResult task = callable.call();

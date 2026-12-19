@@ -6,11 +6,12 @@ import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.r.QueryReporter;
 import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 
 import org.restlet.Request;
 import org.restlet.data.MediaType;
+import org.restlet.data.Reference;
 
 import com.hp.hpl.jena.ontology.OntModel;
 import com.hp.hpl.jena.rdf.model.Resource;
@@ -34,6 +35,10 @@ public abstract class QueryRDFReporter<T, Q extends IQueryRetrieval<T>> extends
 	private static final long serialVersionUID = 1160842325900158717L;
 	protected QueryURIReporter<T, IQueryRetrieval<T>> uriReporter;
 	protected String referer;
+	/**
+	 * Resource reference of the request (the URI reporter used to keep the request)
+	 */
+	protected Reference resourceRef;
 	protected abstract QueryURIReporter<T, IQueryRetrieval<T>> createURIReporter(
 			Request req, ResourceDoc doc);
 
@@ -51,6 +56,7 @@ public abstract class QueryRDFReporter<T, Q extends IQueryRetrieval<T>> extends
 		this.mediaType = mediaType;
 		
 		this.referer = request.getResourceRef().toString();
+		this.resourceRef = request.getResourceRef();
 	}
 
 	public OntModel getJenaModel() {

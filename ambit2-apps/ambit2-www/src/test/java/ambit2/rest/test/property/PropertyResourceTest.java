@@ -1,5 +1,6 @@
 package ambit2.rest.test.property;
 
+import ambit2.rest.RequestBase;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -216,7 +217,7 @@ public class PropertyResourceTest extends ResourceTest {
 
 		Request q = new Request();
 		q.setRootRef(new Reference(String.format("http://localhost:%d", port)));
-		PropertyURIReporter reporter = new PropertyURIReporter(q);
+		PropertyURIReporter reporter = new PropertyURIReporter(RequestBase.of(q));
 
 		PropertyRDFReporter.addToModel(model, p, reporter,
 				new ReferenceURIReporter());
@@ -424,9 +425,9 @@ public class PropertyResourceTest extends ResourceTest {
 		PropertyRDFReporter.addToModel(
 				model,
 				p,
-				new PropertyURIReporter(new Reference(String.format(
+				new PropertyURIReporter(String.format(
 						"http://localhost:%d%s", port,
-						PropertyResource.featuredef))),
+						PropertyResource.featuredef)),
 				new ReferenceURIReporter());
 		StringWriter writer = new StringWriter();
 		model.write(writer, "RDF/XML");
@@ -460,7 +461,7 @@ public class PropertyResourceTest extends ResourceTest {
 		p.setId(1);
 		OntModel model = OT.createModel();
 		PropertyRDFReporter.addToModel(model, p, new PropertyURIReporter(
-				new Reference(String.format("http://localhost:%d%s", port))),
+				String.format("http://localhost:%d%s", port)),
 				new ReferenceURIReporter());
 		StringWriter writer = new StringWriter();
 		model.write(writer, "RDF/XML");
@@ -494,9 +495,9 @@ public class PropertyResourceTest extends ResourceTest {
 		PropertyRDFReporter.addToModel(
 				model,
 				p,
-				new PropertyURIReporter(new Reference(String.format(
+				new PropertyURIReporter(String.format(
 						"http://localhost:%d%s", port,
-						PropertyResource.featuredef))),
+						PropertyResource.featuredef)),
 				new ReferenceURIReporter());
 		StringWriter writer = new StringWriter();
 		model.write(writer, "RDF/XML");
@@ -558,9 +559,9 @@ public class PropertyResourceTest extends ResourceTest {
 		PropertyRDFReporter.addToModel(
 				model,
 				p,
-				new PropertyURIReporter(new Reference(String.format(
+				new PropertyURIReporter(String.format(
 						"http://localhost:%d%s", port,
-						PropertyResource.featuredef))),
+						PropertyResource.featuredef)),
 				new ReferenceURIReporter());
 		StringWriter writer = new StringWriter();
 		model.write(writer, "RDF/XML");

@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.StringReader;
 
+import org.restlet.data.Reference;
 import org.restlet.data.Form;
 import org.restlet.data.MediaType;
 import org.restlet.data.Method;
@@ -129,7 +130,7 @@ public class CallableSubstancePropertyCreator<USERID> extends CallableProtectedT
 						return p;
 					}
 				};
-				iterator.setBaseReference(reporter.getBaseReference());
+				iterator.setBaseReference(reporter.getBaseReference() == null ? null : new Reference(reporter.getBaseReference()));
 				iterator.setCloseModel(true);
 				Property p = null;
 				while (iterator.hasNext()) {

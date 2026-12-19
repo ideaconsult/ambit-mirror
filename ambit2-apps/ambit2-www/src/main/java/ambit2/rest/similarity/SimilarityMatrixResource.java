@@ -1,5 +1,6 @@
 package ambit2.rest.similarity;
 
+import ambit2.rest.RequestBase;
 import java.awt.Dimension;
 
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -33,7 +34,7 @@ public class SimilarityMatrixResource<Q extends IQueryRetrieval<SimilarityRelati
 
 	@Override
 	protected QueryAbstractReporter createJSONReporter(String callback) {
-		return new PairwiseSimilarityJSONReporter(getRequest());
+		return new PairwiseSimilarityJSONReporter(RequestBase.of(getRequest()));
 	}
 	
 	@Override

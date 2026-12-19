@@ -1,8 +1,7 @@
 package ambit2.rest.aa.opensso.policy;
 
-import org.restlet.Request;
-import org.restlet.data.Reference;
 
+import ambit2.rest.URLCodec;
 import ambit2.rest.admin.AdminResource;
 import ambit2.rest.reporters.CatalogURIReporter;
 
@@ -22,12 +21,12 @@ public class PolicyURIReporter extends CatalogURIReporter<Policy> {
     public PolicyURIReporter() {
     }
 
-    public PolicyURIReporter(Request request) {
-	super(request);
+    public PolicyURIReporter(String baseRef) {
+	super(baseRef);
     }
 
     public String getURI(String ref, Policy item) {
 	return String.format("%s/%s/%s/%s", ref, AdminResource.resource, OpenSSOPoliciesResource.resource,
-		item == null ? "" : Reference.encode(item.getId()));
+		item == null ? "" : URLCodec.encode(item.getId()));
     }
 }

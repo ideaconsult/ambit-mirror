@@ -129,7 +129,6 @@ https://apps.ideaconsult.net/ambit2/algorithm/org.openscience.cdk.qsar.descripto
 https://apps.ideaconsult.net/ambit2/algorithm/org.openscience.cdk.qsar.descriptors.molecular.WienerNumbersDescriptor
 https://apps.ideaconsult.net/ambit2/algorithm/ambit2.mopac.MopacOriginalStructure
 https://apps.ideaconsult.net/ambit2/algorithm/ambit2.dragon.DescriptorDragonShell
-https://apps.ideaconsult.net/ambit2/algorithm/ambit2.some.DescriptorSOMEShell
 https://apps.ideaconsult.net/ambit2/algorithm/ambit2.descriptors.InChI
 https://apps.ideaconsult.net/ambit2/algorithm/ambit2.descriptors.AtomTypeVerifierDescriptor
 https://apps.ideaconsult.net/ambit2/algorithm/ambit2.descriptors.KekulizationVerifier

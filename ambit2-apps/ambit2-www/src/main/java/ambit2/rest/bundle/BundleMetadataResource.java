@@ -1,5 +1,6 @@
 package ambit2.rest.bundle;
 
+import ambit2.rest.RequestBase;
 import java.sql.Connection;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +43,7 @@ import net.idea.restnet.c.ChemicalMediaType;
 import net.idea.restnet.c.StringConvertor;
 import net.idea.restnet.c.task.CallableProtectedTask;
 import net.idea.restnet.db.DBConnection;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.db.convertors.OutputWriterConvertor;
 import net.idea.restnet.i.freemarker.IFreeMarkerApplication;
 
@@ -184,7 +185,7 @@ public class BundleMetadataResource
 
 		Connection conn = null;
 		try {
-			DatasetURIReporter r = new DatasetURIReporter(getRequest());
+			DatasetURIReporter r = new DatasetURIReporter(RequestBase.of(getRequest()));
 			DBConnection dbc = new DBConnection(getApplication().getContext(),
 					getConfigFile());
 			conn = dbc.getConnection();
@@ -221,11 +222,11 @@ public class BundleMetadataResource
 		if (variant.getMediaType().equals(MediaType.APPLICATION_JSON)) {
 			return new OutputWriterConvertor(
 					new MetadatasetJSONReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-							getRequest()), MediaType.APPLICATION_JSON);
+							RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 		} else if (variant.getMediaType().equals(MediaType.TEXT_URI_LIST)) {
 			return new StringConvertor(
 					new DatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-							getRequest()), MediaType.TEXT_URI_LIST,
+							RequestBase.of(getRequest())), MediaType.TEXT_URI_LIST,
 					filenamePrefix);
 		} else if (variant.getMediaType().equals(MediaType.APPLICATION_RDF_XML)
 				|| variant.getMediaType().equals(
@@ -247,14 +248,13 @@ public class BundleMetadataResource
 			// default json
 			return new OutputWriterConvertor(
 					new MetadatasetJSONReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-							getRequest()), MediaType.APPLICATION_JSON);
+							RequestBase.of(getRequest())), MediaType.APPLICATION_JSON);
 	}
 
-	@Override
-	protected QueryURIReporter<SubstanceEndpointsBundle, IQueryRetrieval<SubstanceEndpointsBundle>> getURIReporter(
+	protected QueryURIReporter<SubstanceEndpointsBundle, IQueryRetrieval<SubstanceEndpointsBundle>> createURIReporter(
 			Request baseReference) throws ResourceException {
 		return new MetadatasetURIReporter<IQueryRetrieval<SubstanceEndpointsBundle>, SubstanceEndpointsBundle>(
-				baseReference);
+				RequestBase.of(baseReference));
 	}
 
 	@Override

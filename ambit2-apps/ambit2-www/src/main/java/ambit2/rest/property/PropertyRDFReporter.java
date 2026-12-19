@@ -1,10 +1,11 @@
 package ambit2.rest.property;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 import net.idea.restnet.rdf.ns.OT.OTClass;
 
@@ -44,13 +45,13 @@ public class PropertyRDFReporter<Q extends IQueryRetrieval<Property>> extends
 
 	public PropertyRDFReporter(Request request, MediaType mediaType) {
 		super(request, mediaType);
-		referenceReporter = new ReferenceURIReporter(request);
+		referenceReporter = new ReferenceURIReporter(RequestBase.of(request));
 	}
 
 	@Override
 	protected QueryURIReporter createURIReporter(Request reference,
 			ResourceDoc doc) {
-		return new PropertyURIReporter(reference);
+		return new PropertyURIReporter(RequestBase.of(reference));
 	}
 
 	public void header(OntModel output, Q query) {

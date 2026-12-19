@@ -1,5 +1,6 @@
 package ambit2.rest.substance.templates;
 
+import ambit2.rest.RequestBase;
 import org.restlet.Context;
 import org.restlet.Request;
 import org.restlet.Response;
@@ -159,7 +160,7 @@ public class AssayTemplateResource<Q extends IQueryRetrieval<TR>> extends AmbitD
 			};
 
 		} else { // json by default
-			return new StringConvertor(new AssayTemplateEntryJSONReporter(getRequest()), MediaType.APPLICATION_JSON,
+			return new StringConvertor(new AssayTemplateEntryJSONReporter(RequestBase.of(getRequest())), MediaType.APPLICATION_JSON,
 					null);
 		}
 

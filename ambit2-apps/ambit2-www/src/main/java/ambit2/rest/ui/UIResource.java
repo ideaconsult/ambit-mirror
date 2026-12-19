@@ -1,5 +1,6 @@
 package ambit2.rest.ui;
 
+import ambit2.rest.RequestBase;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -136,10 +137,8 @@ public class UIResource extends UIResourceBase {
 									item, CallableFileUpload.field_files,
 									CallableFileUpload.field_config,
 									getRootRef(), getContext(),
-									new SubstanceURIReporter(getRequest()
-											.getRootRef()),
-									new DatasetURIReporter(getRequest()
-											.getRootRef()), null, getRequest()
+									new SubstanceURIReporter(RequestBase.of(getRequest())),
+									new DatasetURIReporter(RequestBase.of(getRequest())), null, getRequest()
 											.getResourceRef().toString(),getClientInfo());
 							callable.setClearComposition(clearComposition);
 							callable.setClearMeasurements(clearMeasurements);

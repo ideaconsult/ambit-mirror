@@ -1,10 +1,11 @@
 package ambit2.rest.dataset;
 
+import ambit2.rest.RequestBase;
 import net.idea.modbcum.i.IQueryRetrieval;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 import net.idea.restnet.c.ResourceDoc;
-import net.idea.restnet.db.QueryURIReporter;
+import ambit2.rest.reporters.QueryURIReporter;
 import net.idea.restnet.rdf.ns.OT;
 
 import org.restlet.Request;
@@ -40,13 +41,13 @@ public class MetadataRDFReporter<M extends ISourceDataset,Q extends IQueryRetrie
 	protected ReferenceURIReporter referenceReporter;
 	public MetadataRDFReporter(Request request, MediaType mediaType) {
 		super(request, mediaType);
-		referenceReporter = new ReferenceURIReporter(request);
+		referenceReporter = new ReferenceURIReporter(RequestBase.of(request));
 	}
 	
 	@Override
 	protected QueryURIReporter<M, IQueryRetrieval<M>> createURIReporter(
 			Request req,ResourceDoc doc) {
-		return new DatasetURIReporter<IQueryRetrieval<M>,M>(req);
+		return new DatasetURIReporter<IQueryRetrieval<M>,M>(RequestBase.of(req));
 	}
 	public void header(OntModel output, Q query) {
 		OT.OTClass.Dataset.createOntClass(output);
