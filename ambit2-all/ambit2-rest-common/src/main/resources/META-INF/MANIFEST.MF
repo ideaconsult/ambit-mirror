@@ -1,5 +1,5 @@
 Manifest-version: 1.0
 Package: ambit2.rest
 Package-Title: ambit2.rest
-Package-Version: 4.1.0-SNAPSHOT
+Package-Version: 4.3.0-SNAPSHOT
 Package-Vendor: Ideaconsult Ltd.
