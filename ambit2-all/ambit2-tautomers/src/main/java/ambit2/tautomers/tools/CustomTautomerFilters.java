@@ -175,7 +175,7 @@ public class CustomTautomerFilters
 		{
 			for (IAtom at : ring.atoms())
 			{
-				int k = mol.getAtomNumber(at);
+				int k = mol.indexOf(at);
 				ringAtoms.set(k);
 			}	
 		}

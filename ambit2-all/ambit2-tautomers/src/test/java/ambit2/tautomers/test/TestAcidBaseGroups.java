@@ -86,7 +86,7 @@ public class TestAcidBaseGroups extends TestCase
 		int atInd[] = new int[atoms.length];
 		String s = "";
 		for (int i = 0; i < atoms.length; i++) {
-			int ind = mol.getAtomNumber(atoms[i]);
+			int ind = mol.indexOf(atoms[i]);
 			atInd[i] = ind;
 			s += (" " + atoms[i].getSymbol()+ind); 
 		}

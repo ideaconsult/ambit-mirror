@@ -72,7 +72,7 @@ public class TautomerUtils
 			{
 				tp.riAtomIndices = new int[atoms.size()];
 					for (int k = 0; k < atoms.size(); k++)
-						tp.riAtomIndices[k] = tman.molecule.getAtomNumber(atoms.get(k));
+						tp.riAtomIndices[k] = tman.molecule.indexOf(atoms.get(k));
 			}	
 			
 			
@@ -97,7 +97,7 @@ public class TautomerUtils
 			{
 				tp.riAtomIndices = new int[atoms.size()];
 					for (int k = 0; k < atoms.size(); k++)
-						tp.riAtomIndices[k] = tman.molecule.getAtomNumber(atoms.get(k));
+						tp.riAtomIndices[k] = tman.molecule.indexOf(atoms.get(k));
 			}	
 			
 			ri.nextState();  //returns to the original state

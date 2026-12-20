@@ -102,7 +102,7 @@ public class TestTautomerRegion extends TestCase
 	{
 		int indices[] = new int[atoms.length];
 		for (int i = 0; i < atoms.length; i++)
-			indices[i] = mol.getAtomNumber(atoms[i]);
+			indices[i] = mol.indexOf(atoms[i]);
 		return indices;
 	}
 	

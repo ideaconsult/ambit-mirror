@@ -79,7 +79,7 @@ public class EnergyRanking
 							AtomCondition cond = entry.getValue();
 
 							IAtom atom = ri.atoms.get(ruleAtomIndex);  //This atom corresponds to incStep.struct (not to the tautomer which is a clone of incStep.struct) 
-							int tautomerAtomIndex = incStep.struct.getAtomNumber(atom);  //The correct index is taken from incStep.struct
+							int tautomerAtomIndex = incStep.struct.indexOf(atom);  //The correct index is taken from incStep.struct
 
 							if (!cond.checkConditionForAtom(tautomer, tautomerAtomIndex, isoTester))
 							{
@@ -155,7 +155,7 @@ public class EnergyRanking
 							AtomCondition cond = entry.getValue();
 
 							IAtom atom = ri.atoms.get(ruleAtomIndex);   
-							int tautomerAtomIndex = tautomer.getAtomNumber(atom);  
+							int tautomerAtomIndex = tautomer.indexOf(atom);  
 
 							if (!cond.checkConditionForAtom(tautomer, tautomerAtomIndex, isoTester))
 							{

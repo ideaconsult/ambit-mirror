@@ -288,7 +288,7 @@ public class TautomerRegion
 		{	
 			for (IAtom at: map)
 			{
-				int atNum = target.getAtomNumber(at);
+				int atNum = target.indexOf(at);
 				if (atNum != -1)
 				{	
 					if (!isIndexInList(atNum, excludeAtomIndices))
@@ -305,7 +305,7 @@ public class TautomerRegion
 			IAtom[] atoms = groupPositions.get(i);
 			for (int k = 0; k < atoms.length; k++)
 			{
-				int atNum = target.getAtomNumber(atoms[k]);
+				int atNum = target.indexOf(atoms[k]);
 				if (atNum != -1)
 				{	
 					if (!isIndexInList(atNum, excludeAtomIndices))
