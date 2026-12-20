@@ -1,5 +1,6 @@
 package ambit2.db.reporters.xlsx;
 
+import java.io.IOException;
 import java.io.OutputStream;
 
 import net.idea.modbcum.i.IQueryRetrieval;
@@ -62,8 +63,9 @@ public abstract class AbstractXLSXReporter<Q extends IQueryRetrieval<IStructureR
 	public void footer(OutputStream output, Q query) {
 		try {
 			workbook.write(output);
-		} catch (Exception x) {
-			x.printStackTrace();
+		} catch (IOException x) {
+			// half a document must not look like a complete one
+			throw new IllegalStateException(x);
 		}
 	}	
 	

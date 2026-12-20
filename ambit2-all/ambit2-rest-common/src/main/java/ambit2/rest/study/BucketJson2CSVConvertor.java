@@ -208,7 +208,14 @@ public class BucketJson2CSVConvertor extends DefaultAmbitProcessor<InputStream, 
 	public OutputStream process(InputStream in) throws Exception {
 
 		File tmpfile = File.createTempFile("export", ".csv");
-		tmpfile.deleteOnExit();
+		try {
+			return process(in, tmpfile);
+		} finally {
+			tmpfile.delete();
+		}
+	}
+
+	private OutputStream process(InputStream in, File tmpfile) throws Exception {
 		try (FileOutputStream fout = new FileOutputStream(tmpfile)) {
 			try (InputStreamReader rin = new InputStreamReader(in, StandardCharsets.UTF_8)) {
 				JsonNode node = dx.readTree(rin);
@@ -251,7 +258,6 @@ public class BucketJson2CSVConvertor extends DefaultAmbitProcessor<InputStream, 
 			out.write("\r\n".getBytes());
 			IOUtils.copy(fin, out);
 		}
-		tmpfile.delete();
 		return out;
 	}
 
