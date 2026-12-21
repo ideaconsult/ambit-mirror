@@ -219,8 +219,8 @@ public class MoleculeTools {
 		for (IBond bond : mol.bonds())
 			if (bond.getOrder() == IBond.Order.UNSET) {
 				for (IAtom atom : bond.atoms())
-					if (atom.getFlag(CDKConstants.ISAROMATIC)) {
-						bond.setFlag(CDKConstants.ISAROMATIC, true);
+					if (atom.isAromatic()) {
+						bond.setIsAromatic(true);
 						bond.setOrder(IBond.Order.SINGLE);
 						result = true;
 						break;
@@ -239,9 +239,9 @@ public class MoleculeTools {
 			// percieveAtomTypesAndConfigureAtoms wipes arom flags on atoms
 			// (bug)
 			for (IBond bond : mol.bonds()) {
-				if (bond.getFlag(CDKConstants.ISAROMATIC)) {
+				if (bond.isAromatic()) {
 					for (IAtom atom : bond.atoms())
-						atom.setFlag(CDKConstants.ISAROMATIC, true);
+						atom.setIsAromatic(true);
 				}
 			}
 			try {
@@ -524,7 +524,7 @@ public class MoleculeTools {
 		IAtomContainer newMol = newBuilder.newInstance(IAtomContainer.class);
 		boolean aromatic = false;
 		for (IAtom atom : molecule.atoms())
-			if (atom.getFlag(CDKConstants.ISAROMATIC)) {
+			if (atom.isAromatic()) {
 				aromatic = true;
 				break;
 			}

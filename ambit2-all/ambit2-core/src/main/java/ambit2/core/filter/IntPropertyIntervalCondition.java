@@ -1,6 +1,5 @@
 package ambit2.core.filter;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 
@@ -77,7 +76,7 @@ public class IntPropertyIntervalCondition implements IMoleculeFilterCondition
 	{
 		int n = 0;
 		for (IAtom at : mol.atoms())
-			if (at.getFlag(CDKConstants.ISAROMATIC))
+			if (at.isAromatic())
 				n++;
 		return n;
 	}

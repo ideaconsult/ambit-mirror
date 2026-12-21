@@ -611,9 +611,9 @@ public class MDLReader extends DefaultChemObjectReader {
 					newBond = MoleculeTools.newBond(molecule.getBuilder(), a1,
 							a2, IBond.Order.SINGLE, stereo);
 					// mark both atoms and the bond as aromatic
-					newBond.setFlag(CDKConstants.ISAROMATIC, true);
-					a1.setFlag(CDKConstants.ISAROMATIC, true);
-					a2.setFlag(CDKConstants.ISAROMATIC, true);
+					newBond.setIsAromatic(true);
+					a1.setIsAromatic(true);
+					a2.setIsAromatic(true);
 				}
 				molecule.addBond(newBond);
 			}

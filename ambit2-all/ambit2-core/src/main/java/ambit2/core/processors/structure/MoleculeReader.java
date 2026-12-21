@@ -275,7 +275,7 @@ public class MoleculeReader extends
 						for (IBond b : mol.bonds())
 							if (b.isAromatic())
 								for (IAtom a : b.atoms())
-									a.setFlag(CDKConstants.ISAROMATIC, true);
+									a.setIsAromatic(true);
 					}
 					return mol;
 				}

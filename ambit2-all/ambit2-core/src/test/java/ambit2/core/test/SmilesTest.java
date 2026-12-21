@@ -35,7 +35,6 @@ import java.io.StringReader;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.exception.CDKException;
@@ -175,7 +174,7 @@ public class SmilesTest {
 				SilentChemObjectBuilder.getInstance());
 		IAtomContainer mol = parser.parseSmiles("c1ccccc1");
 		for (IAtom atom : mol.atoms())
-			Assert.assertTrue(atom.getFlag(CDKConstants.ISAROMATIC));
+			Assert.assertTrue(atom.isAromatic());
 		AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
 		Kekulization.kekulize(mol);
 		int doubleBonds = 0;
@@ -195,7 +194,7 @@ public class SmilesTest {
 		CDKHueckelAromaticityDetector.detectAromaticity(mol);
 		int c = 0;
 		for (IAtom atom : mol.atoms())
-			c += atom.getFlag(CDKConstants.ISAROMATIC) ? 1 : 0;
+			c += atom.isAromatic() ? 1 : 0;
 
 		Assert.assertEquals(12, c);
 	}
@@ -204,7 +203,7 @@ public class SmilesTest {
 		System.out.println(mol.getAtomCount());
 		System.out.println(mol.getBondCount());
 		for (IAtom atom : mol.atoms())
-			if (atom.getFlag(CDKConstants.ISAROMATIC))
+			if (atom.isAromatic())
 				System.out.println(atom);
 		for (IBond bond : mol.bonds())
 			System.out.println(bond.getOrder());

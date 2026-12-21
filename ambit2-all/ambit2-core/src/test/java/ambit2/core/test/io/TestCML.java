@@ -9,7 +9,6 @@ import junit.framework.Assert;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -118,9 +117,9 @@ public class TestCML {
 	    String smiles = "c1ccccc1";
 	    IAtomContainer mol = parser.parseSmiles(smiles);		
 		for (IBond bond : mol.bonds())
-	        Assert.assertTrue(bond.getFlag(CDKConstants.ISAROMATIC));	    
+	        Assert.assertTrue(bond.isAromatic());	    
 		for (IAtom atom : mol.atoms())
-                Assert.assertTrue(atom.getFlag(CDKConstants.ISAROMATIC));
+                Assert.assertTrue(atom.isAromatic());
 
 		String cmlcode = writeCML(mol);
 			
@@ -129,9 +128,9 @@ public class TestCML {
 		printAromaticity(mol2);
 		logger.info(cmlcode);
 		for (IBond bond : mol2.bonds())
-	        Assert.assertTrue(bond.getFlag(CDKConstants.ISAROMATIC));		
+	        Assert.assertTrue(bond.isAromatic());		
 		for (IAtom atom : mol2.atoms())
-		        Assert.assertTrue(atom.getFlag(CDKConstants.ISAROMATIC));
+		        Assert.assertTrue(atom.isAromatic());
 	      
 	}	
 	
@@ -157,13 +156,13 @@ public class TestCML {
 		for (int i = 0; i < mol.getAtomCount(); i++)
 		{
 			IAtom atom = mol.getAtom(i);
-			logger.info("Atom " + i + "  aromatic = " +atom.getFlag(CDKConstants.ISAROMATIC));
+			logger.info("Atom " + i + "  aromatic = " +atom.isAromatic());
 		}
 		
 		for (int i = 0; i < mol.getBondCount(); i++)
 		{
 			IBond bond = mol.getBond(i);
-			logger.info("Bond " + i + "  aromatic = " +bond.getFlag(CDKConstants.ISAROMATIC));
+			logger.info("Bond " + i + "  aromatic = " +bond.isAromatic());
 		}
 	}
 	

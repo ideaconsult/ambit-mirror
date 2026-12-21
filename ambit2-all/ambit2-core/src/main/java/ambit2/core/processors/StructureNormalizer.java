@@ -32,7 +32,6 @@ package ambit2.core.processors;
 import java.io.StringWriter;
 import java.util.logging.Level;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.inchi.InChIGenerator;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -155,7 +154,7 @@ public class StructureNormalizer extends
 							inchiProcessor = new InchiProcessor();
 						boolean kekulize = false;
 						for (IBond bond : molecule.bonds())
-							if (bond.getFlag(CDKConstants.ISAROMATIC)) {
+							if (bond.isAromatic()) {
 								kekulize = true;
 								break;
 							}
@@ -168,7 +167,7 @@ public class StructureNormalizer extends
 								//AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(kekulized);
 								Kekulization.kekulize(kekulized);
 								for (IBond bond : kekulized.bonds())
-									bond.setFlag(CDKConstants.ISAROMATIC, false);
+									bond.setIsAromatic(false);
 							} catch (Exception x) {
 								logger.log(Level.FINE, x.getMessage(), x);
 								;
