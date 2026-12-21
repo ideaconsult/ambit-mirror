@@ -96,7 +96,7 @@ public class ChemObjectToSmiles
 		int a;	
 		for (int i = 0; i < tl.atoms.size(); i++)
 		{
-			a = mol.getAtomNumber(tl.atoms.get(i));
+			a = mol.indexOf(tl.atoms.get(i));
 			if (a == parentAt)
 				continue;
 			
@@ -136,7 +136,7 @@ public class ChemObjectToSmiles
 		int a;	
 		for (int i = 0; i < tl.atoms.size(); i++)
 		{	
-			a = mol.getAtomNumber(tl.atoms.get(i));
+			a = mol.indexOf(tl.atoms.get(i));
 			if (a == parentAt)
 				continue;
 

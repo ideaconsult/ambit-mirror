@@ -89,7 +89,7 @@ public class TestSmartsSearch extends TestCase
 				IAtom atom = atoms.next();
 				if (queryAtom.matches(atom)) {
 					List<Integer> tmp = new ArrayList<Integer>();
-					tmp.add(atomContainer.getAtomNumber(atom));
+					tmp.add(atomContainer.indexOf(atom));
 					matchingAtoms.add(tmp);
 				}
 			}
@@ -174,8 +174,8 @@ public class TestSmartsSearch extends TestCase
 				atom1 = bond.getAtom(0);
 				atom2 = bond.getAtom(1);
 				
-				Integer idx1 = atomContainer.getAtomNumber(atom1);
-				Integer idx2 = atomContainer.getAtomNumber(atom2);
+				Integer idx1 = atomContainer.indexOf(atom1);
+				Integer idx2 = atomContainer.indexOf(atom2);
 				
 				if (!tmp.contains(idx1)) tmp.add(idx1);
 				if (!tmp.contains(idx2)) tmp.add(idx2);

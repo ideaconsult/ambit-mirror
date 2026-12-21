@@ -102,12 +102,12 @@ public class SmartsToChemObject extends
 			IBond b = toBond(query.getBond(i));
 			if (b != null) {
 				IAtom[] ats = new IAtom[2];
-				int atNum = query.getAtomNumber(query.getBond(i).getAtom(0));
+				int atNum = query.indexOf(query.getBond(i).getAtom(0));
 				ats[0] = atoms.get(atNum);
 				if (ats[0] == null)
 					continue;
 
-				atNum = query.getAtomNumber(query.getBond(i).getAtom(1));
+				atNum = query.indexOf(query.getBond(i).getAtom(1));
 				ats[1] = atoms.get(atNum);
 				if (ats[1] == null)
 					continue;
@@ -170,9 +170,9 @@ public class SmartsToChemObject extends
 
 			// Setting the atoms incident with bond
 			IAtom[] ats = new IAtom[2];
-			int atNum = query.getAtomNumber(query.getBond(i).getAtom(0));
+			int atNum = query.indexOf(query.getBond(i).getAtom(0));
 			ats[0] = atoms.get(atNum);
-			atNum = query.getAtomNumber(query.getBond(i).getAtom(1));
+			atNum = query.indexOf(query.getBond(i).getAtom(1));
 			ats[1] = atoms.get(atNum);
 
 			if (b != null) {
@@ -988,9 +988,9 @@ public class SmartsToChemObject extends
 			IBond b = toBond(frag.getBond(i));
 			if (b != null) {
 				IAtom[] ats = new IAtom[2];
-				int atNum = frag.getAtomNumber(frag.getBond(i).getAtom(0));
+				int atNum = frag.indexOf(frag.getBond(i).getAtom(0));
 				ats[0] = atoms.get(atNum);
-				atNum = frag.getAtomNumber(frag.getBond(i).getAtom(1));
+				atNum = frag.indexOf(frag.getBond(i).getAtom(1));
 				ats[1] = atoms.get(atNum);
 				b.setAtoms(ats);
 

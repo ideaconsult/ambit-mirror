@@ -46,7 +46,7 @@ public class EquivalenceTester
 				for (int k = 0; k < hlist.size(); k++)
 				{
 					IAtom a = hlist.get(k);
-					int index = target.getAtomNumber(a);
+					int index = target.indexOf(a);
 					atomClasses[index] = nClasses;
 				}
 			}	
@@ -97,8 +97,8 @@ public class EquivalenceTester
 	
 	public boolean equivalentAtoms(IAtom a1, IAtom a2)
 	{
-		int a1_ind = target.getAtomNumber(a1);
-		int a2_ind = target.getAtomNumber(a2);
+		int a1_ind = target.indexOf(a1);
+		int a2_ind = target.indexOf(a2);
 		
 		if ((atomClasses[a1_ind] > 0) && (atomClasses[a2_ind] > 0))
 			if (atomClasses[a1_ind] == atomClasses[a2_ind])

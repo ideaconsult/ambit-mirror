@@ -420,7 +420,7 @@ public class TestUtilities {
 					System.out.print(" null");
 				else
 					System.out.print(" " + a.getSymbol() + "<"
-							+ mol.getAtomNumber(a) + ">");
+							+ mol.indexOf(a) + ">");
 			}
 			System.out.println();
 		}
@@ -448,8 +448,8 @@ public class TestUtilities {
 			IBond b = target.getBond(boNum);
 			IAtom at0 = b.getAtom(0);
 			IAtom at1 = b.getAtom(1);
-			int at0Index = target.getAtomNumber(at0);
-			int at1Index = target.getAtomNumber(at1);
+			int at0Index = target.indexOf(at0);
+			int at1Index = target.indexOf(at1);
 
 			sb.append(i + "->(" + at0.getSymbol() + at0Index + ","
 					+ at1.getSymbol() + at1Index + ")  ");
@@ -481,7 +481,7 @@ public class TestUtilities {
 					System.out.print(" null");
 				else
 					System.out.print(" " + a.getSymbol() + "<"
-							+ mol.getAtomNumber(a) + ">");
+							+ mol.indexOf(a) + ">");
 			}
 
 			System.out
@@ -578,7 +578,7 @@ public class TestUtilities {
 				.println("Isomorphism Mapping: " + smarts + "  in  " + smiles);
 		for (int i = 0; i < map.size(); i++) {
 			IAtom a = map.get(i);
-			int n = mol.getAtomNumber(a);
+			int n = mol.indexOf(a);
 			System.out.print("  " + n);
 		}
 		System.out.println();
@@ -608,7 +608,7 @@ public class TestUtilities {
 			List<IAtom> map = allmaps.get(i);
 			for (int j = 0; j < map.size(); j++) {
 				IAtom a = map.get(j);
-				int n = mol.getAtomNumber(a);
+				int n = mol.indexOf(a);
 				System.out.print("  " + n);
 			}
 			System.out.println("    bond mapping: " + getBondMapping(mol, map));
@@ -695,7 +695,7 @@ public class TestUtilities {
 			List<IAtom> map = allmaps.get(i);
 			for (int j = 0; j < map.size(); j++) {
 				IAtom a = map.get(j);
-				int n = target.getAtomNumber(a);
+				int n = target.indexOf(a);
 				System.out.print("  " + n);
 			}
 			System.out.println("    bond mapping: " + getSmartsBondMapping(target, map));
@@ -957,7 +957,7 @@ public class TestUtilities {
 		System.out.println(smarts + " mapped against " + smiles + " gave "
 				+ atoms.size() + " atoms:");
 		for (int i = 0; i < atoms.size(); i++) {
-			System.out.print(" " + mol.getAtomNumber(atoms.get(i)));
+			System.out.print(" " + mol.indexOf(atoms.get(i)));
 		}
 		System.out.println();
 	}
@@ -1526,7 +1526,7 @@ public class TestUtilities {
 			IAtomContainer ring = ringSet.getAtomContainer(i);
 			for (int k = 0; k < ring.getAtomCount(); k++) {
 				IAtom a = ring.getAtom(k);
-				System.out.print(" " + mol.getAtomNumber(a));
+				System.out.print(" " + mol.indexOf(a));
 			}
 			System.out.println();
 		}
@@ -1551,7 +1551,7 @@ public class TestUtilities {
 			IAtomContainer ring = ringSet.getAtomContainer(i);
 			for (int k = 0; k < ring.getAtomCount(); k++) {
 				IAtom a = ring.getAtom(k);
-				System.out.print(" " + mol.getAtomNumber(a));
+				System.out.print(" " + mol.indexOf(a));
 			}
 			System.out.println();
 		}
@@ -2031,8 +2031,8 @@ public class TestUtilities {
 		System.out.println(SmartsHelper.moleculeToSMILES(mol0, true));
 		for (int i = 0; i < q.getBondCount(); i++) {
 			IBond b = q.getBond(i);
-			int ind0 = q.getAtomNumber(b.getAtom(0));
-			int ind1 = q.getAtomNumber(b.getAtom(1));
+			int ind0 = q.indexOf(b.getAtom(0));
+			int ind1 = q.indexOf(b.getAtom(1));
 
 			System.out.println("bond #" + i + "   --> " + ind0 + "  " + ind1);
 		}
@@ -2576,7 +2576,7 @@ public class TestUtilities {
                 for (int i = 0; i < tc.getLigands().length; i++) 
                 {	
                 	System.out.println("neighbors[" + i + "]=" 
-                			+ neighbors[i].getSymbol() + atomContainer.getAtomNumber(neighbors[i]));
+                			+ neighbors[i].getSymbol() + atomContainer.indexOf(neighbors[i]));
                 	if (neighbors[i] == focus) {
                         neighbors[i] = hydrogen;
                         break;
@@ -2586,7 +2586,7 @@ public class TestUtilities {
                 for (int i = 0; i < tc.getLigands().length; i++) 
                 {	
                 	System.out.println("neighbors[" + i + "]=" 
-                			+ tc.getLigands()[i].getSymbol() + atomContainer.getAtomNumber(tc.getLigands()[i]));
+                			+ tc.getLigands()[i].getSymbol() + atomContainer.indexOf(tc.getLigands()[i]));
                 }
                 
                 System.out.println("Post: " + StereoChemUtils.tetrahedralChirality2String((TetrahedralChirality)tc, atomContainer));
