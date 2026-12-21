@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -145,7 +144,7 @@ public class TautomerAnalysis
 						molecule = AtomContainerManipulator.removeHydrogens(molecule);
 						CDKHydrogenAdder.getInstance(molecule.getBuilder()).addImplicitHydrogens(molecule);
 						boolean aromatic = false;
-						for (IBond bond : molecule.bonds()) if (bond.getFlag(CDKConstants.ISAROMATIC)) {aromatic = true; break;}
+						for (IBond bond : molecule.bonds()) if (bond.isAromatic()) {aromatic = true; break;}
 						if (aromatic)
 							Kekulization.kekulize(molecule);
 					} catch (Exception x) {

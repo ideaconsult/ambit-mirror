@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.inchi.InChIGenerator;
 import org.openscience.cdk.inchi.InChIGeneratorFactory;
@@ -481,11 +480,11 @@ public class TestTautomers {
 
 	void clearAromaticityFlags(IAtomContainer ac) {
 		for (int i = 0; i < ac.getAtomCount(); i++) {
-			ac.getAtom(i).setFlag(CDKConstants.ISAROMATIC, false);
+			ac.getAtom(i).setIsAromatic(false);
 		}
 
 		for (int i = 0; i < ac.getBondCount(); i++) {
-			ac.getBond(i).setFlag(CDKConstants.ISAROMATIC, false);
+			ac.getBond(i).setIsAromatic(false);
 		}
 
 	}

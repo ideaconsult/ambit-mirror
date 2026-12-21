@@ -3,7 +3,6 @@ package ambit2.tautomers.rules;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
@@ -248,7 +247,7 @@ public class TautomerRegion
 			for (int i = 0; i < n; i++)
 			{
 				IAtom atom = target.getAtom(i);
-				if (atom.getFlag(CDKConstants.ISAROMATIC))
+				if (atom.isAromatic())
 					if (!isIndexInList(i, excludeAtomIndices))
 						excludeAtomIndices.add(i);
 			}	

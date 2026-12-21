@@ -11,7 +11,6 @@ import junit.framework.Assert;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 
 import org.junit.Test;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.aromaticity.ElectronDonation;
 import org.openscience.cdk.graph.Cycles;
@@ -116,7 +115,7 @@ public class TestTautomersFromSDF {
 				Assert.assertNotSame(IBond.Order.UNSET, b.getOrder());
 				int ba = 0;
 				for (IAtom a : b.atoms())
-					if (a.getFlag(CDKConstants.ISAROMATIC)) {
+					if (a.isAromatic()) {
 						ba++;
 					}
 				if (ba > 1)

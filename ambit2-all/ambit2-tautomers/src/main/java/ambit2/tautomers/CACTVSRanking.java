@@ -2,7 +2,6 @@ package ambit2.tautomers;
 
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -36,7 +35,7 @@ public class CACTVSRanking
 		for (IAtom atom : mol.atoms())
 		{
 			//Check aromatic
-			if (atom.getFlag(CDKConstants.ISAROMATIC))
+			if (atom.isAromatic())
 			{
 				nAromAt++;
 				continue;
@@ -99,7 +98,7 @@ public class CACTVSRanking
 					}
 				
 				//Non aromatic double bond C=X
-				if (!at0.getFlag(CDKConstants.ISAROMATIC) && !at1.getFlag(CDKConstants.ISAROMATIC))
+				if (!at0.isAromatic() && !at1.isAromatic())
 				{
 					if (at0.getSymbol().equals("C"))
 					{

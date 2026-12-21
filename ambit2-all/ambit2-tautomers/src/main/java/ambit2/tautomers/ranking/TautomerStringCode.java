@@ -1,6 +1,5 @@
 package ambit2.tautomers.ranking;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 
@@ -18,7 +17,7 @@ public class TautomerStringCode
 				IBond bo = tautomer.getBond(tautomer.getAtom(i), tautomer.getAtom(j));
 				if (bo != null)
 				{	
-					if (bo.getFlag(CDKConstants.ISAROMATIC))
+					if (bo.isAromatic())
 					{	
 						if (treatAromBondsAsEquivalent)
 							sb.append("a");
@@ -68,7 +67,7 @@ public class TautomerStringCode
 		for (int i = 0; i < bondSequence.length; i++)
 		{	
 			IBond bo = tautomer.getBond(bondSequence[i]);
-			if (bo.getFlag(CDKConstants.ISAROMATIC))
+			if (bo.isAromatic())
 			{	
 				if (treatAromBondsAsEquivalent)
 					sb.append("a");

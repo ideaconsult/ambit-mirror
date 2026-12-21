@@ -10,7 +10,6 @@ import java.util.logging.Logger;
 import net.sf.jniinchi.INCHI_OPTION;
 import net.sf.jniinchi.INCHI_RET;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.inchi.InChIGenerator;
 import org.openscience.cdk.inchi.InChIGeneratorFactory;
 import org.openscience.cdk.interfaces.IAtom;
@@ -554,11 +553,11 @@ public class FilterTautomers {
 
 	void clearAromaticityFlags(IAtomContainer ac) {
 		for (int i = 0; i < ac.getAtomCount(); i++) {
-			ac.getAtom(i).setFlag(CDKConstants.ISAROMATIC, false);
+			ac.getAtom(i).setIsAromatic(false);
 		}
 
 		for (int i = 0; i < ac.getBondCount(); i++) {
-			ac.getBond(i).setFlag(CDKConstants.ISAROMATIC, false);
+			ac.getBond(i).setIsAromatic(false);
 		}
 
 	}

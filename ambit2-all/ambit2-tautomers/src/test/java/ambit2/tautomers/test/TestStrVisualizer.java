@@ -14,7 +14,6 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.border.Border;
 import javax.swing.border.EtchedBorder;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IAtomContainerSet;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
@@ -203,7 +202,7 @@ public class TestStrVisualizer
 		System.out.println("reactant:");
 		for (int i = 0; i < target.getAtomCount(); i++)
 			System.out.println(target.getAtom(i).getSymbol() + "  " + target.getAtom(i).getAtomTypeName() + "  " + 
-					target.getAtom(i).getFlag(CDKConstants.ISAROMATIC));
+					target.getAtom(i).isAromatic());
 		
 		
 		
@@ -230,9 +229,9 @@ public class TestStrVisualizer
 		System.out.println("product:");
 		for (int i = 0; i < target.getAtomCount(); i++)
 			System.out.println(target.getAtom(i).getSymbol() + "  " + target.getAtom(i).getAtomTypeName() + "  " +
-					target.getAtom(i).getFlag(CDKConstants.ISAROMATIC));
+					target.getAtom(i).isAromatic());
 		for (int i = 0; i < target.getBondCount(); i++)
-			System.out.println(target.getBond(i).getOrder() + "  " + target.getBond(i).getFlag(CDKConstants.ISAROMATIC));
+			System.out.println(target.getBond(i).getOrder() + "  " + target.getBond(i).isAromatic());
 		
 		String transformedSmiles = SmartsHelper.moleculeToSMILES(target,true);
 		

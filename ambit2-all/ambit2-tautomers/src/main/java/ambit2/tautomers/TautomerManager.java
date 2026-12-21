@@ -780,9 +780,9 @@ public class TautomerManager {
 
 		// Clear aromaticity flags
 		for (int i = 0; i < tautomer.getAtomCount(); i++)
-			tautomer.getAtom(i).setFlag(CDKConstants.ISAROMATIC, false);
+			tautomer.getAtom(i).setIsAromatic(false);
 		for (int i = 0; i < tautomer.getBondCount(); i++)
-			tautomer.getBond(i).setFlag(CDKConstants.ISAROMATIC, false);
+			tautomer.getBond(i).setIsAromatic(false);
 
 		// AtomContainerManipulator.clearAtomConfigurations(ac);
 		for (IAtom atom : tautomer.atoms()) {

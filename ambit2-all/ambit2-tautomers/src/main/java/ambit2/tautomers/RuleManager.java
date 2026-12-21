@@ -6,7 +6,6 @@ import java.util.Stack;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -466,8 +465,8 @@ public class RuleManager {
 			a01[1] = mol.getAtom(ind1);
 			b1.setAtoms(a01);
 			b1.setOrder(b.getOrder());
-			if (b.getFlag(CDKConstants.ISAROMATIC)) 
-				b1.setFlag(CDKConstants.ISAROMATIC, true);
+			if (b.isAromatic()) 
+				b1.setIsAromatic(true);
 			mol.addBond(b1);
 			newBonds[i] = b1;
 		}
@@ -1164,7 +1163,7 @@ public class RuleManager {
 		double aromRank = 0.0;
 		
 		for (int i=0; i < ac.getAtomCount(); i++)
-			if (ac.getAtom(i).getFlag(CDKConstants.ISAROMATIC))
+			if (ac.getAtom(i).isAromatic())
 				aromRank += PredefinedKnowledgeBase.aromaticAtomEnergy;
 		
 		return aromRank;
