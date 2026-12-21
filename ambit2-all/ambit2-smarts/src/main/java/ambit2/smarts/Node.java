@@ -73,7 +73,7 @@ public class Node
 		sb.append("Node: el_num=" + sequenceElNum + " at:");
 		for (int i = 0; i<atoms.length; i++)
 			if (atoms[i] != null)			
-				sb.append(" "+i+"->"+container.getAtomNumber(atoms[i]));
+				sb.append(" "+i+"->"+container.indexOf(atoms[i]));
 				
 		return(sb.toString());
 	}

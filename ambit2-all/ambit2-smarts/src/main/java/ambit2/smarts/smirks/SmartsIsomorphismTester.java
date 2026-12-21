@@ -367,8 +367,8 @@ public class SmartsIsomorphismTester
 		{
 			IAtom qa0 = query.getBond(i).getAtom(0);
 			IAtom qa1 = query.getBond(i).getAtom(1);
-			IAtom a0 = atomMapping.get(query.getAtomNumber(qa0));
-			IAtom a1 = atomMapping.get(query.getAtomNumber(qa1));
+			IAtom a0 = atomMapping.get(query.indexOf(qa0));
+			IAtom a1 = atomMapping.get(query.indexOf(qa1));
 			
 			v.add(container.getBond(a0,a1));
 		}
@@ -525,8 +525,8 @@ public class SmartsIsomorphismTester
 		if (el.center == null) //This node describers a bond that closes a ring
 		{
 			//Checking whether this bond is present in the target
-			IAtom tAt0 = node.atoms[query.getAtomNumber(el.atoms[0])]; 
-			IAtom tAt1 = node.atoms[query.getAtomNumber(el.atoms[1])];
+			IAtom tAt0 = node.atoms[query.indexOf(el.atoms[0])]; 
+			IAtom tAt1 = node.atoms[query.indexOf(el.atoms[1])];
 			IBond tBo = target.getBond(tAt0,tAt1);
 			if (tBo != null)
 				if (smartsMatch.match(el.bonds[0], tBo))

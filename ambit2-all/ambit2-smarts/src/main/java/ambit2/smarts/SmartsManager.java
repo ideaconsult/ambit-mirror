@@ -836,7 +836,7 @@ public class SmartsManager {
 	public String matchesToString(IAtomContainer target, List<IAtom> atomMaps) {
 		StringBuffer sb = new StringBuffer();
 		for (IAtom at : atomMaps)
-			sb.append(" " + target.getAtomNumber(at));
+			sb.append(" " + target.indexOf(at));
 		return (sb.toString());
 	}
 
@@ -1068,7 +1068,7 @@ public class SmartsManager {
 			if (conAtList.size() == 1) {
 				// The neighbor atoms was processed (mapped) in the previous
 				// cycle
-				int neighborNum = queryStr.getAtomNumber(conAtList.get(0));
+				int neighborNum = queryStr.indexOf(conAtList.get(0));
 				qBoNum0 = queryStr.getBondNumber(qAt, conAtList.get(0));
 				tBoNum0 = getTargetPartnerBondID(qBoNum0, bondMapList);
 				IBond b = target.getBond(tBoNum0);

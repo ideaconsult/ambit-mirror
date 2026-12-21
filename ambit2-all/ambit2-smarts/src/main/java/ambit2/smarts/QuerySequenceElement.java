@@ -49,12 +49,12 @@ public class QuerySequenceElement
 	public void setAtomNums(IQueryAtomContainer container)
 	{
 		if (center != null)
-			centerNum = container.getAtomNumber(center);
+			centerNum = container.indexOf(center);
 		else
 			centerNum = -1;
 		atomNums = new int[atoms.length];
 		for (int i = 0; i < atoms.length; i++)
-			atomNums[i] = container.getAtomNumber(atoms[i]);
+			atomNums[i] = container.indexOf(atoms[i]);
 	}
 	
 	public String toString() 
@@ -81,16 +81,16 @@ public class QuerySequenceElement
 		StringBuffer sb = new StringBuffer();
 		if (center == null)
 		{
-			sb.append("Bond " + SmartsHelper.atomToString(atoms[0]) + query.getAtomNumber(atoms[0])+" " 
-					+ SmartsHelper.atomToString(atoms[1]) + query.getAtomNumber(atoms[1])+
+			sb.append("Bond " + SmartsHelper.atomToString(atoms[0]) + query.indexOf(atoms[0])+" " 
+					+ SmartsHelper.atomToString(atoms[1]) + query.indexOf(atoms[1])+
 					"   "+SmartsHelper.bondToString((IBond)bonds[0]));
 		}
 		else
 		{
 			sb.append("Center = " + SmartsHelper.atomToString(center) + 
-						query.getAtomNumber(center) + "  atoms: ");
+						query.indexOf(center) + "  atoms: ");
 			for (int i = 0; i < atoms.length; i++)
-				sb.append("("+SmartsHelper.atomToString(atoms[i])+query.getAtomNumber(atoms[i])+
+				sb.append("("+SmartsHelper.atomToString(atoms[i])+query.indexOf(atoms[i])+
 						","+ SmartsHelper.bondToString((IBond)bonds[i]) + ") ");
 		}
 		return sb.toString();

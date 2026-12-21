@@ -340,8 +340,8 @@ public class IsomorphismTester {
 		for (int i = 0; i < query.getBondCount(); i++) {
 			IAtom qa0 = query.getBond(i).getAtom(0);
 			IAtom qa1 = query.getBond(i).getAtom(1);
-			IAtom a0 = atomMapping.get(query.getAtomNumber(qa0));
-			IAtom a1 = atomMapping.get(query.getAtomNumber(qa1));
+			IAtom a0 = atomMapping.get(query.indexOf(qa0));
+			IAtom a1 = atomMapping.get(query.indexOf(qa1));
 
 			v.add(container.getBond(a0, a1));
 		}
@@ -595,8 +595,8 @@ public class IsomorphismTester {
 		if (el.center == null) // This node describers a bond that closes a ring
 		{
 			// Checking whether this bond is present in the target
-			IAtom tAt0 = node.atoms[query.getAtomNumber(el.atoms[0])];
-			IAtom tAt1 = node.atoms[query.getAtomNumber(el.atoms[1])];
+			IAtom tAt0 = node.atoms[query.indexOf(el.atoms[0])];
+			IAtom tAt1 = node.atoms[query.indexOf(el.atoms[1])];
 			IBond tBo = target.getBond(tAt0, tAt1);
 			if (tBo != null)
 				if (el.bonds[0].matches(tBo)) {
@@ -838,10 +838,10 @@ public class IsomorphismTester {
 		if (dbsi == null)
 			return true; // no stereo check is done;
 
-		int query_index0 = query.getAtomNumber(bond.getAtom(0));
-		int query_index1 = query.getAtomNumber(bond.getAtom(1));
-		int query_ligand0 = query.getAtomNumber(dbsi.ligand1);
-		int query_ligand1 = query.getAtomNumber(dbsi.ligand2);
+		int query_index0 = query.indexOf(bond.getAtom(0));
+		int query_index1 = query.indexOf(bond.getAtom(1));
+		int query_ligand0 = query.indexOf(dbsi.ligand1);
+		int query_ligand1 = query.indexOf(dbsi.ligand2);
 
 		IAtom targetAt0 = node.atoms[query_index0];
 		IAtom targetAt1 = node.atoms[query_index1];
@@ -949,13 +949,13 @@ public class IsomorphismTester {
 
 	boolean matchChiralSmartsAtomExpreession(SmartsAtomExpression atom, Node node) {
 		int targetStereo = getTargetChiralAtomStereo(atom, node);
-		int queryChiralCenter_index = query.getAtomNumber(atom);
+		int queryChiralCenter_index = query.indexOf(atom);
 		IAtom targetCenter = node.atoms[queryChiralCenter_index];
 		return atom.stereoMatch(targetCenter, targetStereo);
 	}
 
 	int getTargetChiralAtomStereo(SmartsAtomExpression atom, Node node) {
-		int queryChiralCenter_index = query.getAtomNumber(atom);
+		int queryChiralCenter_index = query.indexOf(atom);
 		IAtom targetCenter = node.atoms[queryChiralCenter_index];
 
 		if (atom.extChirInfo == null) {
@@ -966,7 +966,7 @@ public class IsomorphismTester {
 
 			IAtom targetMatchedLigands[] = new IAtom[atom.stereoLigands.size()];
 			for (int i = 0; i < targetMatchedLigands.length; i++) {
-				int query_index = query.getAtomNumber(atom.stereoLigands.get(i));
+				int query_index = query.indexOf(atom.stereoLigands.get(i));
 				targetMatchedLigands[i] = node.atoms[query_index];
 			}
 
@@ -1039,7 +1039,7 @@ public class IsomorphismTester {
 
 			IAtom targetMatchedLigands[] = new IAtom[atom.stereoLigands.size()];
 			for (int i = 0; i < targetMatchedLigands.length; i++) {
-				int query_index = query.getAtomNumber(atom.stereoLigands.get(i));
+				int query_index = query.indexOf(atom.stereoLigands.get(i));
 				targetMatchedLigands[i] = node.atoms[query_index];
 			}
 

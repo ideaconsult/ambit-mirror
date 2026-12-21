@@ -21,12 +21,12 @@ public class SequenceElement
 	public void setAtomNums(IAtomContainer container)
 	{
 		if (center != null)
-			centerNum = container.getAtomNumber(center);
+			centerNum = container.indexOf(center);
 		else
 			centerNum = -1;
 		atomNums = new int[atoms.length];
 		for (int i = 0; i < atoms.length; i++)
-			atomNums[i] = container.getAtomNumber(atoms[i]);
+			atomNums[i] = container.indexOf(atoms[i]);
 	}
 	
 	public String toString() 

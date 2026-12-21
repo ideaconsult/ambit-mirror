@@ -1676,12 +1676,12 @@ public class SmartsParser {
 
 				// Adding the chiral center atom as fourth ligand
 				// at the proper position
-				int centerIndex = container.getAtomNumber(atom);
+				int centerIndex = container.indexOf(atom);
 				boolean FlagAdded = false;
 				List<IAtom> ligands = new ArrayList<IAtom>();
 				for (int i = 0; i < 3; i++) {
 					IAtom lig = atom.stereoLigands.get(i);
-					int ligIndex = container.getAtomNumber(lig);
+					int ligIndex = container.indexOf(lig);
 					if (centerIndex < ligIndex)
 						if (!FlagAdded) {
 							ligands.add(atom);
@@ -1752,14 +1752,14 @@ public class SmartsParser {
 			if (term1Connections != 2) {
 				newError("Incorrect number of peripherials/lingands (" + term1Connections
 						+ " peripherials) atached to the terminal1 (atom "
-						+ container.getAtomNumber(atom.extChirInfo.terminal1)
+						+ container.indexOf(atom.extChirInfo.terminal1)
 						+ ") of the extended tethrahedral chiral atom " + (atomIndex + 1), -1, "");
 			}
 
 			if (term2Connections != 2) {
 				newError("Incorrect number of peripherials/lingands (" + term2Connections
 						+ " peripherials) atached to the terminal2 (atom "
-						+ container.getAtomNumber(atom.extChirInfo.terminal2)
+						+ container.indexOf(atom.extChirInfo.terminal2)
 						+ ") of the extended tethrahedral chiral atom " + (atomIndex + 1), -1, "");
 			}
 		}
@@ -1969,7 +1969,7 @@ public class SmartsParser {
 	 * @return normalized direction
 	 */
 	int getNormalizedBondDirection(int direction, IAtom doubleBondAtom, IAtom ligandAtom) {
-		if (container.getAtomNumber(doubleBondAtom) < container.getAtomNumber(ligandAtom))
+		if (container.indexOf(doubleBondAtom) < container.indexOf(ligandAtom))
 			return direction;
 		else
 			return switchDirection(direction);
@@ -2144,15 +2144,15 @@ public class SmartsParser {
 		// which does not mean the direction is
 		// "from the double bond toward the periphery"
 		// The container numbering is used for this purpose
-		if (container.getAtomNumber(atom) > container.getAtomNumber(at0))
+		if (container.indexOf(atom) > container.indexOf(at0))
 			isCis = !isCis; // The direction was registered as
 							// "periphery-->doublebond"
 		if (FlagDir2) {
-			if (container.getAtomNumber(atom1) > container.getAtomNumber(at2))
+			if (container.indexOf(atom1) > container.indexOf(at2))
 				isCis = !isCis; // The direction was registered as
 								// "periphery-->doubleBond"
 		} else {
-			if (container.getAtomNumber(atom1) > container.getAtomNumber(at3))
+			if (container.indexOf(atom1) > container.indexOf(at3))
 				isCis = !isCis; // The direction was registered as
 								// "periphery-->doubleBond"
 		}
@@ -2325,11 +2325,11 @@ public class SmartsParser {
 			IBond bo = container.getBond(i);
 			if (bo.getAtom(0).getSymbol().equals("H")) {
 				IAtom at = bo.getAtom(1);
-				numH[container.getAtomNumber(at)]++;
+				numH[container.indexOf(at)]++;
 			}
 			if (bo.getAtom(1).getSymbol().equals("H")) {
 				IAtom at = bo.getAtom(0);
-				numH[container.getAtomNumber(at)]++;
+				numH[container.indexOf(at)]++;
 			}
 		}
 		return (numH);
