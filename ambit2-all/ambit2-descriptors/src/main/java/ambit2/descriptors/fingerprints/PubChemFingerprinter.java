@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.interfaces.IAtom;
@@ -180,7 +179,7 @@ public class PubChemFingerprinter {
 		private boolean isRingSaturated(IAtomContainer ring) {
 			for (IBond ringBond : ring.bonds()) {
 				if (ringBond.getOrder() != IBond.Order.SINGLE
-						|| ringBond.getFlag(CDKConstants.ISAROMATIC)
+						|| ringBond.isAromatic()
 				/* || ringBond.getFlag(CDKConstants.SINGLE_OR_DOUBLE) */)
 					return false;
 			}
@@ -212,7 +211,7 @@ public class PubChemFingerprinter {
 
 		private boolean isAromaticRing(IAtomContainer ring) {
 			for (IBond bond : ring.bonds())
-				if (!bond.getFlag(CDKConstants.ISAROMATIC))
+				if (!bond.isAromatic())
 					return false;
 			return true;
 		}

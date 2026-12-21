@@ -1,6 +1,5 @@
 package ambit2.descriptors;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -58,7 +57,7 @@ public abstract class AbstractKekulizationVerifier implements
 		try {
 
 			for (IBond bond : mol.bonds()) {
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
+				if (bond.isAromatic())
 					results[names_index.NumAromaticBondOriginal.ordinal()] = (Integer) results[names_index.NumAromaticBondOriginal
 							.ordinal()] + 1;
 				if (bond.getOrder().equals(IBond.Order.SINGLE))
@@ -73,7 +72,7 @@ public abstract class AbstractKekulizationVerifier implements
 			now = System.currentTimeMillis();
 			// now clear the double bonds
 			for (IBond bond : mol.bonds())
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
+				if (bond.isAromatic())
 					bond.setOrder(Order.SINGLE);
 
 			IAtomContainer kekuleMol = transform2Kekule(mol);
@@ -81,7 +80,7 @@ public abstract class AbstractKekulizationVerifier implements
 					- now;
 
 			for (IBond bond : kekuleMol.bonds()) {
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
+				if (bond.isAromatic())
 					results[names_index.NumAromaticBondKekule.ordinal()] = (Integer) results[names_index.NumAromaticBondKekule
 							.ordinal()] + 1;
 				if (bond.getOrder().equals(IBond.Order.SINGLE))
@@ -98,7 +97,7 @@ public abstract class AbstractKekulizationVerifier implements
 					getDescriptorNames());
 		} catch (Exception x) {
 			for (IBond bond : mol.bonds()) {
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
+				if (bond.isAromatic())
 					results[names_index.NumAromaticBondKekule.ordinal()] = -1;
 				if (bond.getOrder().equals(IBond.Order.SINGLE))
 					results[names_index.NumSingleBondKekule.ordinal()] = -1;

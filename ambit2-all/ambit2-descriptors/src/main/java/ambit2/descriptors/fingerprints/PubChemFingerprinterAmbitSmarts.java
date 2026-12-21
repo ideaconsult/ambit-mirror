@@ -3,7 +3,6 @@ package ambit2.descriptors.fingerprints;
 import java.util.BitSet;
 import java.util.Map;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.exception.Intractable;
 import org.openscience.cdk.fingerprint.BitSetFingerprint;
@@ -154,7 +153,7 @@ public class PubChemFingerprinterAmbitSmarts implements IFingerprinter {
 
 		private boolean isAromaticRing(IAtomContainer ring) {
 			for (IBond bond : ring.bonds())
-				if (!bond.getFlag(CDKConstants.ISAROMATIC))
+				if (!bond.isAromatic())
 					return false;
 			return true;
 		}
