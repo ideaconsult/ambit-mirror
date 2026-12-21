@@ -1109,8 +1109,8 @@ public class SMIRKSManager {
     		IBond b = target.getBond(i);
     		IBond b1 = MoleculeTools.newBond(target.getBuilder());
     		IAtom a01[] = new IAtom[2];
-    		int ind0 = target.getAtomNumber(b.getAtom(0));
-    		int ind1 = target.getAtomNumber(b.getAtom(1));
+    		int ind0 = target.indexOf(b.getAtom(0));
+    		int ind1 = target.indexOf(b.getAtom(1));
 
     		a01[0] = mol.getAtom(ind0);
     		a01[1] = mol.getAtom(ind1);
@@ -1163,7 +1163,7 @@ public class SMIRKSManager {
     	List<IAtom> cloneMap = new ArrayList<IAtom>();
     	for (int i = 0; i < map.size(); i++) {
     		IAtom at = map.get(i);
-    		int targetIndex = target.getAtomNumber(at);
+    		int targetIndex = target.indexOf(at);
     		cloneMap.add(clone.getAtom(targetIndex));
     	}
 
@@ -1308,7 +1308,7 @@ public class SMIRKSManager {
     	System.out.print("Map: ");
     	for (int i = 0; i < rMap.size(); i++) {
     		IAtom tAt = rMap.get(i);
-    		System.out.print(" " + target.getAtomNumber(tAt));
+    		System.out.print(" " + target.indexOf(tAt));
     	}
     	System.out.println();
     }

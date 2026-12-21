@@ -79,8 +79,8 @@ public class StereoChange
 			for (int i = 0; i < addLigands0.size(); i++)
 			{	
 				IBond bo  = addLigands0.get(i);
-				sb.append("  ("+ bo.getAtom(0).getSymbol() + target.getAtomNumber(bo.getAtom(0)));
-				sb.append(","+ bo.getAtom(1).getSymbol() + target.getAtomNumber(bo.getAtom(1)) + ")");
+				sb.append("  ("+ bo.getAtom(0).getSymbol() + target.indexOf(bo.getAtom(0)));
+				sb.append(","+ bo.getAtom(1).getSymbol() + target.indexOf(bo.getAtom(1)) + ")");
 			}	
 		}
 		
@@ -93,8 +93,8 @@ public class StereoChange
 			for (int i = 0; i < addLigands1.size(); i++)
 			{	
 				IBond bo  = addLigands1.get(i);
-				sb.append("  ("+ bo.getAtom(0).getSymbol() + target.getAtomNumber(bo.getAtom(0)));
-				sb.append(","+ bo.getAtom(1).getSymbol() + target.getAtomNumber(bo.getAtom(1)) + ")");
+				sb.append("  ("+ bo.getAtom(0).getSymbol() + target.indexOf(bo.getAtom(0)));
+				sb.append(","+ bo.getAtom(1).getSymbol() + target.indexOf(bo.getAtom(1)) + ")");
 			}	
 		}
 		

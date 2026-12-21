@@ -103,7 +103,7 @@ public class StereoChemUtils
 		if (chiralAtom == null)
 			return null;
 		
-		int chiralAtomNum = originalMol.getAtomNumber(chiralAtom);
+		int chiralAtomNum = originalMol.indexOf(chiralAtom);
 		IAtom ligands0[] = originalTHC.getLigands();
 		if (ligands0 == null)
 			return null;
@@ -111,7 +111,7 @@ public class StereoChemUtils
 		IAtom ligands[] = new IAtom[ligands0.length];
 		for (int i = 0; i < ligands0.length; i++)
 		{
-			int atNum = originalMol.getAtomNumber(ligands0[i]);
+			int atNum = originalMol.indexOf(ligands0[i]);
 			ligands[i] = newAtoms[atNum];
 		}
 		
@@ -134,7 +134,7 @@ public class StereoChemUtils
 		if (chiralAtom == null)
 			return null;
 		
-		int chiralAtomNum = originalMol.getAtomNumber(chiralAtom);
+		int chiralAtomNum = originalMol.indexOf(chiralAtom);
 		IAtom ligands0[] = originalTHC.getLigands();
 		if (ligands0 == null)
 			return null;
@@ -142,7 +142,7 @@ public class StereoChemUtils
 		IAtom ligands[] = new IAtom[ligands0.length];
 		for (int i = 0; i < ligands0.length; i++)
 		{
-			int atNum = originalMol.getAtomNumber(ligands0[i]);
+			int atNum = originalMol.indexOf(ligands0[i]);
 			ligands[i] = cloneMol.getAtom(atNum);
 		}
 		
@@ -368,10 +368,10 @@ public class StereoChemUtils
 		{
 			sb.append("stereo bond = ");
 			sb.append(stereoBond.getAtom(0).getSymbol());
-			sb.append(mol.getAtomNumber(stereoBond.getAtom(0)));
+			sb.append(mol.indexOf(stereoBond.getAtom(0)));
 			sb.append(" ");
 			sb.append(stereoBond.getAtom(1).getSymbol());
-			sb.append(mol.getAtomNumber(stereoBond.getAtom(1)));
+			sb.append(mol.indexOf(stereoBond.getAtom(1)));
 			sb.append(" ");
 		}
 		
@@ -385,9 +385,9 @@ public class StereoChemUtils
 			else
 			{	
 				if (stereoBond.contains(b.getAtom(0)))	
-					sb.append(b.getAtom(1).getSymbol() + mol.getAtomNumber(b.getAtom(1)));
+					sb.append(b.getAtom(1).getSymbol() + mol.indexOf(b.getAtom(1)));
 				else
-					sb.append(b.getAtom(0).getSymbol() + mol.getAtomNumber(b.getAtom(0)));
+					sb.append(b.getAtom(0).getSymbol() + mol.indexOf(b.getAtom(0)));
 				sb.append(" ");
 			}	
 		}	
@@ -403,7 +403,7 @@ public class StereoChemUtils
 		if (chiralAtom == null)
 			sb.append("center = null ");
 		else
-			sb.append("center = " + chiralAtom.getSymbol() + "(" + mol.getAtomNumber(chiralAtom) + ") ");
+			sb.append("center = " + chiralAtom.getSymbol() + "(" + mol.indexOf(chiralAtom) + ") ");
 				
 		IAtom ligands[] = thc.getLigands();
 		
@@ -457,7 +457,7 @@ public class StereoChemUtils
 				if (ligands[i] == null)
 					sb.append("null ");
 				else
-					sb.append(ligands[i].getSymbol() + "(" + mol.getAtomNumber(ligands[i]) + ") ");
+					sb.append(ligands[i].getSymbol() + "(" + mol.indexOf(ligands[i]) + ") ");
 			}
 		}	
 		
@@ -474,7 +474,7 @@ public class StereoChemUtils
 		if (focusAtom == null)
 			sb.append("focus = null ");
 		else
-			sb.append("focus = " + focusAtom.getSymbol() + "(" + mol.getAtomNumber(focusAtom) + ") ");
+			sb.append("focus = " + focusAtom.getSymbol() + "(" + mol.indexOf(focusAtom) + ") ");
 				
 		
 		IAtom terminals[] = eth.findTerminalAtoms(mol);
@@ -492,7 +492,7 @@ public class StereoChemUtils
 				}
 				
 				sb.append(terminals[i].getSymbol() + "(" + 
-						mol.getAtomNumber(terminals[i]) + ") ");
+						mol.indexOf(terminals[i]) + ") ");
 			}
 			
 		}
@@ -512,7 +512,7 @@ public class StereoChemUtils
 				}
 				
 				sb.append(peripherals[i].getSymbol() + "(" + 
-						mol.getAtomNumber(peripherals[i]) + ") ");
+						mol.indexOf(peripherals[i]) + ") ");
 				
 				//TODO
 			}

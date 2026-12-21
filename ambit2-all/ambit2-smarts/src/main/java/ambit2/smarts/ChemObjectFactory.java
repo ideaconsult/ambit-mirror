@@ -645,8 +645,8 @@ public class ChemObjectFactory {
 
 		for (int i = 0; i < str1.getBondCount(); i++) {
 			IBond bo = str1.getBond(i);
-			int at0Num = str1.getAtomNumber(bo.getAtom(0));
-			int at1Num = str1.getAtomNumber(bo.getAtom(1));
+			int at0Num = str1.indexOf(bo.getAtom(0));
+			int at1Num = str1.indexOf(bo.getAtom(1));
 			IBond newBo = new Bond();
 			newBo.setOrder(bo.getOrder());
 			newBo.setAtom(mol.getAtom(at0Num), 0);
@@ -663,8 +663,8 @@ public class ChemObjectFactory {
 		}
 		for (int i = 0; i < str2.getBondCount(); i++) {
 			IBond bo = str2.getBond(i);
-			int at0Num = str2.getAtomNumber(bo.getAtom(0));
-			int at1Num = str2.getAtomNumber(bo.getAtom(1));
+			int at0Num = str2.indexOf(bo.getAtom(0));
+			int at1Num = str2.indexOf(bo.getAtom(1));
 			IBond newBo = new Bond();
 			newBo.setOrder(bo.getOrder());
 			newBo.setAtom(mol.getAtom(at0Num + str1.getAtomCount()), 0);
@@ -728,8 +728,8 @@ public class ChemObjectFactory {
 
 		for (int i = 0; i < str1.getBondCount(); i++) {
 			IBond bo = str1.getBond(i);
-			int at0Num = str1.getAtomNumber(bo.getAtom(0));
-			int at1Num = str1.getAtomNumber(bo.getAtom(1));
+			int at0Num = str1.indexOf(bo.getAtom(0));
+			int at1Num = str1.indexOf(bo.getAtom(1));
 			IBond newBo = new Bond();
 			newBo.setOrder(bo.getOrder());
 			newBo.setAtom(mol.getAtom(at0Num), 0);
@@ -757,8 +757,8 @@ public class ChemObjectFactory {
 			IBond bo = str2.getBond(i);
 			IAtom boAt0 = bo.getAtom(0);
 			IAtom boAt1 = bo.getAtom(1);
-			int at0Num = str2.getAtomNumber(boAt0);
-			int at1Num = str2.getAtomNumber(boAt1);
+			int at0Num = str2.indexOf(boAt0);
+			int at1Num = str2.indexOf(boAt1);
 
 			if (((at0Num == str2At0) && (at1Num == str2At1))
 					|| ((at0Num == str2At1) && (at1Num == str2At0))) {

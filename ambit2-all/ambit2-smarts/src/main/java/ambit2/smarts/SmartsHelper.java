@@ -196,12 +196,12 @@ public class SmartsHelper {
 			ITetrahedralChirality chiral) {
 		StringBuffer sb = new StringBuffer();
 		IAtom at = chiral.getChiralAtom();
-		sb.append(at.getSymbol() + container.getAtomNumber(at) + "  ");
+		sb.append(at.getSymbol() + container.indexOf(at) + "  ");
 		sb.append(chiral.getStereo() + "  ligands:");
 		IAtom ats[] = chiral.getLigands();
 		for (int i = 0; i < ats.length; i++)
 			sb.append(" " + ats[i].getSymbol()
-					+ container.getAtomNumber(ats[i]));
+					+ container.indexOf(ats[i]));
 
 		return sb.toString();
 	}
@@ -212,8 +212,8 @@ public class SmartsHelper {
 			IBond bo = container.getBond(i);
 			IAtom at0 = bo.getAtom(0);
 			IAtom at1 = bo.getAtom(1);
-			int at0_num = container.getAtomNumber(at0);
-			int at1_num = container.getAtomNumber(at1);
+			int at0_num = container.indexOf(at0);
+			int at1_num = container.indexOf(at1);
 			sb.append("  #" + i + " Atoms (" + at0_num + "," + at1_num
 					+ ")   Order = " + bondOrderToIntValue(bo));
 
@@ -288,8 +288,8 @@ public class SmartsHelper {
 			IBond b = ac.getBond(i);
 			IAtom at0 = b.getAtom(0);
 			IAtom at1 = b.getAtom(1);
-			int index0 = ac.getAtomNumber(at0);
-			int index1 = ac.getAtomNumber(at1);
+			int index0 = ac.indexOf(at0);
+			int index1 = ac.indexOf(at1);
 
 			QueryBond newBo;
 
@@ -485,8 +485,8 @@ public class SmartsHelper {
 
 	static public String bondAtomNumbersToString(IAtomContainer container,
 			IBond b) {
-		return (" " + container.getAtomNumber(b.getAtom(0)) + " " + container
-				.getAtomNumber(b.getAtom(1)));
+		return (" " + container.indexOf(b.getAtom(0)) + " " + container
+				.indexOf(b.getAtom(1)));
 	}
 
 	void determineFirstSheres(IQueryAtomContainer query) {
