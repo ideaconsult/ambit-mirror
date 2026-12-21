@@ -16,7 +16,6 @@ import org.apache.commons.cli.Option;
 import org.apache.commons.cli.OptionBuilder;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.PosixParser;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -358,7 +357,7 @@ public class SyntheticAccessibilityCli
 						molecule = AtomContainerManipulator.removeHydrogens(molecule);
 						CDKHydrogenAdder.getInstance(molecule.getBuilder()).addImplicitHydrogens(molecule);
 						boolean aromatic = false;
-						for (IBond bond : molecule.bonds()) if (bond.getFlag(CDKConstants.ISAROMATIC)) {aromatic = true; break;}
+						for (IBond bond : molecule.bonds()) if (bond.isAromatic()) {aromatic = true; break;}
 						if (aromatic)
 							Kekulization.kekulize(molecule);
 							

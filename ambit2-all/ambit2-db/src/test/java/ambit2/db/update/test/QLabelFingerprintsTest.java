@@ -7,7 +7,6 @@ import net.idea.modbcum.i.query.IQueryUpdate;
 
 import org.dbunit.database.IDatabaseConnection;
 import org.dbunit.dataset.ITable;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.fingerprint.Fingerprinter;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -60,7 +59,7 @@ CDK 2.1.1
 		IAtomContainer mol = molReader.process(p.process(record));
 		SmilesGenerator sg = SmilesGenerator.generic();
 		for (IAtom a : mol.atoms()) {
-			System.out.print(String.format("%s\t%s\n",a.getAtomTypeName(),a.getFlag(CDKConstants.ISAROMATIC)));
+			System.out.print(String.format("%s\t%s\n",a.getAtomTypeName(),a.isAromatic()));
 		}
 			
 		System.out.println(sg.create(mol));

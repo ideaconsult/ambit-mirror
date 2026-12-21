@@ -26,7 +26,6 @@ import javax.vecmath.Vector2d;
 
 import net.idea.modbcum.i.exceptions.AmbitException;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.exception.InvalidSmilesException;
@@ -417,7 +416,7 @@ public class CompoundImageTools implements IStructureDiagramHighlights,
 		if (mode2d == null) {
 			if (molecule != null)
 				for (int i = 0; i < molecule.getBondCount(); i++)
-					if (molecule.getBond(i).getFlag(CDKConstants.ISAROMATIC))
+					if (molecule.getBond(i).isAromatic())
 						if (IBond.Order.DOUBLE.equals(molecule.getBond(i)
 								.getOrder())) {
 							rings = false;
@@ -467,7 +466,7 @@ public class CompoundImageTools implements IStructureDiagramHighlights,
 				if (molecule != null)
 					for (int i = 0; i < molecule.getBondCount(); i++)
 						if (molecule.getBond(i)
-								.getFlag(CDKConstants.ISAROMATIC))
+								.isAromatic())
 							if (IBond.Order.DOUBLE.equals(molecule.getBond(i)
 									.getOrder())) {
 								rings = false;

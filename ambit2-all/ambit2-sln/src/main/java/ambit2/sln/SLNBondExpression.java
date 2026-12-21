@@ -2,7 +2,6 @@ package ambit2.sln;
 
 import java.util.ArrayList;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IBond;
 
 public class SLNBondExpression 
@@ -69,7 +68,7 @@ public class SLNBondExpression
 		}
 		case SLNConst.B_TYPE_aromatic:
 		{	
-			if (bond.getFlag(CDKConstants.ISAROMATIC))
+			if (bond.isAromatic())
 				return(true);
 			else
 				return false;		

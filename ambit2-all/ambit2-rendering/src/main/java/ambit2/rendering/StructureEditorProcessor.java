@@ -5,7 +5,6 @@ import java.io.StringWriter;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IAtomContainerSet;
@@ -90,7 +89,7 @@ public class StructureEditorProcessor extends DefaultAmbitProcessor<IStructureRe
 					if (mol!=null) {
 
 						Kekulization.kekulize(mol);
-						for (IBond bond : mol.bonds()) bond.setFlag(CDKConstants.ISAROMATIC,false);
+						for (IBond bond : mol.bonds()) bond.setIsAromatic(false);
 					}	
 					break;
 				default: 

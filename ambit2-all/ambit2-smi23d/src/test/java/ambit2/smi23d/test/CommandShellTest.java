@@ -4,7 +4,6 @@ import java.io.File;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.isomorphism.UniversalIsomorphismTester;
@@ -116,13 +115,13 @@ public class CommandShellTest {
 		}
 		int aromatic = 0;
 		for (IAtom atom : mol.atoms())
-			aromatic += atom.getFlag(CDKConstants.ISAROMATIC) ? 1 : 0;
+			aromatic += atom.isAromatic() ? 1 : 0;
 		AtomConfigurator cfg = new AtomConfigurator();
 		cfg.process(newmol);
 		CDKHueckelAromaticityDetector.detectAromaticity(newmol);
 		int newaromatic = 0;
 		for (IAtom atom : newmol.atoms())
-			newaromatic += atom.getFlag(CDKConstants.ISAROMATIC) ? 1 : 0;
+			newaromatic += atom.isAromatic() ? 1 : 0;
 		Assert.assertEquals(aromatic, newaromatic);
 		UniversalIsomorphismTester uit = new UniversalIsomorphismTester();
 		Assert.assertTrue(uit.isIsomorph(mol, newmol));
