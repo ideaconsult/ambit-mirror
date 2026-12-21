@@ -225,7 +225,7 @@ public class SMIRKSReaction
 					mapIndex.add(iObj);
 					atFragNum.add(new Integer(i));
 					fragNum.add(new Integer(curFragNum));
-					int globalAtNum = globalContainer.getAtomNumber(a);
+					int globalAtNum = globalContainer.indexOf(a);
 					atGlobalNum.add(new Integer(globalAtNum));
 					//System.out.println("*** " + compType + "   Gl# " + globalAtNum + "  Map:"+iObj.intValue());
 				}
@@ -241,7 +241,7 @@ public class SMIRKSReaction
 						mapErrors.add("Unmapped product atom with undefined type!" );
 				}
 				
-				int globalAtNum = globalContainer.getAtomNumber(a);
+				int globalAtNum = globalContainer.indexOf(a);
 				notMappedAt.add(new Integer(globalAtNum));
 			}
 		}
@@ -285,8 +285,8 @@ public class SMIRKSReaction
 					//System.out.println("    raMapIndices: " + raMapInd1 + " " + raMapInd2);
 					int pAt1Num = getMappedProductAtom(raMapInd1);
 					int pAt2Num = getMappedProductAtom(raMapInd2);
-					int rAt1Num = reactant.getAtomNumber(ra1);
-					int rAt2Num = reactant.getAtomNumber(ra2);
+					int rAt1Num = reactant.indexOf(ra1);
+					int rAt2Num = reactant.indexOf(ra2);
 					int pbNum = product.getBondNumber(product.getAtom(pAt1Num), product.getAtom(pAt2Num));
 					
 					
@@ -397,8 +397,8 @@ public class SMIRKSReaction
 			
 			IAtom pa1 = pb.getAtom(0);
 			IAtom pa2 = pb.getAtom(1);
-			int pAt1Num = product.getAtomNumber(pa1);
-			int pAt2Num = product.getAtomNumber(pa2);
+			int pAt1Num = product.indexOf(pa1);
+			int pAt2Num = product.indexOf(pa2);
 			Integer paMapInd1 = (Integer)pa1.getProperty("SmirksMapIndex");
 			Integer paMapInd2 = (Integer)pa2.getProperty("SmirksMapIndex");
 			
@@ -587,21 +587,21 @@ public class SMIRKSReaction
 			
 			StereoDBTransformation dbTransform = new StereoDBTransformation();
 			
-			dbTransform.reactDBAt1 = reactant.getAtomNumber(ra1);
-			dbTransform.reactDBAt2 = reactant.getAtomNumber(ra2);
+			dbTransform.reactDBAt1 = reactant.indexOf(ra1);
+			dbTransform.reactDBAt2 = reactant.indexOf(ra2);
 			dbTransform.prodDBAt1 = getMappedProductAtom(raMapInd1);
 			dbTransform.prodDBAt2 = getMappedProductAtom(raMapInd2);
 			dbTransform.reactDBStereo = rDBSI.conformation;
 			//Set reactant ligands in the 'right indexing order'
 			if (reactant.getBond(ra1, rDBSI.ligand1) != null)
 			{	
-				dbTransform.reactLigand1 = reactant.getAtomNumber(rDBSI.ligand1);
-				dbTransform.reactLigand2 = reactant.getAtomNumber(rDBSI.ligand2);
+				dbTransform.reactLigand1 = reactant.indexOf(rDBSI.ligand1);
+				dbTransform.reactLigand2 = reactant.indexOf(rDBSI.ligand2);
 			}
 			else
 			{
-				dbTransform.reactLigand1 = reactant.getAtomNumber(rDBSI.ligand2);
-				dbTransform.reactLigand2 = reactant.getAtomNumber(rDBSI.ligand1);
+				dbTransform.reactLigand1 = reactant.indexOf(rDBSI.ligand2);
+				dbTransform.reactLigand2 = reactant.indexOf(rDBSI.ligand1);
 			}
 			
 			IAtom pa1 = product.getAtom(dbTransform.prodDBAt1);			
@@ -616,15 +616,15 @@ public class SMIRKSReaction
 				Integer pLig1MapInd, pLig2MapInd;
 				if (product.getBond(pa1, pDBSI.ligand1) != null)
 				{
-					dbTransform.prodLigand1 = product.getAtomNumber(pDBSI.ligand1);
-					dbTransform.prodLigand2 = product.getAtomNumber(pDBSI.ligand2);
+					dbTransform.prodLigand1 = product.indexOf(pDBSI.ligand1);
+					dbTransform.prodLigand2 = product.indexOf(pDBSI.ligand2);
 					pLig1MapInd = (Integer)pDBSI.ligand1.getProperty("SmirksMapIndex");
 					pLig2MapInd = (Integer)pDBSI.ligand2.getProperty("SmirksMapIndex");	
 				}
 				else
 				{
-					dbTransform.prodLigand1 = product.getAtomNumber(pDBSI.ligand2);
-					dbTransform.prodLigand2 = product.getAtomNumber(pDBSI.ligand1);
+					dbTransform.prodLigand1 = product.indexOf(pDBSI.ligand2);
+					dbTransform.prodLigand2 = product.indexOf(pDBSI.ligand1);
 					pLig1MapInd = (Integer)pDBSI.ligand2.getProperty("SmirksMapIndex");
 					pLig2MapInd = (Integer)pDBSI.ligand1.getProperty("SmirksMapIndex");
 				}
@@ -665,8 +665,8 @@ public class SMIRKSReaction
 				dbTransform.reactDBAt2 = getMappedReactantAtom(paMapInd2);
 			
 			
-			dbTransform.prodDBAt1 = product.getAtomNumber(pBo.getAtom(0));
-			dbTransform.prodDBAt2 = product.getAtomNumber(pBo.getAtom(1));
+			dbTransform.prodDBAt1 = product.indexOf(pBo.getAtom(0));
+			dbTransform.prodDBAt2 = product.indexOf(pBo.getAtom(1));
 			dbTransform.prodDBStereo = pDBSI.conformation;
 					
 			//Set product ligands in the 'right indexing order'
@@ -674,15 +674,15 @@ public class SMIRKSReaction
 			Integer pLig1MapInd, pLig2MapInd;
 			if (product.getBond(pa1, pDBSI.ligand1) != null)
 			{
-				dbTransform.prodLigand1 = product.getAtomNumber(pDBSI.ligand1);
-				dbTransform.prodLigand2 = product.getAtomNumber(pDBSI.ligand2);
+				dbTransform.prodLigand1 = product.indexOf(pDBSI.ligand1);
+				dbTransform.prodLigand2 = product.indexOf(pDBSI.ligand2);
 				pLig1MapInd = (Integer)pDBSI.ligand1.getProperty("SmirksMapIndex");
 				pLig2MapInd = (Integer)pDBSI.ligand2.getProperty("SmirksMapIndex");	
 			}
 			else
 			{
-				dbTransform.prodLigand1 = product.getAtomNumber(pDBSI.ligand2);
-				dbTransform.prodLigand2 = product.getAtomNumber(pDBSI.ligand1);
+				dbTransform.prodLigand1 = product.indexOf(pDBSI.ligand2);
+				dbTransform.prodLigand2 = product.indexOf(pDBSI.ligand1);
 				pLig1MapInd = (Integer)pDBSI.ligand2.getProperty("SmirksMapIndex");
 				pLig2MapInd = (Integer)pDBSI.ligand1.getProperty("SmirksMapIndex");
 			}
@@ -728,7 +728,7 @@ public class SMIRKSReaction
 			chAtTransform.reactChirality = rChirality;
 			chAtTransform.reactLigands = new int[rAtExp.stereoLigands.size()];
 			for (int k = 0; k < chAtTransform.reactLigands.length; k++)
-				chAtTransform.reactLigands[k] = reactant.getAtomNumber(rAtExp.stereoLigands.get(k));
+				chAtTransform.reactLigands[k] = reactant.indexOf(rAtExp.stereoLigands.get(k));
 			
 			//TODO handle extended chirality if present
 			
@@ -749,7 +749,7 @@ public class SMIRKSReaction
 						chAtTransform.prodLigandsReactMap = new int[chAtTransform.prodLigands.length];
 						for (int k = 0; k < chAtTransform.prodLigands.length; k++)
 						{	
-							chAtTransform.prodLigands[k] = product.getAtomNumber(pAtExp.stereoLigands.get(k));
+							chAtTransform.prodLigands[k] = product.indexOf(pAtExp.stereoLigands.get(k));
 							//Set reactant atoms mapped to the product ligands
 							Integer pLigMapInd = (Integer)pAtExp.stereoLigands.get(k).getProperty("SmirksMapIndex");
 							if (pLigMapInd == null)
@@ -798,7 +798,7 @@ public class SMIRKSReaction
 						
 						for (int k = 0; k < chAtTransform.prodLigands.length; k++)
 						{	
-							chAtTransform.prodLigands[k] = product.getAtomNumber(pAtExp.stereoLigands.get(k));
+							chAtTransform.prodLigands[k] = product.indexOf(pAtExp.stereoLigands.get(k));
 							//Set reactant atoms mapped to the product ligands
 							Integer pLigMapInd = (Integer)pAtExp.stereoLigands.get(k).getProperty("SmirksMapIndex");
 							if (pLigMapInd == null)
