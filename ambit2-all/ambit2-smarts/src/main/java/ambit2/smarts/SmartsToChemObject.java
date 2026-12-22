@@ -6,7 +6,6 @@ import java.util.List;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -114,19 +113,19 @@ public class SmartsToChemObject extends
 				b.setAtoms(ats);
 
 				if ((mFlagConfirmAromaticBond)
-						&& (ats[0].getFlag(CDKConstants.ISAROMATIC))
-						&& (ats[1].getFlag(CDKConstants.ISAROMATIC))) {
+						&& (ats[0].isAromatic())
+						&& (ats[1].isAromatic())) {
 					if (forceAromaticBondsAlways) {
-						b.setFlag(CDKConstants.ISAROMATIC, true);
+						b.setIsAromatic(true);
 					} else {
 						// Ring info is used to determine whether this bond must
 						// have aromatic flag
 						if (ringSet == null) {
 							if (forceAromaticBondsForNonRingAtoms)
-								b.setFlag(CDKConstants.ISAROMATIC, true);
+								b.setIsAromatic(true);
 						} else {
 							if (isRingBond(query.getBond(i), ringSet))
-								b.setFlag(CDKConstants.ISAROMATIC, true);
+								b.setIsAromatic(true);
 						}
 					}
 				}
@@ -179,19 +178,19 @@ public class SmartsToChemObject extends
 				b.setAtoms(ats);
 
 				if ((mFlagConfirmAromaticBond)
-						&& (ats[0].getFlag(CDKConstants.ISAROMATIC))
-						&& (ats[1].getFlag(CDKConstants.ISAROMATIC))) {
+						&& (ats[0].isAromatic())
+						&& (ats[1].isAromatic())) {
 					if (forceAromaticBondsAlways) {
-						b.setFlag(CDKConstants.ISAROMATIC, true);
+						b.setIsAromatic(true);
 					} else {
 						// Ring info is used to determine whether this bond must
 						// have aromatic flag
 						if (ringSet == null) {
 							if (forceAromaticBondsForNonRingAtoms)
-								b.setFlag(CDKConstants.ISAROMATIC, true);
+								b.setIsAromatic(true);
 						} else {
 							if (isRingBond(query.getBond(i), ringSet))
-								b.setFlag(CDKConstants.ISAROMATIC, true);
+								b.setIsAromatic(true);
 						}
 					}
 				}
@@ -275,7 +274,7 @@ public class SmartsToChemObject extends
 			atom.setSymbol(a.getSymbol());
 			atom.setAtomicNumber(PeriodicTable.getAtomicNumber(a.getSymbol()));
 			atom.setImplicitHydrogenCount(0);
-			atom.setFlag(CDKConstants.ISAROMATIC, false);
+			atom.setIsAromatic(false);
 			return (atom);
 		}
 
@@ -284,7 +283,7 @@ public class SmartsToChemObject extends
 			atom.setSymbol(a.getSymbol());
 			atom.setAtomicNumber(PeriodicTable.getAtomicNumber(a.getSymbol()));
 			atom.setImplicitHydrogenCount(0);
-			atom.setFlag(CDKConstants.ISAROMATIC, true);
+			atom.setIsAromatic(true);
 			return (atom);
 		}
 
@@ -370,9 +369,9 @@ public class SmartsToChemObject extends
 			// Setting the aromaticity (when it is defied)
 			if (isArom != -1) {
 				if (isArom == 1)
-					atom.setFlag(CDKConstants.ISAROMATIC, true);
+					atom.setIsAromatic(true);
 				else
-					atom.setFlag(CDKConstants.ISAROMATIC, false);
+					atom.setIsAromatic(false);
 			}
 
 			// Setting the charge
@@ -557,7 +556,7 @@ public class SmartsToChemObject extends
 		// Potential recursion here
 		IAtom a0 = atExp.recSmartsContainers.get(n).getAtom(0);
 		IAtom anew = toAtom(a0);
-		if (a0.getFlag(CDKConstants.ISAROMATIC))
+		if (a0.isAromatic())
 			mRecCurSubArom = 1;
 		else
 			mRecCurSubArom = 0;
@@ -591,7 +590,7 @@ public class SmartsToChemObject extends
 			IBond bond = MoleculeTools.newBond(SilentChemObjectBuilder
 					.getInstance());
 			bond.setOrder(b.getOrder());
-			bond.setFlag(CDKConstants.ISAROMATIC, true);
+			bond.setIsAromatic(true);
 			return (bond);
 		}
 
@@ -709,9 +708,9 @@ public class SmartsToChemObject extends
 			if (FlagAromCorrect)
 				if (isArom != -1) {
 					if (isArom == 1)
-						bond.setFlag(CDKConstants.ISAROMATIC, true);
+						bond.setIsAromatic(true);
 					else
-						bond.setFlag(CDKConstants.ISAROMATIC, false);
+						bond.setIsAromatic(false);
 				}
 
 			return (bond);
@@ -972,7 +971,7 @@ public class SmartsToChemObject extends
 			IAtom a = toAtom(frag.getAtom(i));
 			if (a == null)
 				return (null);
-			if (a.getFlag(CDKConstants.ISAROMATIC))
+			if (a.isAromatic())
 				return (null);
 			atoms.add(a);
 		}

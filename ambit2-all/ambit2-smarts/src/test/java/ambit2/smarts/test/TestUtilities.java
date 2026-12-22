@@ -150,11 +150,11 @@ public class TestUtilities {
 	public void preProcess(IAtomContainer mol) throws Exception {
 		if (FlagClearAromaticityBeforePreProcess) {
 			for (IAtom atom : mol.atoms())
-				if (atom.getFlag(CDKConstants.ISAROMATIC))
-					atom.setFlag(CDKConstants.ISAROMATIC, false);
+				if (atom.isAromatic())
+					atom.setIsAromatic(false);
 			for (IBond bond : mol.bonds())
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
-					bond.setFlag(CDKConstants.ISAROMATIC, false);
+				if (bond.isAromatic())
+					bond.setIsAromatic(false);
 		}
 
 		AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -174,11 +174,11 @@ public class TestUtilities {
 	public void preProcessProduct(IAtomContainer mol) throws Exception {
 		if (FlagClearAromaticityBeforePreProcess) {
 			for (IAtom atom : mol.atoms())
-				if (atom.getFlag(CDKConstants.ISAROMATIC))
-					atom.setFlag(CDKConstants.ISAROMATIC, false);
+				if (atom.isAromatic())
+					atom.setIsAromatic(false);
 			for (IBond bond : mol.bonds())
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
-					bond.setFlag(CDKConstants.ISAROMATIC, false);
+				if (bond.isAromatic())
+					bond.setIsAromatic(false);
 		}
 
 		// AtomContainerManipulator.clearAtomConfigurations(mol);
@@ -826,7 +826,7 @@ public class TestUtilities {
 				System.out.println("#" + i + "  null");
 			else {
 				String aromatic = "";
-				if (bo.getFlag(CDKConstants.ISAROMATIC))
+				if (bo.isAromatic())
 					aromatic = " aromatic";
 				System.out.println("#" + i + "  "
 						+ SmartsHelper.bondOrderToIntValue(bo) + "  "
@@ -926,13 +926,13 @@ public class TestUtilities {
 		for (int i = 0; i < mol.getAtomCount(); i++) {
 			IAtom atom = mol.getAtom(i);
 			System.out.println("Atom " + i + "  aromatic = "
-					+ atom.getFlag(CDKConstants.ISAROMATIC));
+					+ atom.isAromatic());
 		}
 
 		for (int i = 0; i < mol.getBondCount(); i++) {
 			IBond bond = mol.getBond(i);
 			System.out.println("Bond " + i + "  aromatic = "
-					+ bond.getFlag(CDKConstants.ISAROMATIC));
+					+ bond.isAromatic());
 		}
 	}
 

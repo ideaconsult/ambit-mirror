@@ -4,7 +4,6 @@ import java.io.ByteArrayInputStream;
 import java.io.StringWriter;
 
 import org.junit.Test;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -94,13 +93,13 @@ public class TestCML {
 		for (int i = 0; i < mol.getAtomCount(); i++) {
 			IAtom atom = mol.getAtom(i);
 			System.out.println("Atom " + i + "  aromatic = "
-					+ atom.getFlag(CDKConstants.ISAROMATIC));
+					+ atom.isAromatic());
 		}
 
 		for (int i = 0; i < mol.getBondCount(); i++) {
 			IBond bond = mol.getBond(i);
 			System.out.println("Bond " + i + "  aromatic = "
-					+ bond.getFlag(CDKConstants.ISAROMATIC));
+					+ bond.isAromatic());
 		}
 	}
 

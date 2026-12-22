@@ -14,7 +14,6 @@ import ambit2.smarts.SMIRKSManager;
 import ambit2.smarts.SMIRKSReaction;
 import ambit2.smarts.SmartsConst;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.aromaticity.ElectronDonation;
 import org.openscience.cdk.exception.CDKException;
@@ -256,11 +255,11 @@ public class AutomaticSmirksTestUtilities
 			IAtomContainer target = smilesParser.parseSmiles(smi);
 			
 			for (IAtom atom : target.atoms())
-				if (atom.getFlag(CDKConstants.ISAROMATIC))
-					atom.setFlag(CDKConstants.ISAROMATIC, false);
+				if (atom.isAromatic())
+					atom.setIsAromatic(false);
 			for (IBond bond : target.bonds())
-				if (bond.getFlag(CDKConstants.ISAROMATIC))
-					bond.setFlag(CDKConstants.ISAROMATIC, false);
+				if (bond.isAromatic())
+					bond.setIsAromatic(false);
 			// do not add Hs: https://sourceforge.net/p/cdk/mailman/message/34608714/
 			//			AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(target);
 			//			CDKHydrogenAdder adder = CDKHydrogenAdder.getInstance(SilentChemObjectBuilder.getInstance());

@@ -7,7 +7,6 @@ import java.util.logging.Logger;
 import junit.framework.Assert;
 
 import org.junit.Test;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -282,11 +281,11 @@ public class StructureKeysBitSetGeneratorTest {
 				SilentChemObjectBuilder.getInstance());
 		IAtomContainer mol = parser.parseSmiles("c1cnn[nH]1");
 		for (IBond b : mol.bonds())
-			logger.fine(Boolean.toString(b.getFlag(CDKConstants.ISAROMATIC)));
+			logger.fine(Boolean.toString(b.isAromatic()));
 		mol = config.process(mol);
 		// CDKHueckelAromaticityDetector.detectAromaticity(mol);
 		for (IBond b : mol.bonds())
-			logger.fine(Boolean.toString(b.getFlag(CDKConstants.ISAROMATIC)));
+			logger.fine(Boolean.toString(b.isAromatic()));
 		BitSet bitsetAromatic = bitsetGenerator.process(mol);
 
 		logger.fine(bitsetAromatic.toString());
@@ -295,11 +294,11 @@ public class StructureKeysBitSetGeneratorTest {
 		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
 		mol = parser.parseSmiles("C1=CN=NN1");
 		for (IBond b : mol.bonds())
-			logger.fine(Boolean.toString(b.getFlag(CDKConstants.ISAROMATIC)));
+			logger.fine(Boolean.toString(b.isAromatic()));
 		mol = config.process(mol);
 		// CDKHueckelAromaticityDetector.detectAromaticity(mol);
 		for (IBond b : mol.bonds())
-			logger.fine(Boolean.toString(b.getFlag(CDKConstants.ISAROMATIC)));
+			logger.fine(Boolean.toString(b.isAromatic()));
 		BitSet bitsetKekuleSMILES = bitsetGenerator.process(mol);
 
 		logger.fine(bitsetKekuleSMILES.toString());
@@ -315,8 +314,8 @@ public class StructureKeysBitSetGeneratorTest {
 		AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
 		CDKHueckelAromaticityDetector.detectAromaticity(mol);
 		for (IBond b : mol.bonds())
-			logger.fine(Boolean.toString(b.getFlag(CDKConstants.ISAROMATIC)));
+			logger.fine(Boolean.toString(b.isAromatic()));
 		for (IAtom a : mol.atoms())
-			logger.fine(Boolean.toString(a.getFlag(CDKConstants.ISAROMATIC)));
+			logger.fine(Boolean.toString(a.isAromatic()));
 	}
 }
