@@ -27,7 +27,6 @@ package ambit2.smarts;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -238,7 +237,7 @@ public class SmartsAtomExpression extends QueryAtom {
 			return (true);
 
 		case SmartsConst.AP_a:
-			if (atom.getFlag(CDKConstants.ISAROMATIC)) {
+			if (atom.isAromatic()) {
 				if (tok.param == 0)
 					return (true);
 				else if (SmartsConst.elSymbols[tok.param].equals(atom
@@ -250,7 +249,7 @@ public class SmartsAtomExpression extends QueryAtom {
 				return (false);
 
 		case SmartsConst.AP_A:
-			if (!atom.getFlag(CDKConstants.ISAROMATIC)) {
+			if (!atom.isAromatic()) {
 				if (tok.param == 0)
 					return (true);
 				else if (SmartsConst.elSymbols[tok.param].equals(atom
@@ -571,7 +570,7 @@ public class SmartsAtomExpression extends QueryAtom {
 	}
 
 	public boolean match_iMOE(int param, IAtom atom) {
-		if (atom.getFlag(CDKConstants.ISAROMATIC))
+		if (atom.isAromatic())
 			return (true);
 
 		// Searching for a double or triple bond (participation in a Pi system)
@@ -666,7 +665,7 @@ public class SmartsAtomExpression extends QueryAtom {
 	}
 
 	public boolean match_OB_Hybr(int param, IAtom atom) {
-		if (atom.getFlag(CDKConstants.ISAROMATIC)) {
+		if (atom.isAromatic()) {
 			if (param == 2) // sp2
 				return (true);
 			else

@@ -7,7 +7,6 @@ import java.util.List;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -106,8 +105,8 @@ public class StructureKeysBitSetGenerator extends DefaultAmbitProcessor<IAtomCon
 		//TODO remove this when isoTester/keys processing is fixed 
 		//isoTester is fixed, but CDK isomorphism tester still needs the workaround, should be fixed in CDK nightly Mar 2010
 		for (IBond bond : ac.bonds()) 
-			if (bond.getFlag(CDKConstants.ISAROMATIC)) {
-				for (IAtom a : bond.atoms()) a.setFlag(CDKConstants.ISAROMATIC,true); 
+			if (bond.isAromatic()) {
+				for (IAtom a : bond.atoms()) a.setIsAromatic(true); 
 				//in e.g. triazole the atoms are not set as aromatics, but bonds are!
 				if (cleanKekuleBonds)
 					bond.setOrder(Order.SINGLE);

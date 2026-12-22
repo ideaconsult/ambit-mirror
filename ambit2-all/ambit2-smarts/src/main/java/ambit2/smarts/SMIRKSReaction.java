@@ -3,7 +3,6 @@ package ambit2.smarts;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
@@ -521,7 +520,7 @@ public class SMIRKSReaction
 					reactantAromaticity.add(null);
 				else
 				{	
-					Boolean b = a.getFlag(CDKConstants.ISAROMATIC);
+					Boolean b = a.isAromatic();
 					reactantAromaticity.add(b);
 				}
 			}
@@ -542,7 +541,7 @@ public class SMIRKSReaction
 					productAromaticity.add(null);
 				else
 				{	
-					Boolean b = a.getFlag(CDKConstants.ISAROMATIC);
+					Boolean b = a.isAromatic();
 					productAromaticity.add(b);
 				}
 			}

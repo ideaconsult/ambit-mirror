@@ -1116,8 +1116,8 @@ public class SMIRKSManager {
     		a01[1] = mol.getAtom(ind1);
     		b1.setAtoms(a01);
     		b1.setOrder(b.getOrder());
-    		boolean FlagArom = b.getFlag(CDKConstants.ISAROMATIC);
-    		b1.setFlag(CDKConstants.ISAROMATIC, FlagArom);
+    		boolean FlagArom = b.isAromatic();
+    		b1.setIsAromatic(FlagArom);
     		mol.addBond(b1);
     		newBonds[i] = b1;
     	}
@@ -1333,11 +1333,11 @@ public class SMIRKSManager {
 
     	if (FlagClearAromaticityBeforeResultProcess) {
     		for (IAtom atom : mol.atoms())
-    			if (atom.getFlag(CDKConstants.ISAROMATIC))
-    				atom.setFlag(CDKConstants.ISAROMATIC, false);
+    			if (atom.isAromatic())
+    				atom.setIsAromatic(false);
     		for (IBond bond : mol.bonds())
-    			if (bond.getFlag(CDKConstants.ISAROMATIC))
-    				bond.setFlag(CDKConstants.ISAROMATIC, false);
+    			if (bond.isAromatic())
+    				bond.setIsAromatic(false);
     	}
 
     	if (FlagClearImplicitHAtomsBeforeResultProcess)
@@ -1974,7 +1974,7 @@ public class SMIRKSManager {
     			if (b != null)
     			{	
     				IAtom tAt = rMap.get(i);
-    				tAt.setFlag(CDKConstants.ISAROMATIC, b);
+    				tAt.setIsAromatic(b);
     			}	
     		} 
     		else {
@@ -1985,7 +1985,7 @@ public class SMIRKSManager {
     		{
     			//TODO add check for atoms beeing in the same ring
     			if (bo.getAtom(0).isAromatic() && bo.getAtom(1).isAromatic())
-    				bo.setFlag(CDKConstants.ISAROMATIC, true);
+    				bo.setIsAromatic(true);
     		}	
     	}
     }

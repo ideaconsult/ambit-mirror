@@ -27,7 +27,6 @@ package ambit2.smarts;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
@@ -77,7 +76,7 @@ public class SmartsBondExpression extends QueryBond {
 				return (true);
 			break;
 		case SmartsConst.BT_AROMATIC:
-			if (bond.getFlag(CDKConstants.ISAROMATIC))
+			if (bond.isAromatic())
 				return (true);
 			break;
 		case SmartsConst.BT_RING:

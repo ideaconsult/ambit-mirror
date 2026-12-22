@@ -23,7 +23,6 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA
  */
 package ambit2.smarts;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.matchers.QueryAtom;
@@ -39,7 +38,7 @@ public class AromaticSymbolQueryAtom extends QueryAtom {
 	}
 
 	public boolean matches(IAtom atom) {
-		if (atom.getFlag(CDKConstants.ISAROMATIC)
+		if (atom.isAromatic()
 				&& this.getSymbol().equals(atom.getSymbol())) {
 			return true;
 		} else {

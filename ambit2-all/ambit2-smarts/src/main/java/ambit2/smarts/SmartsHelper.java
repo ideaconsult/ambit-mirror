@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.graph.ConnectivityChecker;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -146,7 +145,7 @@ public class SmartsHelper {
 
 			sb.append(" NumH=" + (implH.intValue() + explHAt));
 
-			if (at.getFlag(CDKConstants.ISAROMATIC))
+			if (at.isAromatic())
 				sb.append(" aromatic");
 
 			sb.append("   " + at.getAtomTypeName());
@@ -217,7 +216,7 @@ public class SmartsHelper {
 			sb.append("  #" + i + " Atoms (" + at0_num + "," + at1_num
 					+ ")   Order = " + bondOrderToIntValue(bo));
 
-			if (bo.getFlag(CDKConstants.ISAROMATIC))
+			if (bo.isAromatic())
 				sb.append(" aromatic");
 
 			sb.append("\n");
@@ -262,7 +261,7 @@ public class SmartsHelper {
 		for (int i = 0; i < ac.getAtomCount(); i++) {
 			IAtom a = ac.getAtom(i);
 			if (HandleAromaticity) {
-				if (a.getFlag(CDKConstants.ISAROMATIC)) {
+				if (a.isAromatic()) {
 					AromaticSymbolQueryAtom newAt = new AromaticSymbolQueryAtom(
 							ac.getBuilder());
 					newAt.setSymbol(a.getSymbol());
@@ -302,7 +301,7 @@ public class SmartsHelper {
 							ac.getBuilder());
 				else {
 					if (HandleAromaticity) {
-						boolean isArom = b.getFlag(CDKConstants.ISAROMATIC);
+						boolean isArom = b.isAromatic();
 						if (isArom)
 							newBo = new SingleOrAromaticBond(ac.getBuilder());
 						else
@@ -470,7 +469,7 @@ public class SmartsHelper {
 
 	static public String smilesBondToString(IBond b, boolean aromaticity) {
 		if (aromaticity)
-			if (b.getFlag(CDKConstants.ISAROMATIC))
+			if (b.isAromatic())
 				return ("");
 
 		if (b.getOrder() == IBond.Order.SINGLE)
@@ -759,9 +758,9 @@ public class SmartsHelper {
 
 	public static void setAromaticAtomsFromBondFlagInfo(IAtomContainer mol) {
 		for (IBond bond : mol.bonds())
-			if (bond.getFlag(CDKConstants.ISAROMATIC)) {
-				bond.getAtom(0).setFlag(CDKConstants.ISAROMATIC, true);
-				bond.getAtom(1).setFlag(CDKConstants.ISAROMATIC, true);
+			if (bond.isAromatic()) {
+				bond.getAtom(0).setIsAromatic(true);
+				bond.getAtom(1).setIsAromatic(true);
 			}
 	}
 

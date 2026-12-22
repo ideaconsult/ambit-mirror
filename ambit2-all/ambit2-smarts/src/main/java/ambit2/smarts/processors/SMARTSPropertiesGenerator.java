@@ -4,7 +4,6 @@ import java.util.logging.Level;
 
 import net.idea.modbcum.i.exceptions.AmbitException;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtomContainer;
 
 import ambit2.base.data.Property;
@@ -40,7 +39,7 @@ public class SMARTSPropertiesGenerator extends AbstractPropertyGenerator<String>
 			}
 			b.append('\n');
 			for (int i=0; i < atomContainer.getBondCount();i++) {
-				b.append(atomContainer.getBond(i).getFlag(CDKConstants.ISAROMATIC)?1:0);
+				b.append(atomContainer.getBond(i).isAromatic()?1:0);
 				b.append(',');
 			}			
 			return b.toString();

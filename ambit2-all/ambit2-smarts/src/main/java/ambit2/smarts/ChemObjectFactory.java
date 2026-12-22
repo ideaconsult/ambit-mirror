@@ -11,7 +11,6 @@ import java.util.Stack;
 
 import org.openscience.cdk.AtomContainer;
 import org.openscience.cdk.Bond;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -221,7 +220,7 @@ public class ChemObjectFactory {
 			mol.addAtom(a);
 			m.put(el.atoms[k], a);
 			addBond(mol, m.get(el.center), a, el.bonds[k].getOrder(),
-					el.bonds[k].getFlag(CDKConstants.ISAROMATIC));
+					el.bonds[k].isAromatic());
 		}
 
 		for (int i = 1; i <= numSteps; i++) {
@@ -230,14 +229,14 @@ public class ChemObjectFactory {
 			{
 				addBond(mol, m.get(el.atoms[0]), m.get(el.atoms[1]),
 						el.bonds[0].getOrder(),
-						el.bonds[0].getFlag(CDKConstants.ISAROMATIC));
+						el.bonds[0].isAromatic());
 			} else {
 				for (int k = 0; k < el.atoms.length; k++) {
 					IAtom a = getAtomCopy(el.atoms[k]);
 					mol.addAtom(a);
 					m.put(el.atoms[k], a);
 					addBond(mol, m.get(el.center), a, el.bonds[k].getOrder(),
-							el.bonds[k].getFlag(CDKConstants.ISAROMATIC));
+							el.bonds[k].isAromatic());
 				}
 			}
 		}
@@ -247,8 +246,8 @@ public class ChemObjectFactory {
 	IAtom getAtomCopy(IAtom atom) {
 		IAtom copyAtom = builder.newInstance(IAtom.class, atom.getSymbol());
 
-		if (atom.getFlag(CDKConstants.ISAROMATIC))
-			copyAtom.setFlag(CDKConstants.ISAROMATIC, true);
+		if (atom.isAromatic())
+			copyAtom.setIsAromatic(true);
 
 		int charge = atom.getFormalCharge().intValue();
 		if (charge != 0)
@@ -266,7 +265,7 @@ public class ChemObjectFactory {
 		b.setAtoms(atoms);
 		b.setOrder(order);
 		if (isAromatic)
-			b.setFlag(CDKConstants.ISAROMATIC, true);
+			b.setIsAromatic(true);
 		mol.addBond(b);
 	}
 

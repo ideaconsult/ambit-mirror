@@ -3,7 +3,6 @@ package ambit2.smarts.processors;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.p.DefaultAmbitProcessor;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 
@@ -35,14 +34,14 @@ public class SMARTSPropertiesReader extends DefaultAmbitProcessor<IAtomContainer
 			String[] bondprop =prop[1].split(",");
 			
 			for (int i=0; i < mol.getAtomCount();i++)
-				mol.getAtom(i).setFlag(CDKConstants.ISAROMATIC,false);
+				mol.getAtom(i).setIsAromatic(false);
 			
 			for (int i=0; i < bondprop.length;i++) {
 				boolean aromatic = bondprop[i].equals("1")?true:false;
 				IBond bond = mol.getBond(i);
-				bond.setFlag(CDKConstants.ISAROMATIC, aromatic);
+				bond.setIsAromatic(aromatic);
 				for (int b=0; b < bond.getAtomCount(); b++)
-					if (aromatic) bond.getAtom(b).setFlag(CDKConstants.ISAROMATIC, true);
+					if (aromatic) bond.getAtom(b).setIsAromatic(true);
 			}
 		}
 		if (util == null) util = new CMLUtilities();

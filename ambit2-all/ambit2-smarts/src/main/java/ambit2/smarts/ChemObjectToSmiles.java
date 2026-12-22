@@ -3,7 +3,6 @@ package ambit2.smarts;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -67,7 +66,7 @@ public class ChemObjectToSmiles
 		{
 			if (mAromaticity)
 			{	
-				if (at.getFlag(CDKConstants.ISAROMATIC))				
+				if (at.isAromatic())				
 					return(at.getSymbol().toLowerCase());
 				else
 					return(at.getSymbol());

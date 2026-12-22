@@ -23,7 +23,6 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA
  */
 package ambit2.smarts;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
@@ -42,7 +41,7 @@ public class SingleOrAromaticBond extends QueryBond {
 	public boolean matches(IBond bond) {
 		if (bond.getOrder() == IBond.Order.SINGLE)
 			return (true);
-		if (bond.getFlag(CDKConstants.ISAROMATIC))
+		if (bond.isAromatic())
 			return (true);
 		return false;
 	};
