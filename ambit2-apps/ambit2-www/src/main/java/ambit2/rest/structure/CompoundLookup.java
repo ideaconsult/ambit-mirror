@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.exception.InvalidSmilesException;
@@ -472,7 +471,7 @@ public class CompoundLookup extends StructureQueryResource<IQueryRetrieval<IStru
 			Kekulization.kekulize(c);
 			// inchi can't process aromatic bonds...
 			for (IBond bond : c.bonds())
-				bond.setFlag(CDKConstants.ISAROMATIC, false);
+				bond.setIsAromatic(false);
 			// now generate unique inchi, as SMILES are not
 			searchType = _searchtype.inchi;
 			InChIGeneratorFactory f = InChIGeneratorFactory.getInstance();

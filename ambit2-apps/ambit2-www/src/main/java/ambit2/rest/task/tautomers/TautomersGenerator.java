@@ -8,7 +8,6 @@ import java.util.logging.Level;
 import net.idea.modbcum.i.exceptions.AmbitException;
 import net.idea.modbcum.i.exceptions.DbAmbitException;
 
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -112,7 +111,7 @@ public class TautomersGenerator extends
 				CDKHueckelAromaticityDetector.detectAromaticity(mol);
 				boolean aromatic = false;
 				for (IBond bond : mol.bonds())
-					if (bond.getFlag(CDKConstants.ISAROMATIC)) {
+					if (bond.isAromatic()) {
 						aromatic = true;
 						break;
 					}
@@ -155,7 +154,7 @@ public class TautomersGenerator extends
 						}
 						aromatic = false;
 						for (IBond bond : tautomer.bonds())
-							if (bond.getFlag(CDKConstants.ISAROMATIC)) {
+							if (bond.isAromatic()) {
 								aromatic = true;
 								break;
 							}
