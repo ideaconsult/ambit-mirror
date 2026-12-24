@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [master, modbcum_update, restlet-free-reporters]
   push:
-    branches: [master, restlet-free-reporters]
+    branches: [master, modbcum_update, restlet-free-reporters]
   workflow_dispatch:
     inputs:
       publish:
