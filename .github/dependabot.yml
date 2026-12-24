@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    assignees: [kerberizer]
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+# Defer routine Maven updates until the legacy dependencies can be tested.
+# When ready, enable Maven for /ambit2-all and /ambit2-apps and their modules.
