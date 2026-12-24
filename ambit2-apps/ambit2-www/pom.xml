@@ -745,14 +745,6 @@
 				<enabled>false</enabled>
 			</snapshots>
 		</repository>
-		<repository>
-			<id>opennms-repo</id>
-			<name>OpenNMS Repository</name>
-			<url>https://repo.opennms.org/maven2</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
 		<!-- <repository> <id>github</id> <name>GitHub Packages</name> <url>https://maven.pkg.github.com/ideaconsult/ambit-mirror</url> 
 			</repository> -->
 		<!-- <repository> <id>glassfish</id> <name>javamelody is here</name> <url>http://maven.glassfish.org/content/groups/public</url> 
