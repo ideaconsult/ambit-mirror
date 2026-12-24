@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.List;
-import java.util.Map;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -310,13 +309,11 @@ public abstract class CommandShell<INPUT, OUTPUT> implements IProcessor<INPUT, O
 			builder.directory(new File(path));
 			// If the value is set to true, the standard error is merged with
 			// the standard output
-			Map<String, String> environ = builder.environment();
 			builder.directory(new File(path));
 
 			if (!runAsync) {
 				builder.redirectErrorStream(true);
 				logger.fine("<" + toString() + " filename=\"" + execString + "\">");
-				logger.log(Level.FINE, "<environ>" + environ.toString() + "</environ>");
 				long now = System.currentTimeMillis();
 				final Process process = builder.start();
 				InputStream is = process.getInputStream();
