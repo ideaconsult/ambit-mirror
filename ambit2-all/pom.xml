@@ -49,19 +49,11 @@
 				<updatePolicy>always</updatePolicy>
 			</snapshots>
 		</repository>
-		<repository>
-			<id>mvnrepository</id>
-			<name>mvnrepository</name>
-			<url>https://mvnrepository.com/</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
 
 		<repository>
 			<id>maven-restlet</id>
 			<name>Public online Restlet repository</name>
-			<url>https://maven.restlet.com</url>
+			<url>https://maven.restlet.talend.com</url>
 			
 		</repository>
 	</repositories>
@@ -74,12 +66,13 @@
 		</dependency>
 	</dependencies>
 	<ciManagement>
-		<system>Jenkins</system>
-		<url>https://jenkins.ideaconsult.net/</url>
+		<system>GitHub Actions</system>
+		<url>https://github.com/ideaconsult/ambit/actions</url>
 	</ciManagement>
 	<inceptionYear>2004</inceptionYear>
 	<issueManagement>
-		<url>https://sourceforge.net/p/ambit/bugs/</url>
+		<system>GitHub</system>
+		<url>https://github.com/ideaconsult/ambit/issues</url>
 	</issueManagement>
 	<developers>
 		<developer>
@@ -127,10 +120,10 @@
 		</developer>
 	</developers>
 	<scm>
-		<connection>scm:git:git://git.code.sf.net/p/ambit/git</connection>
-		<developerConnection>scm:git:ssh://USER@git.code.sf.net/p/ambit/git </developerConnection>
+		<connection>scm:git:https://github.com/ideaconsult/ambit.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/ideaconsult/ambit.git</developerConnection>
 		<tag>HEAD</tag>
-		<url>https://sourceforge.net/p/ambit/git/ci/master/tree/ambit2-all/</url>
+		<url>https://github.com/ideaconsult/ambit</url>
 	</scm>
 	<organization>
 		<name>Ideaconsult Ltd.</name>
