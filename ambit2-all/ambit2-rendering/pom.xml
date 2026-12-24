@@ -12,9 +12,6 @@
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>ambit2-rendering</artifactId>
 	<name>ambit2-rendering</name>
-	<issueManagement>
-		<url>http://sourceforge.net/tracker/?group_id=191756</url>
-	</issueManagement>
 	<organization>
 		<name>Ideaconsult Ltd.</name>
 		<url>http://www.ideaconsult.net</url>
