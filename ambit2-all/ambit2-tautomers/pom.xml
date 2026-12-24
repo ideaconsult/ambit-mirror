@@ -9,9 +9,6 @@
 	<artifactId>ambit2-tautomers</artifactId>
 	<name>ambit2-tautomers</name>
 	<description>Tautomer generation</description>
-	<issueManagement>
-		<url>http://sourceforge.net/tracker/?group_id=191756</url>
-	</issueManagement>
 	<developers>
 		<developer>
 			<id>ntk73</id>

@@ -448,6 +448,16 @@
 		</dependency>
 		<dependency>
 			<groupId>ambit</groupId>
+			<artifactId>ambit2-export</artifactId>
+			<version>${ambit.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>ambit</groupId>
+			<artifactId>ambit2-pubchem</artifactId>
+			<version>${ambit.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>ambit</groupId>
 			<artifactId>ambit2-poi</artifactId>
 			<version>${project.version}</version>
 		</dependency>
@@ -725,14 +735,6 @@
 		<repository>
 			<id>nexus-idea</id>
 			<url>https://nexus.ideaconsult.net/content/repositories/thirdparty</url>
-			<snapshots>
-				<enabled>false</enabled>
-			</snapshots>
-		</repository>
-		<repository>
-			<id>opennms-repo</id>
-			<name>OpenNMS Repository</name>
-			<url>https://repo.opennms.org/maven2</url>
 			<snapshots>
 				<enabled>false</enabled>
 			</snapshots>

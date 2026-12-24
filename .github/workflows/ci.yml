@@ -1,0 +1,93 @@
+name: Maven CI
+
+on:
+  pull_request:
+    branches: [master, modbcum_update, restlet-free-reporters]
+  push:
+    branches: [master, modbcum_update, restlet-free-reporters]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish snapshots to Nexus after verification
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+          MARIADB_DATABASE: ambit-test
+          MARIADB_USER: guest
+          MARIADB_PASSWORD: guest
+        ports:
+          - 127.0.0.1:3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check branch and snapshot versions
+        run: python3 .github/check-snapshots.py
+      - name: Build and test libraries
+        run: mvn -B -ntp -U -f ambit2-all/pom.xml clean buildnumber:create install -DskipTests=false
+      - name: Build applications against the local libraries
+        if: (github.base_ref || github.ref_name) != 'restlet-free-reporters'
+        run: mvn -B -ntp -f ambit2-apps/pom.xml clean buildnumber:create verify -Pconfig_override -DskipTests=true
+
+  publish:
+    needs: verify
+    if: >-
+      github.repository == 'ideaconsult/ambit' &&
+      ((github.event_name == 'push' && vars.NEXUS_PUBLISH == 'automatic') ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish &&
+        (vars.NEXUS_PUBLISH == 'manual' || vars.NEXUS_PUBLISH == 'automatic')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: nexus-snapshots
+    concurrency:
+      group: nexus-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          server-id: nexus-idea-snapshots
+          server-username-env-var: NEXUS_USERNAME
+          server-password-env-var: NEXUS_PASSWORD
+      - name: Reject superseded runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "Branch has moved. Start a new run at the current tip." >&2
+            exit 1
+          fi
+      - name: Publish verified revision
+        env:
+          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
+          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+        run: |
+          : "${NEXUS_USERNAME:?Missing Nexus username}" "${NEXUS_PASSWORD:?Missing Nexus password}"
+          mvn -B -ntp -U -f ambit2-all/pom.xml clean buildnumber:create deploy -DskipTests=true -DdeployAtEnd=true
+          if [[ "$GITHUB_REF_NAME" != restlet-free-reporters ]]; then
+            mvn -B -ntp -f ambit2-apps/pom.xml clean buildnumber:create deploy -Pconfig_override -DskipTests=true -DdeployAtEnd=true
+          fi

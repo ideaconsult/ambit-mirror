@@ -55,7 +55,8 @@
 	<inceptionYear>2008</inceptionYear>
 	<url>http://ambit.sf.net</url>
 	<issueManagement>
-		<url>http://sourceforge.net/p/ambit/bugs/?source=navbar</url>
+		<system>GitHub</system>
+		<url>https://github.com/ideaconsult/ambit/issues</url>
 	</issueManagement>
 	<developers>
 		<developer>
@@ -154,9 +155,9 @@
 	</developers>
 
 	<scm>
-		<url>https://sourceforge.net/p/ambit/git/ci/master/tree/ambit2-all/ambit2-apps</url>
-		<connection>scm:git:git://git.code.sf.net/p/ambit/git</connection>
-		<developerConnection>scm:git:ssh://USER@git.code.sf.net/p/ambit/git</developerConnection>
+		<url>https://github.com/ideaconsult/ambit</url>
+		<connection>scm:git:https://github.com/ideaconsult/ambit.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/ideaconsult/ambit.git</developerConnection>
 	</scm>
 	<organization>
 		<name>Ideaconsult Ltd</name>
@@ -444,7 +445,7 @@
 		</profile>
 	</profiles>
 	<ciManagement>
-		<system>Jenkins</system>
-		<url>https://jenkins.ideaconsult.net</url>
+		<system>GitHub Actions</system>
+		<url>https://github.com/ideaconsult/ambit/actions</url>
 	</ciManagement>
 </project>
