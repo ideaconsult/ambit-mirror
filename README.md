@@ -22,15 +22,17 @@
 
 ## CI and snapshots
 
-Pull requests run Maven verification without Nexus credentials. After an upstream
-snapshot changes, use **Actions → Maven CI → Run workflow** on the desired branch
+Pushes and pull requests to the branches below run Maven verification
+without Nexus credentials.
+After an upstream snapshot changes, use
+**Actions → Maven CI → Run workflow** on the desired branch
 to rebuild against Nexus. Leave **Publish snapshots** unchecked for verification.
 
 | Branch | Version | Builds |
 | --- | --- | --- |
 | `master` | `4.1.0-SNAPSHOT` | Libraries and applications |
 | `restlet-free-reporters` | `4.3.0-SNAPSHOT` | Libraries for AMBIT Quarkus |
-| `modbcum_update` | `4.2.0-SNAPSHOT` | Libraries and applications, manual publication only |
+| `modbcum_update` | `4.2.0-SNAPSHOT` | Libraries and applications |
 
 Use JDK 17 and a disposable MariaDB 10.11 instance on localhost port 3306.
 The tests **drop and recreate tables** in `ambit-test`. Give the test account
@@ -54,7 +56,7 @@ snapshot uploads only. The repository variable `NEXUS_PUBLISH` controls publicat
 
 - Unset or `disabled` permits verification only.
 - `manual` enables publication through **Run workflow** with **Publish snapshots** checked.
-- `automatic` also publishes successful pushes to `master` and `restlet-free-reporters`.
+- `automatic` also publishes successful pushes to all three branches.
 
 Publication rebuilds the verified commit on a fresh runner and skips test execution
 while retaining test JARs. It rejects superseded revisions. Maven uploads can fail
